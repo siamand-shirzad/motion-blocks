@@ -1,7 +1,8 @@
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Check, Code2, Copy, Eye, Languages, Moon, RotateCcw, Search, Sun } from "lucide-react";
+import { ArrowLeft, Bookmark, BookmarkCheck, Check, Code2, Copy, Download, Eye, Languages, Moon, NotebookPen, RotateCcw, Search, Sun } from "lucide-react";
 
 import { cn } from "@/lib/cn";
+import { exportMarkdown, setNote, setNotebook, toggleSaved, useNotebook, useNotes, useSaved } from "./store";
 import type { Control, DemoModule } from "./types";
 
 // Every demo registers itself: src/demos/<slug>.demo.tsx exports `meta` and a default component.
@@ -42,6 +43,8 @@ class Boundary extends Component<{ children: ReactNode; name: string }, { error?
   }
 }
 
+const titleOf = (slug: string) => DEMOS.find((m) => m.meta.slug === slug)?.meta.title ?? slug;
+
 const defaults = (controls: Control[] = []) => Object.fromEntries(controls.map((c) => [c.name, c.default]));
 
 export function App() {
@@ -70,6 +73,7 @@ export function App() {
           </a>
           <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">{DEMOS.length} blocks</span>
           <div className="ms-auto flex items-center gap-1">
+            <MyNotesLink active={slug === "notes"} />
             <IconToggle label={rtl ? "Switch to LTR" : "Switch to RTL"} onClick={() => setRtl(!rtl)}>
               <Languages className="size-4" />
               <span className="text-xs font-medium">{rtl ? "RTL" : "LTR"}</span>
@@ -80,8 +84,44 @@ export function App() {
           </div>
         </div>
       </header>
-      {current ? <Detail mod={current} /> : <Home />}
+      {slug === "notes" ? <NotesPage /> : current ? <Detail mod={current} /> : <Home />}
     </div>
+  );
+}
+
+function MyNotesLink({ active }: { active: boolean }) {
+  const saved = useSaved();
+  const notes = useNotes();
+  const count = saved.length + Object.keys(notes).length;
+  return (
+    <a href="#/notes" aria-current={active ? "page" : undefined} className={cn("flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground", active && "bg-muted text-foreground")}>
+      <NotebookPen className="size-4" />
+      <span className="hidden font-medium sm:inline">My notes</span>
+      {count > 0 && <span className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground tabular-nums">{count}</span>}
+    </a>
+  );
+}
+
+/** Bookmark toggle; `compact` is the round icon used on cards. */
+function SaveButton({ slug, compact }: { slug: string; compact?: boolean }) {
+  const saved = useSaved().includes(slug);
+  const Icon = saved ? BookmarkCheck : Bookmark;
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      aria-label={saved ? `Remove ${titleOf(slug)} from saved` : `Save ${titleOf(slug)}`}
+      title={saved ? "Saved" : "Save"}
+      onClick={() => toggleSaved(slug)}
+      className={cn(
+        "flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        compact ? "size-8 rounded-full border bg-card/90 shadow-card backdrop-blur" : "h-10 rounded-xl border bg-card px-3 text-sm font-medium shadow-card",
+        saved ? "border-primary/40 text-primary" : "text-muted-foreground hover:text-foreground",
+      )}
+    >
+      <Icon className={cn("size-4", saved && "fill-primary/15")} />
+      {!compact && (saved ? "Saved" : "Save")}
+    </button>
   );
 }
 
@@ -96,10 +136,17 @@ function IconToggle({ label, onClick, children }: { label: string; onClick: () =
 function Home() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("All");
+  const saved = useSaved();
+  const notes = useNotes();
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return DEMOS.filter((m) => (cat === "All" || m.meta.category === cat) && (!needle || `${m.meta.title} ${m.meta.description} ${m.meta.interaction}`.toLowerCase().includes(needle)));
-  }, [q, cat]);
+    return DEMOS.filter((m) => {
+      const s = m.meta.slug;
+      const inCat = cat === "All" || (cat === "Saved" ? saved.includes(s) : cat === "Has note" ? Boolean(notes[s]) : m.meta.category === cat);
+      return inCat && (!needle || `${m.meta.title} ${m.meta.description} ${m.meta.interaction} ${notes[s]?.text ?? ""}`.toLowerCase().includes(needle));
+    });
+  }, [q, cat, saved, notes]);
+  const noteCount = Object.keys(notes).length;
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
       <section className="mb-8 max-w-2xl">
@@ -109,12 +156,16 @@ function Home() {
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <label className="flex h-10 min-w-56 flex-1 items-center gap-2 rounded-xl border bg-card px-3 shadow-card sm:max-w-xs">
           <Search className="size-4 text-muted-foreground" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search blocks" className="h-full flex-1 bg-transparent text-sm outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search blocks and notes" className="h-full flex-1 bg-transparent text-sm outline-none" />
         </label>
         <div className="flex flex-wrap gap-1.5">
-          {["All", ...CATEGORIES].map((c) => (
-            <button key={c} type="button" onClick={() => setCat(c)} className={cn("h-8 rounded-full border px-3 text-xs font-medium transition-colors", cat === c ? "border-transparent bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground")}>
+          {["All", "Saved", "Has note", ...CATEGORIES].map((c) => (
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={cn("flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium transition-colors", cat === c ? "border-transparent bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground")}>
+              {c === "Saved" && <Bookmark className="size-3.5" />}
+              {c === "Has note" && <NotebookPen className="size-3.5" />}
               {c}
+              {c === "Saved" && saved.length > 0 && <span className="tabular-nums opacity-70">{saved.length}</span>}
+              {c === "Has note" && noteCount > 0 && <span className="tabular-nums opacity-70">{noteCount}</span>}
             </button>
           ))}
         </div>
@@ -145,13 +196,14 @@ function Card({ mod }: { mod: DemoModule }) {
   return (
     <div ref={ref} className={cn("group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-shadow hover:shadow-raised", meta.layout && meta.layout !== "default" && "sm:col-span-2")}>
       <div data-card-stage className={cn("relative flex items-center justify-center overflow-hidden bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4", meta.layout && meta.layout !== "default" ? "h-[26rem]" : "h-80")}>
+        <div className="absolute end-3 top-3 z-20"><SaveButton slug={meta.slug} compact /></div>
         <div className="flex size-full items-center justify-center">
           {seen && <Boundary name={meta.title}><Suspense fallback={null}><Demo {...defaults(meta.controls)} /></Suspense></Boundary>}
         </div>
       </div>
       <a href={`#/${meta.slug}`} className="flex items-center justify-between gap-2 border-t px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium">{meta.title}</p>
+          <p className="flex items-center gap-1.5 truncate text-sm font-medium">{meta.title}<NoteMarker slug={meta.slug} /></p>
           <p className="truncate text-xs text-muted-foreground">{meta.category}</p>
         </div>
         <span className="flex shrink-0 items-center gap-2">
@@ -183,12 +235,15 @@ function Detail({ mod }: { mod: DemoModule }) {
           <h1 className="text-2xl font-semibold tracking-tight">{meta.title}</h1>
           <p className="mt-1 text-muted-foreground">{meta.description}</p>
         </div>
+        <div className="flex items-center gap-2">
+        <SaveButton slug={meta.slug} />
         <div className="flex rounded-xl border bg-card p-1 shadow-card">
           {(["preview", "code"] as const).map((t) => (
             <button key={t} type="button" onClick={() => setTab(t)} className={cn("flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm capitalize", tab === t ? "bg-muted font-medium" : "text-muted-foreground")}>
               {t === "preview" ? <Eye className="size-4" /> : <Code2 className="size-4" />}{t}
             </button>
           ))}
+        </div>
         </div>
       </div>
       <div className={cn("grid gap-4", meta.layout && meta.layout !== "default" ? "" : "lg:grid-cols-[1fr_18rem]")}>
@@ -222,10 +277,131 @@ function Detail({ mod }: { mod: DemoModule }) {
           </div>
         </aside>
       </div>
+      <NotePanel slug={meta.slug} />
       <nav className="mt-6 flex justify-between text-sm">
         <a href={`#/${prev.slug}`} className="text-muted-foreground hover:text-foreground">← {prev.title}</a>
         <a href={`#/${next.slug}`} className="text-muted-foreground hover:text-foreground">{next.title} →</a>
       </nav>
+    </main>
+  );
+}
+
+function NoteMarker({ slug }: { slug: string }) {
+  const note = useNotes()[slug];
+  if (!note) return null;
+  return (
+    <span title={note.text.slice(0, 140)} className="inline-flex shrink-0 items-center text-primary">
+      <NotebookPen className="size-3.5" />
+      <span className="sr-only">Has a note</span>
+    </span>
+  );
+}
+
+/** A textarea that saves itself (debounced) and says when it last did. */
+function AutoSaveText({ value, onSave, placeholder, label, rows = 5 }: { value: string; onSave: (text: string) => void; placeholder: string; label: string; rows?: number }) {
+  const [text, setText] = useState(value);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const timer = useRef<number | undefined>(undefined);
+  const latest = useRef(text);
+  latest.current = text;
+  // Flush a pending save when leaving the page.
+  useEffect(() => () => {
+    if (timer.current !== undefined) {
+      window.clearTimeout(timer.current);
+      onSave(latest.current);
+    }
+  }, [onSave]);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <textarea
+        aria-label={label}
+        value={text}
+        rows={rows}
+        placeholder={placeholder}
+        onChange={(e) => {
+          const next = e.target.value;
+          setText(next);
+          setStatus("saving");
+          window.clearTimeout(timer.current);
+          timer.current = window.setTimeout(() => {
+            timer.current = undefined;
+            onSave(next);
+            setStatus("saved");
+          }, 450);
+        }}
+        className="w-full resize-y rounded-xl border bg-background px-3 py-2.5 text-sm leading-relaxed outline-none placeholder:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/40"
+      />
+      <p aria-live="polite" className="flex items-center gap-1 text-xs text-muted-foreground">
+        {status === "saving" ? "Saving…" : status === "saved" ? <><Check className="size-3.5 text-success" /> Saved in this browser</> : "Notes are kept in this browser. Export them from My notes."}
+      </p>
+    </div>
+  );
+}
+
+function NotePanel({ slug }: { slug: string }) {
+  const note = useNotes()[slug];
+  const save = useMemo(() => (text: string) => setNote(slug, text), [slug]);
+  return (
+    <section className="mt-4 rounded-2xl border bg-card p-4 shadow-card">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-medium"><NotebookPen className="size-4 text-primary" /> My note on this block</h2>
+        {note && <span className="text-xs text-muted-foreground">Edited {new Date(note.updated).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</span>}
+      </div>
+      <AutoSaveText key={slug} value={note?.text ?? ""} onSave={save} label={`Note on ${titleOf(slug)}`} placeholder="Where would this fit? What to change before using it? Ideas, props to tweak, links…" />
+    </section>
+  );
+}
+
+function NotesPage() {
+  const saved = useSaved();
+  const notes = useNotes();
+  const notebook = useNotebook();
+  const noted = Object.entries(notes).sort((a, b) => b[1].updated - a[1].updated);
+  const empty = !saved.length && !noted.length && !notebook.text.trim();
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-8">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">My notes</h1>
+          <p className="mt-1 text-muted-foreground">Your notebook, saved blocks and every note you left on a block. Kept in this browser.</p>
+        </div>
+        <button type="button" disabled={empty} onClick={() => exportMarkdown(titleOf)} className="flex h-10 items-center gap-2 rounded-xl border bg-card px-3 text-sm font-medium shadow-card disabled:opacity-50">
+          <Download className="size-4" /> Export as Markdown
+        </button>
+      </div>
+      <section className="mb-6 rounded-2xl border bg-card p-4 shadow-card">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-medium"><NotebookPen className="size-4 text-primary" /> Notebook</h2>
+        <AutoSaveText value={notebook.text} onSave={setNotebook} rows={8} label="Notebook" placeholder="Anything for yourself: plans, which blocks go where in your apps, what to build next…" />
+      </section>
+      <section className="mb-6">
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-medium"><BookmarkCheck className="size-4 text-primary" /> Saved blocks <span className="text-muted-foreground tabular-nums">{saved.length}</span></h2>
+        {saved.length ? (
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {saved.map((s) => (
+              <li key={s} className="flex items-center justify-between gap-2 rounded-xl border bg-card px-3 py-2 shadow-card">
+                <a href={`#/${s}`} className="flex min-w-0 items-center gap-1.5 truncate text-sm font-medium hover:underline">{titleOf(s)}<NoteMarker slug={s} /></a>
+                <SaveButton slug={s} compact />
+              </li>
+            ))}
+          </ul>
+        ) : <p className="text-sm text-muted-foreground">Nothing saved yet. Use the bookmark on any card or block page.</p>}
+      </section>
+      <section>
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-medium"><NotebookPen className="size-4 text-primary" /> Block notes <span className="text-muted-foreground tabular-nums">{noted.length}</span></h2>
+        {noted.length ? (
+          <ul className="flex flex-col gap-2">
+            {noted.map(([s, n]) => (
+              <li key={s} className="rounded-xl border bg-card p-3 shadow-card">
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <a href={`#/${s}`} className="text-sm font-medium hover:underline">{titleOf(s)}</a>
+                  <span className="text-xs text-muted-foreground">{new Date(n.updated).toLocaleDateString("en-US", { dateStyle: "medium" })}</span>
+                </div>
+                <p className="whitespace-pre-wrap text-sm text-muted-foreground">{n.text}</p>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="text-sm text-muted-foreground">No notes yet. Every block page has a note box under the demo.</p>}
+      </section>
     </main>
   );
 }
