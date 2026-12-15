@@ -1,0 +1,25 @@
+import type { ComponentType } from "react";
+
+export type Category = "Inputs & controls" | "Lists & gestures" | "Feedback & status" | "Navigation & layout" | "Data & charts" | "Media & players" | "Text & effects" | "Cards & surfaces";
+
+export type Interaction = "Press" | "Drag" | "Hover" | "Type" | "Swipe" | "Select" | "Slide" | "Loading" | "Scroll";
+
+export type Control =
+  | { name: string; label: string; type: "range"; min: number; max: number; step?: number; default: number; unit?: string }
+  | { name: string; label: string; type: "select"; options: string[]; default: string }
+  | { name: string; label: string; type: "boolean"; default: boolean }
+  | { name: string; label: string; type: "text"; default: string };
+
+export type BlockMeta = {
+  slug: string;
+  title: string;
+  category: Category;
+  interaction: Interaction;
+  /** One or two sentences: what it is and how it is used. */
+  description: string;
+  controls?: Control[];
+};
+
+// Demos take their control values as props; each demo types its own.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type DemoModule = { meta: BlockMeta; default: ComponentType<any> };
