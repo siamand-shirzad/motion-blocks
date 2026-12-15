@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type Category = "Inputs & controls" | "Lists & gestures" | "Feedback & status" | "Navigation & layout" | "Data & charts" | "Media & players" | "Text & effects" | "Cards & surfaces";
+export type Category = "Inputs & controls" | "Lists & gestures" | "Feedback & status" | "Navigation & layout" | "Data & charts" | "Media & players" | "Text & effects" | "Cards & surfaces" | "iOS & Liquid Glass" | "Steppers & morphing" | "App components" | "Whiteboard & diagrams";
 
 export type Interaction = "Press" | "Drag" | "Hover" | "Type" | "Swipe" | "Select" | "Slide" | "Loading" | "Scroll";
 
@@ -18,6 +18,9 @@ export type BlockMeta = {
   /** One or two sentences: what it is and how it is used. */
   description: string;
   controls?: Control[];
+  /** "wide": the card spans two grid columns and the detail stage uses the full width (tables, boards).
+   *  "full": like wide, and the detail stage is tall (whiteboards, app screens). */
+  layout?: "default" | "wide" | "full";
 };
 
 // Demos take their control values as props; each demo types its own.

@@ -129,7 +129,7 @@ function Home() {
 
 /** Mounts its demo only once scrolled near, so two hundred live demos do not all run at once. */
 function Card({ mod }: { mod: DemoModule }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -140,21 +140,26 @@ function Card({ mod }: { mod: DemoModule }) {
   }, []);
   const Demo = mod.default;
   const { meta } = mod;
+  // The demo is live and fully interactive, so only the title bar is a link (a link around
+  // wheels, lists and buttons would steal their clicks and is invalid HTML anyway).
   return (
-    <a ref={ref} href={`#/${meta.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-shadow hover:shadow-raised">
-      <div className="relative flex h-64 items-center justify-center overflow-hidden bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("button,input,textarea,select,[role=slider],[role=checkbox],[role=switch],[role=tab],[draggable=true]")) e.preventDefault(); }}>
+    <div ref={ref} className={cn("group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-card transition-shadow hover:shadow-raised", meta.layout && meta.layout !== "default" && "sm:col-span-2")}>
+      <div data-card-stage className={cn("relative flex items-center justify-center overflow-hidden bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4", meta.layout && meta.layout !== "default" ? "h-[26rem]" : "h-80")}>
         <div className="flex size-full items-center justify-center">
-          {seen && <Boundary name={meta.title}><Suspense fallback={null}><Demo {...(defaults(meta.controls))} /></Suspense></Boundary>}
+          {seen && <Boundary name={meta.title}><Suspense fallback={null}><Demo {...defaults(meta.controls)} /></Suspense></Boundary>}
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2 border-t px-4 py-3">
+      <a href={`#/${meta.slug}`} className="flex items-center justify-between gap-2 border-t px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{meta.title}</p>
           <p className="truncate text-xs text-muted-foreground">{meta.category}</p>
         </div>
-        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{meta.interaction}</span>
-      </div>
-    </a>
+        <span className="flex shrink-0 items-center gap-2">
+          <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{meta.interaction}</span>
+          <ArrowLeft className="size-4 rotate-180 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-0" />
+        </span>
+      </a>
+    </div>
   );
 }
 
@@ -186,9 +191,15 @@ function Detail({ mod }: { mod: DemoModule }) {
           ))}
         </div>
       </div>
-      <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
+      <div className={cn("grid gap-4", meta.layout && meta.layout !== "default" ? "" : "lg:grid-cols-[1fr_18rem]")}>
         {tab === "preview" ? (
-          <div className="relative flex min-h-[28rem] items-center justify-center overflow-hidden rounded-2xl border bg-card bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:18px_18px] p-6 shadow-card">
+          <div
+            data-detail-stage
+            className={cn(
+              "relative flex items-center justify-center overflow-hidden rounded-2xl border bg-card bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:18px_18px] shadow-card",
+              meta.layout === "full" ? "h-[min(48rem,calc(100dvh-12rem))] min-h-[32rem] p-0" : "min-h-[28rem] p-6",
+            )}
+          >
             <button type="button" aria-label="Replay" title="Replay" onClick={() => setKey((k) => k + 1)} className="absolute end-3 top-3 z-10 flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><RotateCcw className="size-4" /></button>
             <Boundary name={meta.title} key={key}><Demo key={key} {...(values)} /></Boundary>
           </div>
