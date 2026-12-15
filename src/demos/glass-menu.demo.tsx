@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BellOff, Copy, Pin, Reply, Search, Trash2, UserRound } from "lucide-react";
+import { BellOff, Copy, Reply, Search, Trash2, UserRound } from "lucide-react";
 
 import type { BlockMeta } from "@/gallery/types";
 import { GlassMenu } from "@/blocks/glass-menu";
@@ -21,7 +21,6 @@ export const meta: BlockMeta = {
 const MESSAGE_ACTIONS = [
   { id: "reply", label: "Reply", icon: <Reply /> },
   { id: "copy", label: "Copy", icon: <Copy /> },
-  { id: "pin", label: "Pin", icon: <Pin /> },
   { id: "delete", label: "Delete", icon: <Trash2 />, destructive: true },
 ];
 const CHAT_ACTIONS = [
@@ -42,7 +41,7 @@ export default function Demo({ holdDelay, bounce, lift, refraction }: { holdDela
         <GlassMenu label="Message from Maya" items={MESSAGE_ACTIONS} onSelect={(i) => setStatus(`${i.label}: “Dinner at 7?”`)} holdDelay={holdDelay} lift={lift} {...tuning}>
           <div className="max-w-44 rounded-2xl rounded-es-md bg-card px-3.5 py-2 text-sm shadow-card">
             <p className="text-xs font-semibold text-primary">Maya</p>
-            <p>Are we still on for dinner at 7? I booked the corner table.</p>
+            <p>Still on for dinner at 7?</p>
           </div>
         </GlassMenu>
         <GlassMenu label="Chat options" items={CHAT_ACTIONS} onSelect={(i) => setStatus(i.label)} {...tuning} />

@@ -145,10 +145,13 @@ export function GlassSlider({
   const toPx = (v: number) => ((v - min) / span) * width;
   const toValue = (px: number) => min + (px / (width || 1)) * span;
 
+  // Direction can change at runtime (a dir toggle), so read it on every render.
+  useLayoutEffect(() => {
+    if (track.current) sign.set(getComputedStyle(track.current).direction === "rtl" ? -1 : 1);
+  });
   useLayoutEffect(() => {
     const el = track.current;
     if (!el) return;
-    sign.set(getComputedStyle(el).direction === "rtl" ? -1 : 1);
     const ro = new ResizeObserver(() => setWidth(el.offsetWidth));
     ro.observe(el);
     setWidth(el.offsetWidth);
@@ -156,15 +159,22 @@ export function GlassSlider({
   }, [sign]);
 
   const aimed = useRef<number | null>(null);
-  const springTo = (px: number, velocity = 0) => {
+  const measuredWidth = useRef(0);
+  const springTo = (px: number, velocity?: number) => {
     aimed.current = px;
-    return animate(pos, px, reduce ? { type: "spring", stiffness: 700, damping: 70 } : { type: "spring", stiffness: 420, damping: Math.max(14, 34 - bounce * 0.2), velocity });
+    return animate(pos, px, reduce ? { type: "spring", stiffness: 700, damping: 70 } : { type: "spring", stiffness: 420, damping: Math.max(14, 34 - bounce * 0.2), ...(velocity === undefined ? {} : { velocity }) });
   };
 
   // Keep the thumb on the value when it changes from outside or the track resizes.
   useEffect(() => {
     const px = toPx(value);
-    if (!drag.current && (aimed.current === null || Math.abs(px - aimed.current) > 0.5)) springTo(px);
+    if (drag.current) return;
+    if (aimed.current === null || measuredWidth.current !== width) {
+      // First measure or a resize: place the thumb, don't fly it in.
+      measuredWidth.current = width;
+      aimed.current = px;
+      pos.jump(px);
+    } else if (Math.abs(px - aimed.current) > 0.5) springTo(px);
     // springTo/toPx are recreated each render; value and width are what matter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, width]);

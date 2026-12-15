@@ -217,6 +217,7 @@ export function LargeTitle({ title = "Notes", backLabel = "Folders", items = NOT
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return; // the search field keeps its own keys
           const page = viewH - BAR_H - 24;
           const step: Record<string, number> = { ArrowDown: 48, ArrowUp: -48, PageDown: page, PageUp: -page, " ": e.shiftKey ? -page : page };
           if (e.key in step) scrollTo(scroll.get() + step[e.key]);

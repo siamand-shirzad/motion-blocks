@@ -38,9 +38,18 @@ function LiquidGlass({ radius, blur = 12, refraction = 40, tint, className }: { 
     setLens(canRefract());
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setBox({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) }));
+    // This glass morphs in width, so rebuild the displacement map once the size settles, not every frame
+    // (until then the old map is stretched to fit, which reads fine mid-morph).
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setBox({ w: Math.round(el.offsetWidth), h: Math.round(el.offsetHeight) }), 90);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      window.clearTimeout(timer);
+      ro.disconnect();
+    };
   }, []);
   const on = lens && refraction > 0 && box.w > 0 && box.h > 0;
   const blurFilter = `blur(${blur}px) saturate(1.8)`;
@@ -85,6 +94,8 @@ export type GlassSearchProps = {
   bounce?: number;
   /** Lensing strength of the rim in px (Chromium only). */
   refraction?: number;
+  /** Most suggestions shown at once. */
+  maxResults?: number;
   defaultOpen?: boolean;
   className?: string;
 };
@@ -99,6 +110,7 @@ export function GlassSearch({
   width = 280,
   bounce = 35,
   refraction = 30,
+  maxResults = 4,
   defaultOpen = false,
   className,
 }: GlassSearchProps) {
@@ -111,7 +123,7 @@ export function GlassSearch({
   const trigger = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(open);
 
-  const results = query ? suggestions.filter((s) => s.toLowerCase().includes(query.trim().toLowerCase())) : suggestions;
+  const results = (query ? suggestions.filter((s) => s.toLowerCase().includes(query.trim().toLowerCase())) : suggestions).slice(0, maxResults);
   const spring = reduce ? { type: "spring" as const, stiffness: 600, damping: 60 } : { type: "spring" as const, stiffness: 380, damping: Math.max(14, 32 - bounce * 0.18) };
 
   // Focus follows the morph: into the field on open, back to the button on close.
@@ -153,7 +165,7 @@ export function GlassSearch({
     <div className={cn("relative flex max-w-full flex-col items-start gap-2", className)}>
       <div className="flex max-w-full items-center">
         <motion.div
-          className="relative shrink rounded-full text-foreground shadow-raised"
+          className="relative shrink overflow-hidden rounded-full text-foreground shadow-raised"
           initial={false}
           animate={{ width: open ? width : SIZE }}
           transition={spring}
@@ -191,7 +203,7 @@ export function GlassSearch({
               onClick={() => setOpen(true)}
               whileTap={{ scale: 0.9 }}
               transition={spring}
-              className="relative flex size-full items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="relative flex size-full items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
             >
               <Search className="size-5" />
             </motion.button>
@@ -199,15 +211,16 @@ export function GlassSearch({
         </motion.div>
         <AnimatePresence initial={false}>
           {open && (
-            // The close button starts tucked under the field's end and splits away from it.
+            // The close button starts as a tiny drop at the field's end and splits away from it.
+            // (Scale, not opacity: a fading parent would cut the glass off from its backdrop.)
             <motion.button
               key="close"
               type="button"
               aria-label="Close search"
               onClick={close}
-              initial={{ marginInlineStart: -SIZE, scale: 0.5, opacity: 0 }}
-              animate={{ marginInlineStart: 8, scale: 1, opacity: 1 }}
-              exit={{ marginInlineStart: -SIZE, scale: 0.5, opacity: 0 }}
+              initial={{ marginInlineStart: -SIZE / 2, scale: 0 }}
+              animate={{ marginInlineStart: 8, scale: 1 }}
+              exit={{ marginInlineStart: -SIZE / 2, scale: 0 }}
               whileTap={{ scale: 0.9 }}
               transition={{ ...spring, delay: reduce ? 0 : 0.05 }}
               className="relative flex shrink-0 items-center justify-center rounded-full text-foreground shadow-raised outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -226,9 +239,9 @@ export function GlassSearch({
             id={listId}
             role="listbox"
             aria-label="Suggestions"
-            initial={{ opacity: 0, y: -8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            initial={{ y: -10, scale: 0.6 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ y: -10, scale: 0, transition: { type: "spring", stiffness: 600, damping: 50 } }}
             transition={spring}
             className="relative w-full max-w-full origin-top rounded-3xl p-1.5 text-foreground shadow-raised"
             style={{ width }}

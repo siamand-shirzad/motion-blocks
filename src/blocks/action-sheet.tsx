@@ -3,12 +3,12 @@
 // with a separate Cancel button beneath it; the photo behind dims. Each row
 // gives press feedback (it highlights and the glass squeezes to ~0.97, then
 // springs back), and you can slide your finger across rows before lifting, as
-// on iOS. A flick down on the sheet, a tap on the dimmed area or Escape
+// on iOS. A flick down on the sheet's title, a tap on the dimmed area or Escape
 // cancels. It is a modal role="dialog": focus moves to the first action,
 // arrows move between actions, and focus returns to the trigger on close.
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from "motion/react";
 import { Copy, Heart, Share, Trash } from "lucide-react";
 
 import { cn } from "@/lib/cn";
@@ -56,7 +56,9 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 function GlassRim() {
@@ -91,6 +93,7 @@ export function ActionSheet({
   const glass = useGlass(refraction);
   const headingId = useId();
   const dragging = useRef(false);
+  const dragControls = useDragControls();
 
   const spring = reduce ? { type: "spring" as const, stiffness: 400, damping: 50 } : { type: "spring" as const, stiffness, damping: Math.max(16, 38 - bounce * 0.2) };
   const press = reduce ? { type: "spring" as const, stiffness: 600, damping: 50 } : { type: "spring" as const, stiffness: 700, damping: 28 };
@@ -178,6 +181,8 @@ export function ActionSheet({
             exit={{ y: "115%", scale: 0.98, transition: { type: "spring", stiffness: 500, damping: 45 } }}
             transition={spring}
             drag="y"
+            dragListener={false}
+            dragControls={dragControls}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0.08, bottom: 0.6 }}
             onDragStart={() => {
@@ -220,7 +225,8 @@ export function ActionSheet({
               className={cn(GLASS, "relative overflow-hidden rounded-[1.4rem]")}
             >
               <GlassRim />
-              <div className="relative px-4 pb-2 pt-3 text-center">
+              {/* The title area is the drag handle; rows are for slide-to-select. */}
+              <div className="relative cursor-grab px-4 pb-2 pt-3 text-center active:cursor-grabbing" onPointerDown={(e) => dragControls.start(e)}>
                 <p id={headingId} className="text-xs font-semibold text-muted-foreground">{title}</p>
                 {message && <p className="text-[11px] text-muted-foreground">{message}</p>}
               </div>

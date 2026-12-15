@@ -138,9 +138,9 @@ export function GlassSwitch({
   });
 
   const target = useRef(on);
-  const settle = (next: boolean, velocity = 0) => {
+  const settle = (next: boolean, velocity?: number) => {
     target.current = next;
-    animate(x, next ? TRAVEL : 0, reduce ? { type: "spring", stiffness: 600, damping: 60 } : { type: "spring", stiffness: 430, damping: Math.max(14, 32 - bounce * 0.18), velocity });
+    animate(x, next ? TRAVEL : 0, reduce ? { type: "spring", stiffness: 600, damping: 60 } : { type: "spring", stiffness: 430, damping: Math.max(14, 32 - bounce * 0.18), ...(velocity === undefined ? {} : { velocity }) });
   };
   // Follow outside changes to `checked`.
   useEffect(() => {
@@ -159,6 +159,7 @@ export function GlassSwitch({
   const onPointerDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (disabled || (e.pointerType === "mouse" && e.button !== 0)) return;
     x.stop();
+    skipClick.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { id: e.pointerId, start: e.clientX, x0: x.get(), moved: false, samples: [{ x: x.get(), t: e.timeStamp }] };
     pressed.set(1);

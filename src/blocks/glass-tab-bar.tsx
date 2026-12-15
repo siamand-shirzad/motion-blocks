@@ -158,7 +158,7 @@ export function GlassTabBar({
     const zeta = reduce ? 1 : 1 - (bounce / 100) * 0.55;
     return { type: "spring" as const, stiffness: k, damping: 2 * Math.sqrt(k) * zeta };
   };
-  const moveTo = (i: number, velocity = 0) => {
+  const moveTo = (i: number, velocity?: number) => {
     const r = rects.current[i];
     if (!r) return;
     restWidth.current = r.width;
@@ -170,12 +170,12 @@ export function GlassTabBar({
     const forward = r.left + r.width / 2 > (a.get() + b.get()) / 2;
     const fast = springFor(600);
     const slow = springFor(600 * (1 - 0.72 * (stretch / 100)));
-    animate(forward ? b : a, forward ? r.left + r.width : r.left, { ...fast, velocity });
-    animate(forward ? a : b, forward ? r.left : r.left + r.width, { ...slow, velocity: velocity * 0.6 });
+    animate(forward ? b : a, forward ? r.left + r.width : r.left, { ...fast, ...(velocity === undefined ? {} : { velocity }) });
+    animate(forward ? a : b, forward ? r.left : r.left + r.width, { ...slow, ...(velocity === undefined ? {} : { velocity: velocity * 0.6 }) });
   };
 
   const placed = useRef(false);
-  const pendingVelocity = useRef(0);
+  const pendingVelocity = useRef<number | undefined>(undefined);
   const indexRef = useRef(index);
   indexRef.current = index;
   useLayoutEffect(() => {
@@ -189,7 +189,7 @@ export function GlassTabBar({
       b.set(r.left + r.width);
     } else if (!drag.current) {
       moveTo(index, pendingVelocity.current);
-      pendingVelocity.current = 0;
+      pendingVelocity.current = undefined;
     }
     // moveTo/measure read refs only; the lozenge moves when the selection changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -212,7 +212,7 @@ export function GlassTabBar({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const select = (i: number, velocity = 0) => {
+  const select = (i: number, velocity?: number) => {
     const next = tabs[i];
     if (!next) return;
     if (i === index) return moveTo(i, velocity);

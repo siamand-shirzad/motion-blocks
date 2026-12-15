@@ -133,7 +133,7 @@ function SampleList() {
 }
 
 export function GlassSheet({
-  detents = [0.22, 0.55, 0.94],
+  detents = [0.3, 0.58, 0.94],
   defaultDetent = 1,
   onDetentChange,
   title = "Coffee nearby",
@@ -169,10 +169,10 @@ export function GlassSheet({
     return () => ro.disconnect();
   }, []);
 
-  const settle = (i: number, velocity = 0) => {
-    animate(y, yFor(i), reduce ? { type: "spring", stiffness: 600, damping: 60 } : { type: "spring", stiffness: 380, damping: Math.max(18, 36 - bounce * 0.18), velocity });
+  const settle = (i: number, velocity?: number) => {
+    animate(y, yFor(i), reduce ? { type: "spring", stiffness: 600, damping: 60 } : { type: "spring", stiffness: 380, damping: Math.max(18, 36 - bounce * 0.18), ...(velocity === undefined ? {} : { velocity }) });
   };
-  const goTo = (i: number, velocity = 0) => {
+  const goTo = (i: number, velocity?: number) => {
     const next = Math.max(0, Math.min(detents.length - 1, i));
     settle(next, velocity);
     if (next !== detent) {
@@ -188,16 +188,21 @@ export function GlassSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [H]);
 
-  const drag = useRef<{ id: number; startY: number; y0: number; samples: { y: number; t: number }[] } | null>(null);
+  const drag = useRef<{ id: number; startY: number; y0: number; moved: boolean; samples: { y: number; t: number }[] } | null>(null);
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    y.stop();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { id: e.pointerId, startY: e.clientY, y0: y.get(), samples: [{ y: y.get(), t: e.timeStamp }] };
+    y.stop(); // Catch it mid-flight.
+    drag.current = { id: e.pointerId, startY: e.clientY, y0: y.get(), moved: false, samples: [{ y: y.get(), t: e.timeStamp }] };
   };
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
+    if (!d.moved) {
+      // Capture only once it is a drag, so a tap still reaches the grabber button.
+      if (Math.abs(e.clientY - d.startY) < 4) return;
+      d.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
     const raw = d.y0 + (e.clientY - d.startY);
     const v = raw < 0 ? rubber(raw, 40) : raw > yBottom ? yBottom + rubber(raw - yBottom, 40) : raw;
     y.set(v);
@@ -207,16 +212,24 @@ export function GlassSheet({
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
+    if (!d.moved) {
+      // A tap that stopped a glide: settle on the nearest detent.
+      if (Math.abs(y.get() - yFor(detent)) > 1) goTo(nearestTo(y.get()));
+      return;
+    }
     const first = d.samples[0];
     const last = d.samples[d.samples.length - 1];
     const dt = (last.t - first.t) / 1000;
     const velocity = dt > 0 && e.timeStamp - last.t < 80 ? (last.y - first.y) / dt : 0;
-    const projected = y.get() + velocity * 0.2;
+    goTo(nearestTo(y.get() + velocity * 0.2), velocity);
+  };
+
+  const nearestTo = (at: number) => {
     let best = 0;
     detents.forEach((_, i) => {
-      if (Math.abs(yFor(i) - projected) < Math.abs(yFor(best) - projected)) best = i;
+      if (Math.abs(yFor(i) - at) < Math.abs(yFor(best) - at)) best = i;
     });
-    goTo(best, velocity);
+    return best;
   };
 
   const onHandleKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -251,7 +264,7 @@ export function GlassSheet({
             aria-label={`Resize sheet, now ${name}`}
             onKeyDown={onHandleKey}
             onClick={() => goTo((detent + 1) % detents.length)}
-            className="mx-auto flex h-6 w-14 items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="mx-auto -mb-1.5 flex h-10 w-16 items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <span className="h-1.5 w-9 rounded-full bg-foreground/30" />
           </button>

@@ -158,7 +158,7 @@ export function GlassSegmented({
     const zeta = reduce ? 1 : 1 - (bounce / 100) * 0.55;
     return { type: "spring" as const, stiffness: k, damping: 2 * Math.sqrt(k) * zeta };
   };
-  const moveTo = (i: number, velocity = 0) => {
+  const moveTo = (i: number, velocity?: number) => {
     const r = rects.current[i];
     if (!r) return;
     restWidth.current = r.width;
@@ -171,13 +171,13 @@ export function GlassSegmented({
     const slow = springFor(620 * (1 - 0.72 * (stretch / 100)));
     const forward = r.left + r.width / 2 > (a.get() + b.get()) / 2;
     // The edge facing the destination leads; the other trails, so the drop elongates.
-    animate(forward ? b : a, forward ? r.left + r.width : r.left, { ...fast, velocity });
-    animate(forward ? a : b, forward ? r.left : r.left + r.width, { ...slow, velocity: velocity * 0.6 });
+    animate(forward ? b : a, forward ? r.left + r.width : r.left, { ...fast, ...(velocity === undefined ? {} : { velocity }) });
+    animate(forward ? a : b, forward ? r.left : r.left + r.width, { ...slow, ...(velocity === undefined ? {} : { velocity: velocity * 0.6 }) });
   };
 
   // First measure snaps; later index changes animate; resizes re-measure and snap.
   const placed = useRef(false);
-  const pendingVelocity = useRef(0);
+  const pendingVelocity = useRef<number | undefined>(undefined);
   useLayoutEffect(() => {
     measure();
     const r = rects.current[index];
@@ -190,7 +190,7 @@ export function GlassSegmented({
     } else if (!drag.current) {
       // A drag release hands over its velocity so the landing keeps the flick's momentum.
       moveTo(index, pendingVelocity.current);
-      pendingVelocity.current = 0;
+      pendingVelocity.current = undefined;
     }
     // `moveTo` and `measure` read refs only; re-run when the selection changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -214,7 +214,7 @@ export function GlassSegmented({
   const indexRef = useRef(index);
   indexRef.current = index;
 
-  const select = (i: number, velocity = 0) => {
+  const select = (i: number, velocity?: number) => {
     const next = options[i];
     if (!next) return;
     if (next.value !== value) {
@@ -226,7 +226,7 @@ export function GlassSegmented({
   };
 
   // Grab the selected lozenge and slide it.
-  const drag = useRef<{ id: number; offset: number; w: number; samples: { x: number; t: number }[] } | null>(null);
+  const drag = useRef<{ id: number; offset: number; w: number; startX: number; moved: boolean; samples: { x: number; t: number }[] } | null>(null);
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const host = bar.current;
@@ -238,13 +238,15 @@ export function GlassSegmented({
     b.stop();
     e.currentTarget.setPointerCapture(e.pointerId);
     const w = b.get() - a.get();
-    drag.current = { id: e.pointerId, offset: px - a.get(), w, samples: [{ x: a.get(), t: e.timeStamp }] };
+    drag.current = { id: e.pointerId, offset: px - a.get(), w, startX: e.clientX, moved: false, samples: [{ x: a.get(), t: e.timeStamp }] };
     pressed.set(1);
   };
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     const host = bar.current;
     if (!d || d.id !== e.pointerId || !host) return;
+    if (!d.moved && Math.abs(e.clientX - d.startX) < 4) return;
+    d.moved = true;
     const list = rects.current;
     const min = list[0].left;
     const max = list[list.length - 1].left + list[list.length - 1].width - d.w;
@@ -259,6 +261,14 @@ export function GlassSegmented({
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
     pressed.set(0);
+    const host = bar.current;
+    if (!d.moved && host) {
+      // A tap on the lozenge (even mid-flight): choose the segment under the finger.
+      const px = e.clientX - host.getBoundingClientRect().left;
+      const hit = rects.current.findIndex((r) => px >= r.left && px <= r.left + r.width);
+      select(hit >= 0 ? hit : index);
+      return;
+    }
     const first = d.samples[0];
     const last = d.samples[d.samples.length - 1];
     const dt = (last.t - first.t) / 1000;
@@ -320,7 +330,7 @@ export function GlassSegmented({
             tabIndex={selected ? 0 : -1}
             onClick={() => select(i)}
             className={cn(
-              "relative z-10 flex h-10 min-w-16 items-center justify-center gap-1.5 rounded-full px-4 text-sm outline-none transition-colors duration-200 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              "relative z-10 flex h-10 min-w-14 items-center justify-center gap-1.5 rounded-full px-3 text-sm outline-none transition-colors duration-200 focus-visible:ring-[3px] focus-visible:ring-ring/50",
               selected ? "font-semibold text-foreground" : "font-medium text-foreground/70 hover:text-foreground",
             )}
           >

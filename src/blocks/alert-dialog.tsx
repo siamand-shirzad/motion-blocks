@@ -47,7 +47,9 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 function GlassRim() {

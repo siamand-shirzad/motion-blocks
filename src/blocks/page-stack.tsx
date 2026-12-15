@@ -86,9 +86,13 @@ function Page({
   const x = useTransform(progress, (p) => (role === "top" ? p * width * sign : role === "under" ? -(1 - p) * width * parallax * sign : 0));
   const shade = useTransform(progress, (p) => (role === "under" ? (1 - p) * dim : 0));
 
+  const mounted = useRef(false);
   useEffect(() => {
-    if (role === "top") requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
-  }, [role]);
+    // Focus follows navigation (a push, or a pop revealing this page), but not the first render of the root.
+    const first = !mounted.current;
+    mounted.current = true;
+    if (role === "top" && !(first && depth === 0)) requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+  }, [role, depth]);
 
   return (
     <motion.section

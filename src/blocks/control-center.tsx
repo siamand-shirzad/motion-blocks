@@ -44,7 +44,9 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 const GLASS = "[--rim:color-mix(in_oklab,var(--card)_80%,transparent)] dark:[--rim:color-mix(in_oklab,var(--foreground)_24%,transparent)] bg-[color-mix(in_oklab,var(--card)_28%,transparent)] text-primary-foreground";
@@ -175,10 +177,11 @@ export function ControlCenter({ stiffness = 380, bounce = 30, refraction = 16, s
           ) : (
           <motion.div layoutId="cc-connect" style={{ ...glass.style, borderRadius: 26 }} transition={morph} className={cn(tile, "col-span-2 row-span-2")}>
             <span aria-hidden className={RIM} />
-            <motion.div layout="position" className="grid size-full grid-cols-2 place-items-center p-2">
+            {/* The glass itself expands the module (as on iOS); the toggles sit above it. */}
+            <button type="button" data-cc="connect" aria-label="Expand connectivity" aria-expanded={false} onClick={expand("connect")} className="absolute inset-0 rounded-[inherit] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50" />
+            <motion.div layout="position" className="pointer-events-none relative grid size-full grid-cols-2 place-items-center p-2 [&>*]:pointer-events-auto">
               {connectToggles}
             </motion.div>
-            <button type="button" data-cc="connect" aria-label="Expand connectivity" aria-expanded={false} onClick={expand("connect")} className="absolute bottom-1 end-1 size-10 rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" />
           </motion.div>
           )}
 
@@ -229,10 +232,10 @@ export function ControlCenter({ stiffness = 380, bounce = 30, refraction = 16, s
             </span>
             <span className="text-xs font-semibold">{toggles.focus ? "Do Not Disturb" : "Focus"}</span>
           </motion.button>
-          <div className="row-span-2" style={glass.style}>
+          <div className="row-span-2 rounded-[1.4rem]" style={glass.style}>
             <PillSlider value={bright} onChange={setBright} label="Brightness" icon={<SunMedium className="size-5" />} />
           </div>
-          <div className="row-span-2" style={glass.style}>
+          <div className="row-span-2 rounded-[1.4rem]" style={glass.style}>
             <PillSlider value={volume} onChange={setVolume} label="Volume" icon={<Volume2 className="size-5" />} />
           </div>
           <div className="col-span-2 grid grid-cols-2 place-items-center">

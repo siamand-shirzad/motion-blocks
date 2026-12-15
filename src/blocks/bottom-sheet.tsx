@@ -61,7 +61,9 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 /** The specular rim: a bright top edge and a hairline that catch the light. */
@@ -174,10 +176,22 @@ export function BottomSheet({
     anim.current = animate(y, to, spring(velocity));
   };
 
-  // Follow open state and stage size.
+  // Follow open state and detent on a spring; a resize alone just re-pins the sheet.
+  const prev = useRef<{ open: boolean; detent: number } | null>(null);
+  const flung = useRef<number | null>(null);
   useEffect(() => {
-    settle(open ? restY(Math.min(detent, sorted.length - 1)) : height);
-    if (open) requestAnimationFrame(() => grabber.current?.focus({ preventScroll: true }));
+    const target = open ? restY(Math.min(detent, sorted.length - 1)) : height;
+    const p = prev.current;
+    prev.current = { open, detent };
+    if (!p || (p.open === open && p.detent === detent)) {
+      anim.current?.stop();
+      y.jump(target);
+      return;
+    }
+    // A release already launched this spring with the finger's velocity; don't restart it.
+    if (flung.current !== null && Math.abs(flung.current - target) < 0.5) flung.current = null;
+    else settle(target);
+    if (open && !p.open) requestAnimationFrame(() => grabber.current?.focus({ preventScroll: true }));
     // settle/restY are recreated each render; re-run only for the inputs that move the sheet.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, height, detent, sorted.length]);
@@ -202,13 +216,19 @@ export function BottomSheet({
     const d = drag.current;
     drag.current = null;
     if (!d || d.id !== e.pointerId) return;
-    if (!d.moved) return settle(restY(detent));
+    if (!d.moved) {
+      // The header captures the pointer, so a tap on the grabber is handled here: it cycles the detents.
+      if ((e.target as HTMLElement).closest("[data-grabber]")) setDetent((i) => (i + 1) % sorted.length);
+      else settle(restY(detent));
+      return;
+    }
     const v = y.getVelocity();
     const projected = y.get() + v * PROJECT_S;
     // Dismiss on a hard flick down, or when the projection lands below the lowest detent's midpoint to closed.
     if (v > DISMISS_VELOCITY || projected > (restY(0) + height) / 2) {
       anim.current?.stop();
       anim.current = animate(y, height, spring(v));
+      flung.current = height;
       setOpen(false);
       return;
     }
@@ -216,6 +236,7 @@ export function BottomSheet({
     sorted.forEach((_, i) => {
       if (Math.abs(restY(i) - projected) < Math.abs(restY(best) - projected)) best = i;
     });
+    flung.current = best !== detent ? restY(best) : null;
     setDetent(best);
     settle(restY(best), v);
   };
@@ -286,12 +307,15 @@ export function BottomSheet({
               } else return;
               e.preventDefault();
             }}
-            onClick={() => setDetent((i) => (i + 1) % sorted.length)}
-            className="mx-auto flex h-6 w-16 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            data-grabber
+            onClick={(e) => {
+              if (e.detail === 0) setDetent((i) => (i + 1) % sorted.length); // keyboard activation
+            }}
+            className="mx-auto flex h-10 w-16 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <span className="h-1.5 w-9 rounded-full bg-[color-mix(in_oklab,var(--foreground)_28%,transparent)]" />
           </button>
-          <div className="flex items-center justify-between px-5 pb-2">
+          <div className="-mt-2 flex items-center justify-between px-5 pb-1">
             <h2 className="text-lg font-bold tracking-tight">{title}</h2>
             <button
               type="button"

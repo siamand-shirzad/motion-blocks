@@ -32,7 +32,8 @@ export type IosPickerProps = {
 };
 
 const ROW_H = 34;
-const VISIBLE = 7;
+const VISIBLE = 6; // rows of height in the window
+const RENDER = 7; // rows rendered each side of the selection
 const PROJECT_S = 0.2;
 
 const rubberBand = (over: number, dim: number, c: number) => (1 - 1 / ((Math.abs(over) * c) / dim + 1)) * dim * Math.sign(over);
@@ -60,11 +61,13 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 /** One row on the drum: placed by its angle around the cylinder. */
-function DrumRow({ index, offset, curvature, text, align, onPick }: { index: number; offset: MotionValue<number>; curvature: number; text: string; align: string; onPick: () => void }) {
+function DrumRow({ index, offset, curvature, text, align }: { index: number; offset: MotionValue<number>; curvature: number; text: string; align: string }) {
   const radius = ROW_H / curvature;
   const theta = useTransform(offset, (o) => ((index * ROW_H + o) / ROW_H) * curvature);
   const y = useTransform(theta, (t) => (Math.abs(t) > Math.PI / 2 ? Math.sign(t) * radius : radius * Math.sin(t)));
@@ -73,7 +76,6 @@ function DrumRow({ index, offset, curvature, text, align, onPick }: { index: num
   return (
     <motion.div
       aria-hidden
-      onClick={onPick}
       style={{ y, rotateX, opacity, height: ROW_H, top: `calc(50% - ${ROW_H / 2}px)` }}
       className={cn("absolute inset-x-0 flex items-center px-1 text-xl tabular-nums [backface-visibility:hidden]", align)}
     >
@@ -114,6 +116,9 @@ function Drum({ column, initial, onIndex, curvature, rubber, stiffness }: { colu
     const node = el.current;
     if (!node) return;
     const onWheel = (e: WheelEvent) => {
+      // At an end, let the page scroll on instead of trapping the wheel.
+      const at = Math.round(-offset.get() / ROW_H);
+      if ((e.deltaY < 0 && at <= 0) || (e.deltaY > 0 && at >= n - 1)) return;
       e.preventDefault();
       wheelLock.current += e.deltaY;
       if (Math.abs(wheelLock.current) < 30) return;
@@ -187,8 +192,8 @@ function Drum({ column, initial, onIndex, curvature, rubber, stiffness }: { colu
       style={{ height: viewH }}
     >
       {column.options.map((text, i) =>
-        Math.abs(i - index) <= VISIBLE ? (
-          <DrumRow key={i} index={i} offset={offset} curvature={curvature} text={text} align={column.align === "end" ? "justify-end" : column.align === "start" ? "justify-start" : "justify-center"} onPick={() => undefined} />
+        Math.abs(i - index) <= RENDER ? (
+          <DrumRow key={i} index={i} offset={offset} curvature={curvature} text={text} align={column.align === "end" ? "justify-end" : column.align === "start" ? "justify-start" : "justify-center"} />
         ) : null,
       )}
     </div>
@@ -225,7 +230,7 @@ export function IosPicker({ columns = DEFAULT_COLUMNS, defaultValue = [6, 30, 0]
           style={{ height: ROW_H, ...glass.style }}
           className="absolute inset-x-3 top-1/2 -translate-y-1/2 rounded-xl bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] shadow-[inset_0_1px_0_color-mix(in_oklab,var(--card)_90%,transparent),inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_6%,transparent)]"
         />
-        <div dir="ltr" role="group" aria-label="Alarm time" className="relative flex gap-1 [mask-image:linear-gradient(transparent,black_25%,black_75%,transparent)]">
+        <div dir="ltr" role="group" aria-label="Alarm time" className="relative flex gap-1 [mask-image:linear-gradient(transparent,var(--foreground)_22%,var(--foreground)_78%,transparent)]">
           {columns.map((c, ci) => (
             <Drum
               key={c.label}

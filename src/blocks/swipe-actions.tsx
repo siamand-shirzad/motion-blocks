@@ -32,7 +32,6 @@ const INBOX: Message[] = [
   { id: "m1", from: "Maya Patel", subject: "Flight change for Friday", preview: "They moved us to the 7:40, still fine?", time: "9:41", unread: true, flagged: false },
   { id: "m2", from: "Linear", subject: "3 issues assigned to you", preview: "ENG-212 Sheet detents ignore velocity…", time: "8:15", unread: true, flagged: false },
   { id: "m3", from: "Daniel Kim", subject: "Lunch on Thursday?", preview: "There's a new ramen place on Valencia", time: "Yesterday", unread: false, flagged: false },
-  { id: "m4", from: "Apple", subject: "Your receipt from Apple", preview: "iCloud+ 200 GB · $2.99", time: "Monday", unread: false, flagged: false },
 ];
 
 const PROJECT_S = 0.2;
@@ -106,17 +105,20 @@ function Row({
     anim.current = animate(x, target, spring(velocity));
   };
 
+  const selfClosed = useRef(false);
   // Close when another row opens (or Escape).
   useEffect(() => {
-    if (!open && x.get() !== 0 && !drag.current) to(0);
+    if (selfClosed.current) selfClosed.current = false; // this row already launched its own close spring
+    else if (!open && x.get() !== 0 && !drag.current) to(0);
     // to() is recreated each render; only the open flag matters here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
   useEffect(() => () => anim.current?.stop(), []);
 
   const drag = useRef<{ id: number; sx: number; sy: number; from: number; axis: "x" | "y" | null } | null>(null);
+  const deleting = useRef(false);
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (deleting.current || (e.pointerType === "mouse" && e.button !== 0)) return;
     anim.current?.stop();
     drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, from: x.get(), axis: null };
   };
@@ -151,12 +153,14 @@ function Row({
     const projected = x.get() + v * PROJECT_S;
     if (fullSwipe && (over || projected < -width * 0.85)) {
       anim.current?.stop();
+      deleting.current = true; // a flying row can't be caught, so the delete always lands
       anim.current = animate(x, -width * 1.05, { ...spring(v), stiffness: 500 });
       anim.current.finished.then(onDelete);
       return;
     }
     const targets = [restTrail, 0, restLead];
     const best = targets.reduce((a, b) => (Math.abs(b - projected) < Math.abs(a - projected) ? b : a));
+    if (best === 0 && open) selfClosed.current = true;
     onOpen(best !== 0);
     to(best, v);
   };
@@ -205,7 +209,16 @@ function Row({
       exit={{ height: 0, opacity: 0, transition: { duration: 0.25, ease: [0.3, 0, 0.2, 1] } }}
       className="relative overflow-hidden border-b border-[color-mix(in_oklab,var(--border)_80%,transparent)] last:border-b-0"
     >
-      <div ref={row} className="relative">
+      <div
+        ref={row}
+        className="relative"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            onOpen(false);
+            to(0);
+          }
+        }}
+      >
         {side(leading, false)}
         {side(trailing, true)}
         <motion.div
@@ -214,12 +227,6 @@ function Row({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              onOpen(false);
-              to(0);
-            }
-          }}
           className="relative flex touch-pan-y select-none gap-3 bg-card px-4 py-2.5"
         >
           <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", msg.unread ? "bg-primary" : "bg-transparent")} aria-label={msg.unread ? "Unread" : undefined} />

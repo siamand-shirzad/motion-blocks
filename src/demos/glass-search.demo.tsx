@@ -46,7 +46,7 @@ export default function Demo({ width, bounce, refraction }: { width: number; bou
   return (
     <div className="relative isolate h-64 w-80 max-w-full overflow-hidden rounded-3xl p-4">
       <MapBackdrop />
-      <GlassSearch placeholder="Search Maps" suggestions={PLACES} onSearch={setFound} width={width} bounce={bounce} refraction={refraction} />
+      <GlassSearch placeholder="Search Maps" suggestions={PLACES} onSearch={setFound} maxResults={3} width={width} bounce={bounce} refraction={refraction} />
       <p className="absolute inset-x-4 bottom-3 truncate text-center text-xs font-medium text-foreground/80" aria-live="polite">
         {found ? `Directions to ${found}` : "Tap the search button"}
       </p>

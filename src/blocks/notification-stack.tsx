@@ -37,8 +37,8 @@ const NOTES: Note[] = [
   { id: "n4", app: "Mail", icon: Mail, tone: "bg-chart-1", title: "Linear", body: "3 issues were assigned to you", time: "1h ago" },
 ];
 
-const CARD_H = 64;
-const GAP = 8;
+const CARD_H = 52;
+const GAP = 6;
 const PROJECT_S = 0.2;
 
 const rubberBand = (over: number, dim: number, c: number) => (1 - 1 / ((Math.abs(over) * c) / dim + 1)) * dim * Math.sign(over);
@@ -60,7 +60,9 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 const GLASS = "[--rim:color-mix(in_oklab,var(--card)_90%,transparent)] dark:[--rim:color-mix(in_oklab,var(--foreground)_24%,transparent)] bg-[color-mix(in_oklab,var(--card)_55%,transparent)]";
@@ -171,8 +173,8 @@ function Card({
         className={cn(GLASS, "group relative flex touch-pan-y select-none items-center gap-2.5 rounded-[1.25rem] px-3 shadow-raised")}
       >
         <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_var(--rim),inset_0_0_0_1px_color-mix(in_oklab,var(--rim)_40%,transparent)]" />
-        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-[10px] text-background", note.tone)}>
-          <note.icon className="size-5" />
+        <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[9px] text-background", note.tone)}>
+          <note.icon className="size-[18px]" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline justify-between gap-2">

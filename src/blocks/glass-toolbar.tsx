@@ -205,8 +205,9 @@ export function GlassToolbar({
   return (
     <div className={cn("relative inline-flex", className)}>
       {tooltips && (
-        <motion.div aria-hidden className="pointer-events-none absolute -top-11 left-0 z-20" style={{ x: centre, opacity }}>
-          <span className="absolute left-0 flex h-7 -translate-x-1/2 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-foreground shadow-raised">
+        // Grows from just above the bar. Scale, not opacity: a fading parent would cut the glass off from its backdrop.
+        <motion.div aria-hidden className="pointer-events-none absolute -top-2 left-0 z-20" style={{ x: centre, scale: opacity }}>
+          <span className="absolute bottom-0 left-0 flex h-7 -translate-x-1/2 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-foreground shadow-raised">
             <LiquidGlass radius={999} blur={16} refraction={0} tint="color-mix(in oklch, var(--card) 60%, transparent)" />
             <span className="relative">{hover?.label}</span>
           </span>

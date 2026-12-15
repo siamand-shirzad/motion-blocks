@@ -62,12 +62,10 @@ export function useFluidHover<C extends HTMLElement = HTMLElement>({ stretch = 5
     if (!host) return;
     const c = host.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    const next = {
-      l: r.left - c.left + host.scrollLeft,
-      r: r.right - c.left + host.scrollLeft,
-      t: r.top - c.top + host.scrollTop,
-      b: r.bottom - c.top + host.scrollTop,
-    };
+    // Relative to the padding box (absolute children start inside the border), plus any scroll.
+    const ox = c.left + host.clientLeft - host.scrollLeft;
+    const oy = c.top + host.clientTop - host.scrollTop;
+    const next = { l: r.left - ox, r: r.right - ox, t: r.top - oy, b: r.bottom - oy };
     setActiveKey(key);
     const { reduce: calm, stretch: s } = live.current;
     if (!shown.current || calm) {

@@ -214,6 +214,7 @@ export function RubberList({ items, label = "Conversation", rubber = 0.55, glide
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
           const page = viewH - 40;
           const step: Record<string, number> = { ArrowDown: 44, ArrowUp: -44, PageDown: page, PageUp: -page, " ": e.shiftKey ? -page : page };
           if (e.key in step) scrollTo(scroll.get() + step[e.key]);

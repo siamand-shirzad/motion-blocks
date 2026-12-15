@@ -9,7 +9,7 @@ src/demos/<slug>.demo.tsx    `export const meta` + `export default function Demo
 
 ## The block file (`src/blocks/<slug>.tsx`)
 
-- **One self-contained file.** Imports only `react`, `motion/react`, `lucide-react` and `cn` from `@/lib/cn`. No other packages, no other local files, no network requests and no external images. Draw images with SVG, CSS gradients or initials.
+- **One self-contained file.** Imports only `react`, `motion/react`, `lucide-react`, `cn` from `@/lib/cn` and, for sound, `playSound` from `@/lib/sound`. No other packages, no other local files, no network requests and no external images. Draw images with SVG, CSS gradients or initials.
 - Starts with a short comment: what it is, how it behaves, and any accessibility notes.
 - Export the component by name in PascalCase, plus its `<Name>Props` type. Give every prop a sensible default so `<Name />` alone renders something good. Expose the tuning a designer would want, such as `corner`, `bounce` and `stagger`, as props.
 - **Theme tokens only:** `bg-background`, `bg-card`, `bg-popover`, `bg-muted`, `bg-primary`, `text-primary-foreground`, `text-muted-foreground`, `border`, `ring-ring`, `bg-accent`, `text-success`/`bg-success`, `warning`, `destructive`, and `chart-1` to `chart-5`. Use `var(--primary)` and the other variables in SVG or canvas. Never use raw palette colours (`red-500`, `#3b82f6`). Use `shadow-card` and `shadow-raised` for elevation.
@@ -42,3 +42,13 @@ export default function Demo({ corner }: { corner: number }) {
 
 - The demo renders the block with believable English sample data (no lorem ipsum). It must look good in a card about 22rem wide and 16rem tall, and in the larger detail stage. Keep it self-sizing and centred, with no fixed full-page layout.
 - The demo is interactive: show the real behaviour, not a screenshot.
+
+## Sound
+
+`src/lib/sound.ts` synthesises 28 short UI sounds with the Web Audio API (no files). Blocks that a finger or key actually operates play them with `playSound(name)`; it is silent until the first user gesture and when the visitor has muted sound, so a block never needs its own check. Pick the sound that matches the event, and keep it sparse:
+
+- press and release of a button: `press` / `release` (or one `click`); a switch: `toggle-on` / `toggle-off`; a checkbox: `check` / `uncheck`;
+- a slider, stepper, wheel or picker stepping to a new value: `tick` with `value` 0–1 (pitch follows position); typing: `type`;
+- open/close of a menu, sheet or dialog: `open` / `close`; a swipe or flick: `swipe`; send/receive: `send` / `receive`; a toast: `notify`; finished/failed: `success` / `error`; delete: `delete`.
+
+Never play a sound on mere render, on a timer without a user action, or on hover except where the hover itself is the interaction (`hover` is very quiet).

@@ -1,7 +1,8 @@
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Bookmark, BookmarkCheck, Check, Code2, Copy, Download, Eye, Languages, Moon, NotebookPen, RotateCcw, Search, Sun } from "lucide-react";
+import { Component, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { ArrowLeft, Bookmark, Monitor, Smartphone, Tablet, BookmarkCheck, Check, Code2, Copy, Download, Eye, Languages, Moon, NotebookPen, Volume2, VolumeX, RotateCcw, Search, Sun } from "lucide-react";
 
 import { cn } from "@/lib/cn";
+import { SOUND_NAMES, playSound, setSoundEnabled, setSoundVolume, soundState, type SoundName } from "@/lib/sound";
 import { exportMarkdown, setNote, setNotebook, toggleSaved, useNotebook, useNotes, useSaved } from "./store";
 import type { Control, DemoModule } from "./types";
 
@@ -73,6 +74,7 @@ export function App() {
           </a>
           <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">{DEMOS.length} blocks</span>
           <div className="ms-auto flex items-center gap-1">
+            <SoundControl active={slug === "sounds"} />
             <MyNotesLink active={slug === "notes"} />
             <IconToggle label={rtl ? "Switch to LTR" : "Switch to RTL"} onClick={() => setRtl(!rtl)}>
               <Languages className="size-4" />
@@ -84,8 +86,68 @@ export function App() {
           </div>
         </div>
       </header>
-      {slug === "notes" ? <NotesPage /> : current ? <Detail mod={current} /> : <Home />}
+      {slug === "sounds" ? <SoundsPage /> : slug === "notes" ? <NotesPage /> : current ? <Detail mod={current} /> : <Home />}
     </div>
+  );
+}
+
+function useSound() {
+  const on = useSyncExternalStore(soundState.subscribe, soundState.enabled);
+  const volume = useSyncExternalStore(soundState.subscribe, soundState.volume);
+  return { on, volume };
+}
+
+function SoundControl({ active }: { active: boolean }) {
+  const { on } = useSound();
+  return (
+    <div className="flex items-center">
+      <button
+        type="button"
+        aria-pressed={on}
+        aria-label={on ? "Mute sounds" : "Turn sounds on"}
+        title={on ? "Sounds on" : "Sounds off"}
+        onClick={() => { setSoundEnabled(!on); if (!on) window.setTimeout(() => playSound("toggle-on"), 30); }}
+        className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+      >
+        {on ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
+      </button>
+      <a href="#/sounds" aria-current={active ? "page" : undefined} className={cn("hidden h-9 items-center rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground sm:flex", active && "bg-muted text-foreground")}>Sounds</a>
+    </div>
+  );
+}
+
+function SoundsPage() {
+  const { on, volume } = useSound();
+  const [last, setLast] = useState<SoundName | null>(null);
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-8">
+      <h1 className="text-2xl font-semibold tracking-tight">Sounds</h1>
+      <p className="mt-1 max-w-2xl text-muted-foreground">Click, toggle, tick, success and more, generated live with the Web Audio API: no audio files to download. Copy <code className="font-mono text-sm">src/lib/sound.ts</code> and call <code className="font-mono text-sm">playSound(&quot;click&quot;)</code>. The blocks in this gallery use them too; mute them with the speaker in the header.</p>
+      <div className="my-6 flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-4 shadow-card">
+        <button type="button" aria-pressed={on} onClick={() => { setSoundEnabled(!on); if (!on) window.setTimeout(() => playSound("toggle-on"), 30); }} className="flex h-10 items-center gap-2 rounded-xl border px-3 text-sm font-medium">
+          {on ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />} {on ? "Sounds on" : "Sounds off"}
+        </button>
+        <label className="flex flex-1 items-center gap-3 text-sm">
+          <span className="font-medium">Volume</span>
+          <input type="range" min={0} max={1} step={0.05} value={volume} onChange={(e) => setSoundVolume(Number(e.target.value))} onPointerUp={() => playSound("click")} className="min-w-40 flex-1 accent-[var(--primary)]" />
+          <span className="w-10 text-end text-muted-foreground tabular-nums">{Math.round(volume * 100)}%</span>
+        </label>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        {SOUND_NAMES.map((n) => (
+          <button
+            key={n}
+            type="button"
+            onPointerDown={() => { if (!on) setSoundEnabled(true); setLast(n); playSound(n, Math.random()); }}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { setLast(n); playSound(n, Math.random()); } }}
+            className={cn("flex h-14 items-center justify-between gap-2 rounded-xl border bg-card px-3 text-start text-sm font-medium shadow-card transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50", last === n && "border-primary/50")}
+          >
+            {n}
+            <Volume2 className="size-4 text-muted-foreground" />
+          </button>
+        ))}
+      </div>
+    </main>
   );
 }
 
@@ -198,7 +260,14 @@ function Card({ mod }: { mod: DemoModule }) {
       <div data-card-stage className={cn("relative flex items-center justify-center overflow-hidden bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:16px_16px] p-4", meta.layout && meta.layout !== "default" ? "h-[26rem]" : "h-80")}>
         <div className="absolute end-3 top-3 z-20"><SaveButton slug={meta.slug} compact /></div>
         <div className="flex size-full items-center justify-center">
-          {seen && <Boundary name={meta.title}><Suspense fallback={null}><Demo {...defaults(meta.controls)} /></Suspense></Boundary>}
+          {seen && (meta.layout === "screen" ? (
+            // A whole screen rendered at 1280×800 and scaled to fit the card: live but not interactive.
+            <div aria-hidden className="pointer-events-none relative size-full overflow-hidden rounded-xl border bg-background shadow-raised [container-type:size]">
+              <div className="@container absolute start-0 top-0 h-[800px] w-[1280px] origin-top-left scale-[var(--s)] rtl:origin-top-right" style={{ ["--s" as string]: "min(calc(100cqw / 1280px), calc(100cqh / 800px))" }}>
+                <Boundary name={meta.title}><Suspense fallback={null}><Demo {...defaults(meta.controls)} /></Suspense></Boundary>
+              </div>
+            </div>
+          ) : <Boundary name={meta.title}><Suspense fallback={null}><Demo {...defaults(meta.controls)} /></Suspense></Boundary>)}
         </div>
       </div>
       <a href={`#/${meta.slug}`} className="flex items-center justify-between gap-2 border-t px-4 py-3 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50">
@@ -220,6 +289,7 @@ function Detail({ mod }: { mod: DemoModule }) {
   const [values, setValues] = useState<Record<string, unknown>>(() => defaults(meta.controls));
   const [key, setKey] = useState(0);
   const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [device, setDevice] = useState<keyof typeof DEVICES>("Desktop");
   const [copied, setCopied] = useState(false);
   const Demo = mod.default;
   const code = sourceOf(meta.slug);
@@ -252,11 +322,17 @@ function Detail({ mod }: { mod: DemoModule }) {
             data-detail-stage
             className={cn(
               "relative flex items-center justify-center overflow-hidden rounded-2xl border bg-card bg-[radial-gradient(var(--border)_1px,transparent_1px)] [background-size:18px_18px] shadow-card",
-              meta.layout === "full" ? "h-[min(48rem,calc(100dvh-12rem))] min-h-[32rem] p-0" : "min-h-[28rem] p-6",
+              meta.layout === "full" ? "h-[min(48rem,calc(100dvh-12rem))] min-h-[32rem] p-0" : meta.layout === "screen" ? "flex-col justify-start p-4 pt-14" : "min-h-[28rem] p-6",
             )}
           >
             <button type="button" aria-label="Replay" title="Replay" onClick={() => setKey((k) => k + 1)} className="absolute end-3 top-3 z-10 flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><RotateCcw className="size-4" /></button>
-            <Boundary name={meta.title} key={key}><Demo key={key} {...(values)} /></Boundary>
+            {meta.layout === "screen" ? (
+              <ScreenFrame device={device} onDevice={setDevice}>
+                <Boundary name={meta.title} key={key}><Demo key={key} {...(values)} /></Boundary>
+              </ScreenFrame>
+            ) : (
+              <Boundary name={meta.title} key={key}><Demo key={key} {...(values)} /></Boundary>
+            )}
           </div>
         ) : (
           <div className="relative overflow-hidden rounded-2xl border bg-card shadow-card">
@@ -283,6 +359,42 @@ function Detail({ mod }: { mod: DemoModule }) {
         <a href={`#/${next.slug}`} className="text-muted-foreground hover:text-foreground">{next.title} →</a>
       </nav>
     </main>
+  );
+}
+
+const DEVICES = {
+  Desktop: { w: 1280, h: 800, icon: Monitor },
+  Tablet: { w: 834, h: 1000, icon: Tablet },
+  Phone: { w: 390, h: 800, icon: Smartphone },
+} as const;
+
+/**
+ * A screen block at a real device width. Screens size themselves with container queries
+ * (@container on this frame), so Tablet and Phone show their true layouts inside a wide window.
+ */
+function ScreenFrame({ device, onDevice, children }: { device: keyof typeof DEVICES; onDevice: (d: keyof typeof DEVICES) => void; children: ReactNode }) {
+  const d = DEVICES[device];
+  return (
+    <>
+      <div role="radiogroup" aria-label="Device width" className="absolute start-3 top-3 z-10 flex rounded-xl border bg-background p-1 shadow-card">
+        {(Object.keys(DEVICES) as (keyof typeof DEVICES)[]).map((name) => {
+          const Icon = DEVICES[name].icon;
+          return (
+            <button key={name} type="button" role="radio" aria-checked={device === name} onClick={() => onDevice(name)} className={cn("flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium", device === name ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground")}>
+              <Icon className="size-4" /> {name} <span className="hidden tabular-nums text-muted-foreground sm:inline">{DEVICES[name].w}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="w-full overflow-x-auto">
+        <div
+          className={cn("@container relative mx-auto overflow-hidden border bg-background shadow-raised transition-[width] duration-300", device === "Phone" ? "rounded-[2.25rem]" : "rounded-xl")}
+          style={{ width: d.w, height: d.h }}
+        >
+          <div className="size-full overflow-auto">{children}</div>
+        </div>
+      </div>
+    </>
   );
 }
 

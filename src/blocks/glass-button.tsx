@@ -204,6 +204,7 @@ export function GlassButton({
       onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {
         onKeyDown?.(e);
         if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+          suppressClick.current = false;
           gx.set(e.currentTarget.offsetWidth / 2);
           gy.set(e.currentTarget.offsetHeight / 2);
           engage(true);

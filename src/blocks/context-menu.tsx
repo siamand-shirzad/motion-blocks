@@ -5,12 +5,13 @@
 // of it. Without lifting your finger you can slide onto an item and release
 // to choose it, as on iOS; or let go and tap. Right-click opens it too.
 // Keyboard: focus the message and press Enter, the Menu key or Shift+F10; the
-// menu is role="menu" with arrow keys, Home/End, Enter and Escape, and focus
-// returns to the message when it closes.
+// menu is role="menu" with arrow keys, Home/End, Enter and Escape (Tab reaches
+// the reaction buttons; tabbing out closes it), and focus returns to the
+// message when it closes.
 
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
-import { Copy, Forward, Heart, Reply, ThumbsDown, ThumbsUp, Trash } from "lucide-react";
+import { Copy, Heart, Reply, ThumbsDown, ThumbsUp, Trash } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
@@ -31,10 +32,9 @@ export type ContextMenuProps = {
 const ITEMS = [
   { label: "Reply", icon: Reply },
   { label: "Copy", icon: Copy },
-  { label: "Forward", icon: Forward },
   { label: "Delete", icon: Trash, destructive: true },
 ];
-const ITEM_H = 38;
+const ITEM_H = 40;
 const REACTIONS = [
   { label: "Love", icon: Heart },
   { label: "Like", icon: ThumbsUp },
@@ -58,7 +58,9 @@ function useGlass(strength: number) {
       </filter>
     </svg>
   );
-  return { svg, style: { backdropFilter: lens && strength > 0 ? `url(#${id}) ${base}` : base, WebkitBackdropFilter: base } };
+  // Same string on both keys: in Chromium the prefixed name aliases the standard one, so a bare `base` would wipe the lens.
+  const filter = lens && strength > 0 ? `url(#${id}) ${base}` : base;
+  return { svg, style: { backdropFilter: filter, WebkitBackdropFilter: filter } };
 }
 
 function GlassRim() {
@@ -87,6 +89,7 @@ export function ContextMenu({
   const reduce = useReducedMotion();
   const glass = useGlass(refraction);
   const bubble = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const scale = useMotionValue(1);
   const anim = useRef<AnimationPlaybackControls | null>(null);
@@ -133,7 +136,10 @@ export function ContextMenu({
   };
   const cancelHold = () => {
     window.clearTimeout(hold.current.timer);
-    if (!open) to(1, { type: "spring", stiffness: 600, damping: 30 });
+    if (!open) {
+      hold.current.down = false; // a short tap: no slide-to-select pending
+      to(1, { type: "spring", stiffness: 600, damping: 30 });
+    }
   };
 
   // While the finger is still down after the lift, the item under it is the active one.
@@ -142,13 +148,13 @@ export function ContextMenu({
     const move = (e: PointerEvent) => {
       if (!hold.current.down) return;
       const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-item]");
-      setActive(el && menu.current?.contains(el) ? el.dataset.item ?? null : null);
+      setActive(el && root.current?.contains(el) ? el.dataset.item ?? null : null);
     };
     const up = (e: PointerEvent) => {
       if (!hold.current.down) return;
       hold.current.down = false;
       const el = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>("[data-item]");
-      const item = el && menu.current?.contains(el) ? el.dataset.item : undefined;
+      const item = el && root.current?.contains(el) ? el.dataset.item : undefined;
       if (item) close(item);
       else setActive(null);
     };
@@ -173,7 +179,16 @@ export function ContextMenu({
   const pick = (label: string) => () => close(label);
 
   return (
-    <div className={cn("relative isolate flex h-72 w-[19rem] flex-col justify-end gap-2 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--accent),var(--muted)_60%,color-mix(in_oklab,var(--chart-2)_30%,var(--muted)))] p-4 shadow-raised", className)}>
+    <div
+      ref={root}
+      onBlur={(e) => {
+        // Tabbing out of the menu and reactions closes it.
+        if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setOpen(false);
+          to(1, liftSpring);
+        }
+      }}
+      className={cn("relative isolate flex h-72 w-[19rem] flex-col justify-end gap-2 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--accent),var(--muted)_60%,color-mix(in_oklab,var(--chart-2)_30%,var(--muted)))] p-4 shadow-raised", className)}>
       {glass.svg}
       <motion.div className="flex flex-col gap-2" animate={{ filter: open ? "blur(6px)" : "blur(0px)", opacity: open ? 0.6 : 1 }} transition={{ duration: 0.25 }} aria-hidden={open}>
         <p className="max-w-[75%] self-start rounded-2xl rounded-es-md bg-card px-3 py-2 text-sm shadow-card">Are you two still coming tonight?</p>
@@ -185,7 +200,7 @@ export function ContextMenu({
       </AnimatePresence>
 
       {/* The preview moves up to make room for the menu below it, as on iOS. */}
-      <motion.div className="relative z-20 flex flex-col items-end" animate={{ y: open ? -(ITEMS.length * ITEM_H + 10) : 0 }} transition={liftSpring}>
+      <motion.div className="relative z-20 flex flex-col items-end" animate={{ y: open ? -(ITEMS.length * ITEM_H - 2) : 0 }} transition={liftSpring}>
         <AnimatePresence>
           {open && (
             <motion.div
@@ -266,7 +281,7 @@ export function ContextMenu({
                 if (e.key in k) {
                   e.preventDefault();
                   focusItem(k[e.key]);
-                } else if (e.key === "Escape" || e.key === "Tab") {
+                } else if (e.key === "Escape") {
                   e.preventDefault();
                   close();
                 }
@@ -283,7 +298,7 @@ export function ContextMenu({
                   onClick={pick(label)}
                   onPointerEnter={() => setActive(label)}
                   className={cn(
-                    "relative flex h-[38px] w-full items-center justify-between border-t border-[color-mix(in_oklab,var(--foreground)_8%,transparent)] px-3.5 text-sm first:border-t-0 focus-visible:bg-[color-mix(in_oklab,var(--foreground)_10%,transparent)] focus-visible:outline-none",
+                    "relative flex h-10 w-full items-center justify-between border-t border-[color-mix(in_oklab,var(--foreground)_8%,transparent)] px-3.5 text-sm first:border-t-0 focus-visible:bg-[color-mix(in_oklab,var(--foreground)_10%,transparent)] focus-visible:outline-none",
                     destructive && "text-destructive",
                     active === label && "bg-[color-mix(in_oklab,var(--foreground)_12%,transparent)]",
                   )}
