@@ -1,10 +1,33 @@
-import { Component, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ArrowLeft, Bookmark, Monitor, Smartphone, Tablet, BookmarkCheck, Check, Code2, Copy, Download, Eye, Languages, Moon, NotebookPen, Volume2, VolumeX, RotateCcw, Search, Sun } from "lucide-react";
+import { Component, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { LayoutGroup, motion } from "motion/react";
+import { ArrowLeft, ArrowUp, AudioLines, Bookmark, LayoutGrid, Monitor, Smartphone, Tablet, BookmarkCheck, Check, Code2, Copy, Download, Eye, Languages, Moon, NotebookPen, Palette, Volume2, VolumeX, RotateCcw, Search, Sun } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 import { SOUND_NAMES, playSound, setSoundEnabled, setSoundVolume, soundState, type SoundName } from "@/lib/sound";
 import { exportMarkdown, setNote, setNotebook, toggleSaved, useNotebook, useNotes, useSaved } from "./store";
-import type { Control, DemoModule } from "./types";
+import type { Category, Control, DemoModule } from "./types";
+
+// Categories follow the order the block types are introduced in, so related ideas sit together.
+const CATEGORY_ORDER: Category[] = [
+  "Inputs & controls",
+  "Lists & gestures",
+  "Feedback & status",
+  "Navigation & layout",
+  "Data & charts",
+  "Media & players",
+  "Text & effects",
+  "Cards & surfaces",
+  "iOS & Liquid Glass",
+  "Steppers & morphing",
+  "App components",
+  "Whiteboard & diagrams",
+  "App screens",
+  "AI interfaces",
+];
+const categoryRank = (category: string) => {
+  const index = CATEGORY_ORDER.indexOf(category as Category);
+  return index === -1 ? CATEGORY_ORDER.length : index;
+};
 
 // Every demo registers itself: src/demos/<slug>.demo.tsx exports `meta` and a default component.
 // The gallery never lists blocks by hand, so parallel work never edits one shared file.
@@ -13,8 +36,40 @@ const sources = import.meta.glob<string>("../blocks/*.tsx", { query: "?raw", imp
 
 const DEMOS = Object.values(demoModules)
   .filter((m) => m?.meta?.slug)
-  .sort((a, b) => a.meta.title.localeCompare(b.meta.title));
-const CATEGORIES = [...new Set(DEMOS.map((m) => m.meta.category))].sort();
+  .sort((a, b) => categoryRank(a.meta.category) - categoryRank(b.meta.category) || a.meta.title.localeCompare(b.meta.title));
+const CATEGORIES = [...new Set(DEMOS.map((m) => m.meta.category))].sort((a, b) => categoryRank(a) - categoryRank(b));
+
+// A crowded category is not one A–Z list. Related blocks share a row group;
+// the first pattern that matches the title or slug wins.
+const WITHIN: Partial<Record<Category, { label: string; match: RegExp }[]>> = {
+  "App components": [
+    { label: "Tables", match: /table|worklist|count sheet|line items/i },
+    { label: "Money", match: /cheque|invoice|payment|aging|document total/i },
+    { label: "Schedule", match: /date|calendar|agenda|week planner/i },
+    { label: "Messages", match: /chat|voice|notification|announcement/i },
+    { label: "People", match: /assignee|entity|customer categor|online strip|workload|avatar/i },
+    { label: "Navigation", match: /sidebar|tab shell|command menu|segmented/i },
+    { label: "Controls", match: /theme picker|number input|form dialog/i },
+    { label: "Metrics", match: /heatmap|chart|pipeline|leaderboard|stat card|warehouse|stock level|status badge/i },
+    { label: "Boards", match: /kanban|reorder|sales flow|workflow|checklist|swipe/i },
+  ],
+};
+
+function chunksFor(category: string, items: DemoModule[]) {
+  const rules = WITHIN[category as Category];
+  if (!rules) return [{ label: null as string | null, items }];
+  const buckets = rules.map((rule) => ({ label: rule.label, items: [] as DemoModule[] }));
+  const rest: DemoModule[] = [];
+  for (const item of items) {
+    const hay = `${item.meta.title} ${item.meta.slug.replace(/-/g, " ")}`;
+    const index = rules.findIndex((rule) => rule.match.test(hay));
+    if (index === -1) rest.push(item);
+    else buckets[index]!.items.push(item);
+  }
+  const chunks = buckets.filter((bucket) => bucket.items.length > 0);
+  if (rest.length) chunks.push({ label: "More", items: rest });
+  return chunks;
+}
 
 function sourceOf(slug: string) {
   return sources[`../blocks/${slug}.tsx`] ?? "// Source file not found";
@@ -48,10 +103,14 @@ const titleOf = (slug: string) => DEMOS.find((m) => m.meta.slug === slug)?.meta.
 
 const defaults = (controls: Control[] = []) => Object.fromEntries(controls.map((c) => [c.name, c.default]));
 
+type ColorTheme = "minimalist" | "neutral";
+const COLOR_THEME_LABEL: Record<ColorTheme, string> = { minimalist: "Minimalist", neutral: "Neutral" };
+
 export function App() {
   const slug = useHash();
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
   const [rtl, setRtl] = useState(() => document.documentElement.dir === "rtl");
+  const [colorTheme, setColorTheme] = useState<ColorTheme>(() => document.documentElement.dataset.theme === "neutral" ? "neutral" : "minimalist");
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("mb-theme", dark ? "dark" : "light");
@@ -60,34 +119,182 @@ export function App() {
     document.documentElement.dir = rtl ? "rtl" : "ltr";
     localStorage.setItem("mb-dir", rtl ? "rtl" : "ltr");
   }, [rtl]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = colorTheme;
+    localStorage.setItem("mb-color-theme", colorTheme);
+  }, [colorTheme]);
   const current = DEMOS.find((m) => m.meta.slug === slug);
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
-          <a href="#/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <svg viewBox="0 0 16 16" className="size-4" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.5" /><rect x="9" y="2" width="5" height="5" rx="2.5" /><rect x="2" y="9" width="5" height="5" rx="2.5" /><rect x="9" y="9" width="5" height="5" rx="1.5" /></svg>
-            </span>
-            Motion Blocks
-          </a>
-          <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">{DEMOS.length} blocks</span>
-          <div className="ms-auto flex items-center gap-1">
-            <SoundControl active={slug === "sounds"} />
-            <MyNotesLink active={slug === "notes"} />
-            <IconToggle label={rtl ? "Switch to LTR" : "Switch to RTL"} onClick={() => setRtl(!rtl)}>
+      <Header
+        slug={slug}
+        dark={dark}
+        rtl={rtl}
+        colorTheme={colorTheme}
+        onToggleTheme={() => setColorTheme(colorTheme === "minimalist" ? "neutral" : "minimalist")}
+        onToggleRtl={() => setRtl(!rtl)}
+        onToggleDark={() => setDark(!dark)}
+      />
+      {slug === "sounds" ? <SoundsPage /> : slug === "notes" ? <NotesPage /> : current ? <Detail key={current.meta.slug} mod={current} /> : <Home />}
+      <PageTools slug={slug} />
+    </div>
+  );
+}
+
+function PageTools({ slug }: { slug: string }) {
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const next = window.scrollY > 480;
+      setShowTop((current) => (current === next ? current : next));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [slug]);
+  const showBack = slug !== "";
+  if (!showBack && !showTop) return null;
+  const goTop = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+  return (
+    <div className="fixed bottom-4 end-4 z-40 flex items-center gap-2">
+      {showBack && (
+        <button
+          type="button"
+          onClick={() => (window.history.length > 1 ? window.history.back() : (location.hash = "#/"))}
+          className="flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium shadow-raised hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          <ArrowLeft className="size-4 rtl:rotate-180" />
+          Back
+        </button>
+      )}
+      {showTop && (
+        <button
+          type="button"
+          onClick={goTop}
+          className="flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium shadow-raised hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          <ArrowUp className="size-4" />
+          Top
+        </button>
+      )}
+    </div>
+  );
+}
+
+type HeaderProps = {
+  slug: string;
+  dark: boolean;
+  rtl: boolean;
+  colorTheme: ColorTheme;
+  onToggleTheme: () => void;
+  onToggleRtl: () => void;
+  onToggleDark: () => void;
+};
+
+function Header({ slug, dark, rtl, colorTheme, onToggleTheme, onToggleRtl, onToggleDark }: HeaderProps) {
+  const { on: soundOn } = useSound();
+  const saved = useSaved();
+  const notes = useNotes();
+  const noteCount = saved.length + Object.keys(notes).length;
+  const isSounds = slug === "sounds";
+  const isNotes = slug === "notes";
+  const isBlocks = !isSounds && !isNotes;
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
+        <a href="#/" aria-label="Motion Blocks home" className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40">
+          <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-card ring-1 ring-foreground/10 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary-foreground/20 to-transparent" />
+            <svg viewBox="0 0 16 16" className="relative size-4" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.5" /><rect x="9" y="2" width="5" height="5" rx="2.5" /><rect x="2" y="9" width="5" height="5" rx="2.5" /><rect x="9" y="9" width="5" height="5" rx="1.5" /></svg>
+          </span>
+          <span className="hidden min-w-0 flex-col min-[420px]:flex">
+            <span className="truncate text-[15px] font-semibold leading-5 tracking-tight">Motion Blocks</span>
+            <span className="hidden text-[11px] leading-4 text-muted-foreground sm:block">{DEMOS.length} blocks</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" className="ms-2 hidden items-center gap-0.5 rounded-full border bg-card/60 p-1 shadow-card md:flex">
+          <HeaderNavLink href="#/" active={isBlocks} icon={<LayoutGrid className="size-4" />}>Blocks</HeaderNavLink>
+          <HeaderNavLink href="#/sounds" active={isSounds} icon={<AudioLines className="size-4" />}>Sounds</HeaderNavLink>
+          <HeaderNavLink href="#/notes" active={isNotes} icon={<NotebookPen className="size-4" />} badge={noteCount}>My notes</HeaderNavLink>
+        </nav>
+
+        <div className="ms-auto flex items-center">
+          <div className="flex items-center gap-0.5 rounded-full border bg-card/70 p-1 shadow-card">
+            <HeaderIconButton
+              label={soundOn ? "Mute sounds" : "Turn sounds on"}
+              title={soundOn ? "Sounds on" : "Sounds off"}
+              pressed={soundOn}
+              onClick={() => { setSoundEnabled(!soundOn); if (!soundOn) window.setTimeout(() => playSound("toggle-on"), 30); }}
+            >
+              {soundOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
+            </HeaderIconButton>
+            <HeaderNavLink href="#/sounds" active={isSounds} icon={<AudioLines className="size-4" />} compact label="Sounds" className="md:hidden" />
+            <HeaderNavLink href="#/notes" active={isNotes} icon={<NotebookPen className="size-4" />} badge={noteCount} compact label="My notes" className="md:hidden" />
+            <span aria-hidden className="mx-0.5 h-5 w-px bg-border" />
+            <HeaderIconButton
+              label={`${COLOR_THEME_LABEL[colorTheme]} theme. Switch to ${COLOR_THEME_LABEL[colorTheme === "minimalist" ? "neutral" : "minimalist"]}`}
+              title={`${COLOR_THEME_LABEL[colorTheme]} theme`}
+              onClick={onToggleTheme}
+            >
+              <Palette className="size-4" />
+            </HeaderIconButton>
+            <HeaderIconButton label={rtl ? "Switch to LTR" : "Switch to RTL"} title={rtl ? "RTL layout" : "LTR layout"} onClick={onToggleRtl} className="md:w-auto md:gap-1 md:px-2.5">
               <Languages className="size-4" />
-              <span className="text-xs font-medium">{rtl ? "RTL" : "LTR"}</span>
-            </IconToggle>
-            <IconToggle label={dark ? "Light theme" : "Dark theme"} onClick={() => setDark(!dark)}>
+              <span className="hidden text-xs font-medium md:inline">{rtl ? "RTL" : "LTR"}</span>
+            </HeaderIconButton>
+            <HeaderIconButton label={dark ? "Switch to light theme" : "Switch to dark theme"} title={dark ? "Light mode" : "Dark mode"} onClick={onToggleDark}>
               {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </IconToggle>
+            </HeaderIconButton>
           </div>
         </div>
-      </header>
-      {slug === "sounds" ? <SoundsPage /> : slug === "notes" ? <NotesPage /> : current ? <Detail mod={current} /> : <Home />}
-    </div>
+      </div>
+    </header>
+  );
+}
+
+function HeaderNavLink({ href, active, icon, children, label, badge, compact, className }: { href: string; active: boolean; icon: ReactNode; children?: string; label?: string; badge?: number; compact?: boolean; className?: string }) {
+  return (
+    <a
+      href={href}
+      aria-current={active ? "page" : undefined}
+      aria-label={compact ? label : undefined}
+      title={compact ? label : undefined}
+      className={cn(
+        "relative flex h-8 items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+        compact ? "size-8" : "px-3",
+        active ? "bg-foreground text-background shadow-card" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+        className,
+      )}
+    >
+      {icon}
+      {!compact && <span>{children}</span>}
+      {!compact && badge ? <span className={cn("rounded-full px-1.5 text-[10px] font-semibold tabular-nums", active ? "bg-background/20 text-background" : "bg-primary text-primary-foreground")}>{badge}</span> : null}
+      {compact && badge ? <span className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground">{badge > 9 ? "9+" : badge}</span> : null}
+    </a>
+  );
+}
+
+function HeaderIconButton({ label, title, onClick, pressed, className, children }: { label: string; title?: string; onClick: () => void; pressed?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={title ?? label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={cn(
+        "flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
+        pressed && "bg-muted text-foreground",
+        className,
+      )}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -95,25 +302,6 @@ function useSound() {
   const on = useSyncExternalStore(soundState.subscribe, soundState.enabled);
   const volume = useSyncExternalStore(soundState.subscribe, soundState.volume);
   return { on, volume };
-}
-
-function SoundControl({ active }: { active: boolean }) {
-  const { on } = useSound();
-  return (
-    <div className="flex items-center">
-      <button
-        type="button"
-        aria-pressed={on}
-        aria-label={on ? "Mute sounds" : "Turn sounds on"}
-        title={on ? "Sounds on" : "Sounds off"}
-        onClick={() => { setSoundEnabled(!on); if (!on) window.setTimeout(() => playSound("toggle-on"), 30); }}
-        className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-      >
-        {on ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
-      </button>
-      <a href="#/sounds" aria-current={active ? "page" : undefined} className={cn("hidden h-9 items-center rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground sm:flex", active && "bg-muted text-foreground")}>Sounds</a>
-    </div>
-  );
 }
 
 function SoundsPage() {
@@ -151,19 +339,6 @@ function SoundsPage() {
   );
 }
 
-function MyNotesLink({ active }: { active: boolean }) {
-  const saved = useSaved();
-  const notes = useNotes();
-  const count = saved.length + Object.keys(notes).length;
-  return (
-    <a href="#/notes" aria-current={active ? "page" : undefined} className={cn("flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground", active && "bg-muted text-foreground")}>
-      <NotebookPen className="size-4" />
-      <span className="hidden font-medium sm:inline">My notes</span>
-      {count > 0 && <span className="rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground tabular-nums">{count}</span>}
-    </a>
-  );
-}
-
 /** Bookmark toggle; `compact` is the round icon used on cards. */
 function SaveButton({ slug, compact }: { slug: string; compact?: boolean }) {
   const saved = useSaved().includes(slug);
@@ -187,55 +362,255 @@ function SaveButton({ slug, compact }: { slug: string; compact?: boolean }) {
   );
 }
 
-function IconToggle({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+type Scope = "all" | "saved" | "noted";
+
+/** One option in a filter group. The shared pill morphs to whichever option is pressed. */
+function FilterPill({ active, layoutId, onClick, children }: { active: boolean; layoutId: string; onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" aria-label={label} title={label} onClick={onClick} className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-muted-foreground hover:bg-muted hover:text-foreground">
-      {children}
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "relative flex h-8 items-center gap-1 whitespace-nowrap rounded-full px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        active ? "text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+      )}
+    >
+      {active && <motion.span layoutId={layoutId} className="absolute inset-0 rounded-full bg-foreground shadow-card" style={{ borderRadius: 999 }} transition={{ type: "spring", stiffness: 480, damping: 36 }} />}
+      <span className="relative z-10 flex items-center gap-1">{children}</span>
     </button>
+  );
+}
+
+
+const CATEGORY_TABS: (string | null)[] = [null, ...CATEGORIES];
+
+function neighborCategory(current: string | null, dir: -1 | 1) {
+  const index = Math.max(0, CATEGORY_TABS.indexOf(current));
+  const next = index + dir;
+  if (next < 0 || next >= CATEGORY_TABS.length) return current;
+  return CATEGORY_TABS[next] ?? null;
+}
+
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return narrow;
+}
+
+/** One row of categories stuck under the header. Drag the row to see the rest; a sideways swipe on the page moves the selection. */
+function PhoneCategoryBar({ cat, onChange }: { cat: string | null; onChange: (next: string | null) => void }) {
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scroller.current?.querySelector<HTMLElement>("[aria-selected=true]");
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [cat]);
+  const onKeyDown = (e: ReactKeyboardEvent) => {
+    const rtl = document.documentElement.dir === "rtl";
+    const keyDir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (e.key === "Home") {
+      e.preventDefault();
+      onChange(null);
+      return;
+    }
+    if (e.key === "End") {
+      e.preventDefault();
+      onChange(CATEGORIES[CATEGORIES.length - 1] ?? null);
+      return;
+    }
+    if (!keyDir) return;
+    e.preventDefault();
+    onChange(neighborCategory(cat, rtl ? -keyDir as -1 | 1 : keyDir as -1 | 1));
+  };
+  return (
+    <div className="sticky top-16 z-30 -mx-4 -mt-8 border-b bg-background/85 backdrop-blur-xl md:hidden">
+      <div
+        ref={scroller}
+        role="tablist"
+        aria-label="Category"
+        onKeyDown={onKeyDown}
+        className="flex touch-pan-x gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {CATEGORY_TABS.map((name) => {
+          const selected = cat === name;
+          const label = name ?? "Any";
+          return (
+            <button
+              key={label}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => onChange(name)}
+              className={cn("relative h-9 shrink-0 rounded-full px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50", selected ? "text-background" : "text-muted-foreground")}
+            >
+              {selected && <motion.span layoutId="phone-cat-tab" className="absolute inset-0 rounded-full bg-foreground shadow-card" style={{ borderRadius: 999 }} transition={{ type: "spring", stiffness: 480, damping: 36 }} />}
+              <span className="relative">{label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
 function Home() {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<string>("All");
+  const [scope, setScope] = useState<Scope>("all");
+  const [cat, setCat] = useState<string | null>(null);
   const saved = useSaved();
   const notes = useNotes();
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return DEMOS.filter((m) => {
       const s = m.meta.slug;
-      const inCat = cat === "All" || (cat === "Saved" ? saved.includes(s) : cat === "Has note" ? Boolean(notes[s]) : m.meta.category === cat);
-      return inCat && (!needle || `${m.meta.title} ${m.meta.description} ${m.meta.interaction} ${notes[s]?.text ?? ""}`.toLowerCase().includes(needle));
+      const inScope = scope === "all" || (scope === "saved" ? saved.includes(s) : Boolean(notes[s]));
+      const inCat = cat === null || m.meta.category === cat;
+      return inScope && inCat && (!needle || `${m.meta.title} ${m.meta.description} ${m.meta.interaction} ${notes[s]?.text ?? ""}`.toLowerCase().includes(needle));
     });
-  }, [q, cat, saved, notes]);
+  }, [q, scope, cat, saved, notes]);
+  const groups = useMemo(() => {
+    const byCategory = new Map<string, DemoModule[]>();
+    for (const m of list) {
+      const group = byCategory.get(m.meta.category);
+      if (group) group.push(m);
+      else byCategory.set(m.meta.category, [m]);
+    }
+    return [...byCategory.entries()].sort(([a], [b]) => categoryRank(a) - categoryRank(b));
+  }, [list]);
   const noteCount = Object.keys(notes).length;
+  const narrow = useNarrow();
+  const mainRef = useRef<HTMLElement>(null);
+  const skipCatScroll = useRef(true);
+  useEffect(() => {
+    if (skipCatScroll.current) {
+      skipCatScroll.current = false;
+      return;
+    }
+    if (!narrow) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }, [cat, narrow]);
+  const swipe = useRef<{ x: number; y: number; horizontal: boolean | null } | null>(null);
+  useEffect(() => {
+    const root = mainRef.current;
+    if (!root || !narrow) return;
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, button, a, [role=tablist], [role=slider], [data-card-stage]")) return;
+      swipe.current = { x: e.clientX, y: e.clientY, horizontal: null };
+    };
+    const move = (e: PointerEvent) => {
+      const g = swipe.current;
+      if (!g || g.horizontal !== null) return;
+      const dx = e.clientX - g.x;
+      const dy = e.clientY - g.y;
+      if (Math.hypot(dx, dy) < 12) return;
+      g.horizontal = Math.abs(dx) > Math.abs(dy);
+    };
+    const up = (e: PointerEvent) => {
+      const g = swipe.current;
+      swipe.current = null;
+      if (!g?.horizontal) return;
+      const dx = e.clientX - g.x;
+      if (Math.abs(dx) < 64) return;
+      const rtl = document.documentElement.dir === "rtl";
+      const towardNext = rtl ? dx > 0 : dx < 0;
+      setCat((current) => neighborCategory(current, towardNext ? 1 : -1));
+    };
+    root.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    return () => {
+      root.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+  }, [narrow]);
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
-      <section className="mb-8 max-w-2xl">
+    <main ref={mainRef} className="mx-auto max-w-7xl px-4 py-8">
+      <PhoneCategoryBar cat={cat} onChange={setCat} />
+      <section className="mb-8 mt-6 max-w-2xl md:mt-0">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Interfaces that feel alive.</h1>
         <p className="mt-2 text-muted-foreground">Copy-paste React components with motion. One file each, Tailwind v4 tokens, keyboard and screen-reader friendly, reduced-motion aware, and they work right-to-left.</p>
       </section>
-      <div className="mb-6 flex flex-wrap items-center gap-2">
-        <label className="flex h-10 min-w-56 flex-1 items-center gap-2 rounded-xl border bg-card px-3 shadow-card sm:max-w-xs">
-          <Search className="size-4 text-muted-foreground" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search blocks and notes" className="h-full flex-1 bg-transparent text-sm outline-none" />
-        </label>
-        <div className="flex flex-wrap gap-1.5">
-          {["All", "Saved", "Has note", ...CATEGORIES].map((c) => (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={cn("flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium transition-colors", cat === c ? "border-transparent bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground")}>
-              {c === "Saved" && <Bookmark className="size-3.5" />}
-              {c === "Has note" && <NotebookPen className="size-3.5" />}
-              {c}
-              {c === "Saved" && saved.length > 0 && <span className="tabular-nums opacity-70">{saved.length}</span>}
-              {c === "Has note" && noteCount > 0 && <span className="tabular-nums opacity-70">{noteCount}</span>}
-            </button>
-          ))}
+      <div className="mb-6 flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border bg-card px-3 shadow-card sm:max-w-xs">
+            <Search className="size-4 shrink-0 text-muted-foreground" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search blocks and notes" className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none" />
+          </label>
+          <span className="ms-auto shrink-0 text-xs text-muted-foreground tabular-nums">{list.length} shown</span>
         </div>
-        <span className="ms-auto text-xs text-muted-foreground tabular-nums">{list.length} shown</span>
+        <LayoutGroup id="gallery-filters">
+          <div className="flex flex-col gap-3 rounded-2xl border bg-card p-3 shadow-card">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span id="filter-show" className="w-20 shrink-0 text-xs font-medium text-muted-foreground">Show</span>
+              <div role="group" aria-labelledby="filter-show" className="inline-flex items-center gap-0.5 rounded-full bg-muted/70 p-1">
+                {([
+                  ["all", "All blocks"],
+                  ["saved", "Saved"],
+                  ["noted", "Has note"],
+                ] as const).map(([id, label]) => (
+                  <FilterPill key={id} active={scope === id} layoutId="show-pill" onClick={() => setScope(id)}>
+                    {id === "saved" && <Bookmark className="size-3.5" />}
+                    {id === "noted" && <NotebookPen className="size-3.5" />}
+                    {label}
+                    {id === "saved" && saved.length > 0 && <span className="tabular-nums opacity-70">{saved.length}</span>}
+                    {id === "noted" && noteCount > 0 && <span className="tabular-nums opacity-70">{noteCount}</span>}
+                  </FilterPill>
+                ))}
+              </div>
+            </div>
+            <div className="hidden flex-wrap items-start gap-x-3 gap-y-2 md:flex">
+              <span id="filter-category" className="w-20 shrink-0 pt-1.5 text-xs font-medium text-muted-foreground">Category</span>
+              <div role="group" aria-labelledby="filter-category" className="flex min-w-0 flex-1 flex-wrap gap-1">
+                <FilterPill active={cat === null} layoutId="category-pill" onClick={() => setCat(null)}>Any</FilterPill>
+                {CATEGORIES.map((name) => (
+                  <FilterPill key={name} active={cat === name} layoutId="category-pill" onClick={() => setCat((current) => (current === name ? null : name))}>
+                    {name}
+                  </FilterPill>
+                ))}
+              </div>
+            </div>
+          </div>
+        </LayoutGroup>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((m) => <Card key={m.meta.slug} mod={m} />)}
-      </div>
+      {groups.length ? (
+        <div className="flex flex-col gap-10">
+          {groups.map(([category, items]) => {
+            const headingId = `category-${category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+            return (
+              <section key={category} aria-labelledby={headingId}>
+                <div className="mb-3 flex items-baseline justify-between gap-3 border-b pb-2">
+                  <h2 id={headingId} className="text-sm font-semibold tracking-tight">{category}</h2>
+                  <span className="text-xs text-muted-foreground tabular-nums">{items.length}</span>
+                </div>
+                <div className="flex flex-col gap-8">
+                  {chunksFor(category, items).map((chunk) => (
+                    <div key={chunk.label ?? category}>
+                      {chunk.label && <h3 className="mb-3 text-xs font-medium tracking-tight text-muted-foreground">{chunk.label}</h3>}
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {chunk.items.map((m) => <Card key={m.meta.slug} mod={m} />)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="rounded-2xl border border-dashed p-8 text-center text-sm text-muted-foreground">No blocks match your filters yet.</p>
+      )}
     </main>
   );
 }
