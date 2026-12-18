@@ -41,7 +41,7 @@ const CATEGORIES = [...new Set(DEMOS.map((m) => m.meta.category))].sort((a, b) =
 
 // A crowded category is not one A–Z list. Related blocks share a row group;
 // the first pattern that matches the title or slug wins, so specific rules come first.
-const WITHIN: Partial<Record<Category, { label: string; match: RegExp }[]>> = {
+const WITHIN: Partial<Record<Category, { label: string; match: RegExp; order?: RegExp[] }[]>> = {
   "Inputs & controls": [
     { label: "Text entry", match: /autocomplete|chat input|copy field|expanding search|floating label|format bar|one-time code|password reveal|tag input|upload dropzone/i },
     { label: "Pickers", match: /country wheel|date range|date reel|file wheel|magnet select|option wheel|picker|palette|status picker|seat map|sleep/i },
@@ -96,17 +96,20 @@ const WITHIN: Partial<Record<Category, { label: string; match: RegExp }[]>> = {
     { label: "Morph", match: /morph/i },
     { label: "Steppers", match: /stepper|invoice steps|timeline/i },
   ],
+  // App components follow the job, and `order` is the sequence inside that job.
+  // A wide card plus the next card share a row, so the neighbor is the related tool.
   "App components": [
-    { label: "Tasks", match: /task table|todo list|triage inbox|work timer/i },
-    { label: "Tables", match: /table|worklist|count sheet|line items/i },
-    { label: "Money", match: /cheque|invoice|payment|aging|document total/i },
-    { label: "Schedule", match: /date|calendar|agenda|week planner/i },
-    { label: "Messages", match: /chat|voice|notification|announcement/i },
-    { label: "People", match: /assignee|entity|customer categor|online strip|workload|avatar/i },
-    { label: "Boards", match: /kanban|reorder|sales flow|workflow|checklist|swipe/i },
-    { label: "Metrics", match: /heatmap|chart|pipeline|leaderboard|stat card|warehouse|stock level|status badge/i },
-    { label: "Navigation", match: /sidebar|tab shell|command menu|segmented/i },
-    { label: "Controls", match: /theme picker|number input|form dialog|shortcut recorder/i },
+    { label: "Navigation", match: /sidebar|tab shell|command menu|segmented/i, order: [/app sidebar/i, /command menu/i, /sidebar layouts/i, /segmented/i, /tab shell/i] },
+    { label: "Tasks", match: /task table|todo list|task checklist|triage inbox|work timer/i, order: [/task table/i, /todo list/i, /task checklist/i, /triage/i, /work timer/i] },
+    { label: "Boards", match: /kanban|sales flow|workflow strip|swipe row/i, order: [/kanban/i, /workflow strip/i, /sales flow/i, /swipe row/i] },
+    { label: "Schedule", match: /date|calendar|agenda|week planner/i, order: [/month calendar/i, /date range/i, /week planner/i, /date picker/i, /day agenda/i] },
+    { label: "People", match: /assignee|entity|customer categor|online strip|workload|avatar/i, order: [/assignee/i, /entity/i, /customer categor/i, /workload/i, /online strip/i, /avatar/i] },
+    { label: "Messages", match: /chat|voice message|notification|announcement/i, order: [/chat thread/i, /chat poll/i, /chat gallery/i, /voice message/i, /notification bell/i, /notification dropdown/i, /announcement/i] },
+    { label: "Tables", match: /data table|expand table|expandable invoices|line items/i, order: [/data table/i, /expand/i, /line items/i] },
+    { label: "Money", match: /invoice paper|cheque|payment|aging|document total|receivables|profit table/i, order: [/invoice paper/i, /document total/i, /payment/i, /receivables/i, /aging/i, /cheque board/i, /cheque timeline/i, /profit/i] },
+    { label: "Stock", match: /count sheet|stock level|warehouse stock|reorder planner/i, order: [/count sheet/i, /stock level/i, /warehouse/i, /reorder/i] },
+    { label: "Metrics", match: /heatmap|area chart|pipeline|leaderboard|stat card|status badge/i, order: [/stat card/i, /status badge/i, /area chart/i, /pipeline/i, /leaderboard/i, /heatmap/i] },
+    { label: "Controls", match: /theme picker|number input|form dialog|shortcut recorder/i, order: [/number input/i, /form dialog/i, /shortcut recorder/i, /theme picker/i] },
   ],
   "Whiteboard & diagrams": [
     { label: "Sketching", match: /drawing pad|vector pen|bezier editor|image annotator/i },
@@ -131,18 +134,31 @@ const WITHIN: Partial<Record<Category, { label: string; match: RegExp }[]>> = {
 function chunksFor(category: string, items: DemoModule[]) {
   const rules = WITHIN[category as Category];
   if (!rules) return [{ label: null as string | null, items }];
-  const buckets = rules.map((rule) => ({ label: rule.label, items: [] as DemoModule[] }));
+  const hayOf = (item: DemoModule) => `${item.meta.title} ${item.meta.slug.replace(/-/g, " ")}`;
+  const buckets = rules.map((rule) => ({ label: rule.label, order: rule.order, items: [] as DemoModule[] }));
   const rest: DemoModule[] = [];
   for (const item of items) {
-    const hay = `${item.meta.title} ${item.meta.slug.replace(/-/g, " ")}`;
-    const index = rules.findIndex((rule) => rule.match.test(hay));
+    const index = rules.findIndex((rule) => rule.match.test(hayOf(item)));
     if (index === -1) rest.push(item);
     else buckets[index]!.items.push(item);
   }
-  const chunks = buckets.filter((bucket) => bucket.items.length > 0);
+  const rank = (order: RegExp[] | undefined, item: DemoModule) => {
+    if (!order) return 0;
+    const index = order.findIndex((rule) => rule.test(hayOf(item)));
+    return index === -1 ? order.length : index;
+  };
+  for (const bucket of buckets) {
+    bucket.items.sort((a, b) => rank(bucket.order, a) - rank(bucket.order, b) || a.meta.title.localeCompare(b.meta.title));
+  }
+  const chunks = buckets.filter((bucket) => bucket.items.length > 0).map(({ label, items: bucketItems }) => ({ label, items: bucketItems }));
   if (rest.length) chunks.push({ label: "More", items: rest });
   return chunks;
 }
+
+// The order a person meets the blocks: category, then job, then the sequence inside that job.
+const READING = CATEGORIES.flatMap((category) =>
+  chunksFor(category, DEMOS.filter((m) => m.meta.category === category)).flatMap((chunk) => chunk.items),
+);
 
 function sourceOf(slug: string) {
   return sources[`../blocks/${slug}.tsx`] ?? "// Source file not found";
@@ -216,8 +232,8 @@ export function App() {
 }
 
 function earlierBlock(slug: string) {
-  const index = DEMOS.findIndex((m) => m.meta.slug === slug);
-  return index > 0 ? DEMOS[index - 1].meta : null;
+  const index = READING.findIndex((m) => m.meta.slug === slug);
+  return index > 0 ? READING[index - 1].meta : null;
 }
 
 function PageTools({ slug }: { slug: string }) {
@@ -756,9 +772,9 @@ function Detail({ mod }: { mod: DemoModule }) {
   const [copied, setCopied] = useState(false);
   const Demo = mod.default;
   const code = sourceOf(meta.slug);
-  const index = DEMOS.indexOf(mod);
-  const prev = DEMOS[(index - 1 + DEMOS.length) % DEMOS.length].meta;
-  const next = DEMOS[(index + 1) % DEMOS.length].meta;
+  const index = READING.indexOf(mod);
+  const prev = READING[(index - 1 + READING.length) % READING.length].meta;
+  const next = READING[(index + 1) % READING.length].meta;
   return (
     <main className="mx-auto max-w-7xl px-4 pt-6 pb-24">
       <a href="#/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4 rtl:rotate-180" /> All blocks</a>

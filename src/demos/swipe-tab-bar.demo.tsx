@@ -6,10 +6,13 @@ export const meta: BlockMeta = {
   title: "Swipe tab bar",
   category: "Navigation & layout",
   interaction: "Swipe",
-  description: "Drag the tab bar left or right and it follows your hand, then settles on the tab in the middle. Swipe the page and the bar scrolls with it.",
-  controls: [{ name: "bounce", label: "Bounce", type: "range", min: 0, max: 100, default: 32 }],
+  description: "Drag the tab bar and the page slides with your hand. A flick keeps going. Style switches the same gesture between an underline, a sliding pill, and an icon dock.",
+  controls: [
+    { name: "look", label: "Style", type: "select", options: ["underline", "pill", "icons"], default: "underline" },
+    { name: "bounce", label: "Bounce", type: "range", min: 0, max: 100, default: 32 },
+  ],
 };
 
-export default function Demo({ bounce }: { bounce: number }) {
-  return <SwipeTabBar bounce={bounce} />;
+export default function Demo({ look, bounce }: { look: "underline" | "pill" | "icons"; bounce: number }) {
+  return <SwipeTabBar key={look} look={look} bounce={bounce} />;
 }

@@ -1,35 +1,55 @@
-// Swipe tab bar: a tab strip wider than its frame. Drag the bar and it follows
-// your hand, rubber-banding past the first and last tab, then settles with the
-// tab under the middle selected. Swipe the page and the next section slides in
-// from that side while the bar scrolls to keep up. A short press still selects.
+// Swipe tab bar: a tab strip wider than its frame, in three styles that all
+// drag the same way. Underline, a sliding pill, or an icon dock. Drag the bar
+// and the page slides with it. Swipe the page and the bar keeps up. A flick
+// keeps its speed into the spring, then the tab nearest that landing is
+// selected. Rubber-banding past either end. A short press still selects.
 // Arrow keys, Home and End move one tab, mirrored in RTL. Reduced motion snaps.
 
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { Boxes, CalendarDays, ClipboardList, Receipt, Truck, Users, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
-export type SwipeTab = { id: string; label: string; lines: string[] };
+export type SwipeTabLook = "underline" | "pill" | "icons";
+
+export type SwipeTab = { id: string; label: string; lines: string[]; icon?: LucideIcon };
 
 export type SwipeTabBarProps = {
   tabs?: SwipeTab[];
+  /** Underline, a sliding capsule, or an icon dock. All three drag the same way. */
+  look?: SwipeTabLook;
   /** Spring liveliness, 0 (crisp) to 100. */
   bounce?: number;
   className?: string;
 };
 
 const TABS: SwipeTab[] = [
-  { id: "today", label: "Today", lines: ["Harbor delivery · 11:30", "Cycle count, aisle 4", "Call Westbrook before noon"] },
-  { id: "orders", label: "Orders", lines: ["#4821 Westbrook Builders", "#4820 Harbor Lofts", "#4819 Linden Street"] },
-  { id: "stock", label: "Stock", lines: ["12.5 mm board · low", "60 mm stud · ok", "Joint compound · 8 pails"] },
-  { id: "invoices", label: "Invoices", lines: ["INV-2048 open", "INV-2046 paid", "INV-2033 overdue"] },
-  { id: "dispatch", label: "Dispatch", lines: ["Truck 221 at dock 2", "Gate code 4418", "Pickup window 14:00"] },
-  { id: "people", label: "People", lines: ["Maya · on the dock", "Jonas · quoting", "Priya · site visit"] },
+  { id: "today", label: "Today", icon: CalendarDays, lines: ["Harbor delivery · 11:30", "Cycle count, aisle 4", "Call Westbrook before noon"] },
+  { id: "orders", label: "Orders", icon: ClipboardList, lines: ["#4821 Westbrook Builders", "#4820 Harbor Lofts", "#4819 Linden Street"] },
+  { id: "stock", label: "Stock", icon: Boxes, lines: ["12.5 mm board · low", "60 mm stud · ok", "Joint compound · 8 pails"] },
+  { id: "invoices", label: "Invoices", icon: Receipt, lines: ["INV-2048 open", "INV-2046 paid", "INV-2033 overdue"] },
+  { id: "dispatch", label: "Dispatch", icon: Truck, lines: ["Truck 221 at dock 2", "Gate code 4418", "Pickup window 14:00"] },
+  { id: "people", label: "People", icon: Users, lines: ["Maya · on the dock", "Jonas · quoting", "Priya · site visit"] },
 ];
 
 type Flight = { stop: () => void };
 
-export function SwipeTabBar({ tabs = TABS, bounce = 32, className }: SwipeTabBarProps) {
+type Geom = {
+  rtl: boolean;
+  pageWidth: number;
+  min: number;
+  max: number;
+  /** Unclamped strip position that would center each tab. */
+  ideals: number[];
+  /** Strip pixels per tab. Negative in LTR. */
+  gap: number;
+};
+
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+
+export function SwipeTabBar({ tabs = TABS, look = "underline", bounce = 32, className }: SwipeTabBarProps) {
+  const uid = useId();
   const reduced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -39,13 +59,31 @@ export function SwipeTabBar({ tabs = TABS, bounce = 32, className }: SwipeTabBar
   const flights = useRef<Flight[]>([]);
   const stripX = useMotionValue(0);
   const pageX = useMotionValue(0);
+  const markX = useMotionValue(0);
+  const markW = useMotionValue(0);
+  const indexRef = useRef(0);
   const [index, setIndex] = useState(0);
-  const [mark, setMark] = useState({ x: 0, w: 0 });
   const [status, setStatus] = useState("");
   const suppress = useRef(false);
   const drag = useRef<
-    | { kind: "bar"; id: number; sx: number; x0: number; moved: boolean; lastX: number; lastT: number; vx: number; locked: boolean | null }
-    | { kind: "page"; id: number; sx: number; sy: number; x0: number; moved: boolean; lastX: number; lastT: number; vx: number; locked: boolean | null }
+    | {
+        kind: "bar" | "page";
+        id: number;
+        sx: number;
+        sy: number;
+        strip0: number;
+        page0: number;
+        index0: number;
+        gap: number;
+        pageUnit: number;
+        min: number;
+        max: number;
+        moved: boolean;
+        lastX: number;
+        lastT: number;
+        vx: number;
+        locked: boolean | null;
+      }
     | null
   >(null);
 
@@ -61,82 +99,136 @@ export function SwipeTabBar({ tabs = TABS, bounce = 32, className }: SwipeTabBar
     flights.current.push(run);
   };
 
-  const metrics = () => {
-    const view = bar.current;
-    const row = strip.current;
-    const rtl = view ? getComputedStyle(view).direction === "rtl" : false;
-    const overflow = view && row ? Math.max(0, row.scrollWidth - view.clientWidth) : 0;
-    return {
-      rtl,
-      width: page.current?.clientWidth ?? view?.clientWidth ?? 1,
-      min: rtl ? 0 : -overflow,
-      max: rtl ? overflow : 0,
-    };
-  };
-
   const rubber = (value: number, min: number, max: number) => {
     if (value < min) return min - (min - value) * 0.28;
     if (value > max) return max + (value - max) * 0.28;
     return value;
   };
 
-  const centerFor = (i: number) => {
+  const measure = (): Geom => {
     const view = bar.current;
-    const tab = tabRefs.current[i];
-    if (!view || !tab) return stripX.get();
-    const viewRect = view.getBoundingClientRect();
-    const tabRect = tab.getBoundingClientRect();
-    const delta = viewRect.left + viewRect.width / 2 - (tabRect.left + tabRect.width / 2);
-    const { min, max } = metrics();
-    return Math.min(max, Math.max(min, stripX.get() + delta));
+    const row = strip.current;
+    const rtl = view ? getComputedStyle(view).direction === "rtl" : false;
+    const pageWidth = page.current?.clientWidth || view?.clientWidth || 1;
+    const overflow = view && row ? Math.max(0, row.scrollWidth - view.clientWidth) : 0;
+    const min = rtl ? 0 : -overflow;
+    const max = rtl ? overflow : 0;
+    const viewRect = view?.getBoundingClientRect();
+    const viewCenter = viewRect ? viewRect.left + viewRect.width / 2 : 0;
+    const ideals = tabRefs.current.map((tab) => {
+      if (!tab || !viewRect) return 0;
+      const rect = tab.getBoundingClientRect();
+      return stripX.get() + (viewCenter - (rect.left + rect.width / 2));
+    });
+    const gap = ideals.length > 1 ? (ideals[ideals.length - 1]! - ideals[0]!) / (ideals.length - 1) : 0;
+    return { rtl, pageWidth, min, max, ideals, gap };
   };
 
-  const placeMark = (i: number) => {
+  const restFor = (g: Geom, i: number) => clamp(g.ideals[i] ?? 0, g.min, g.max);
+  const pageUnitOf = (g: Geom) => (g.rtl ? 1 : -1) * g.pageWidth;
+
+  const placeMark = (i: number, immediate: boolean) => {
     const tab = tabRefs.current[i];
     if (!tab) return;
-    setMark({ x: tab.offsetLeft, w: tab.offsetWidth });
+    const inset = look === "underline" ? 8 : 4;
+    const x = tab.offsetLeft + inset;
+    const w = Math.max(12, tab.offsetWidth - inset * 2);
+    if (immediate || reduced) {
+      markX.set(x);
+      markW.set(w);
+      return;
+    }
+    track(animate(markX, x, spring));
+    track(animate(markW, w, spring));
   };
 
-  const go = (next: number, immediate = false) => {
-    const i = Math.max(0, Math.min(tabs.length - 1, next));
-    const { rtl, width } = metrics();
-    const target = (rtl ? 1 : -1) * i * width;
-    const stripTarget = centerFor(i);
+  const go = (next: number, velocity?: { strip: number; page: number }, immediate = false) => {
+    const i = clamp(next, 0, tabs.length - 1);
+    const g = measure();
+    const pageTarget = i * pageUnitOf(g);
+    const stripTarget = restFor(g, i);
+    indexRef.current = i;
     setIndex(i);
     setStatus(tabs[i] ? `${tabs[i].label} selected` : "");
-    placeMark(i);
     stop();
+    placeMark(i, immediate || !!reduced);
     if (reduced || immediate) {
-      pageX.set(target);
+      pageX.set(pageTarget);
       stripX.set(stripTarget);
       return;
     }
-    track(animate(pageX, target, spring));
-    track(animate(stripX, stripTarget, spring));
+    track(animate(pageX, pageTarget, { ...spring, velocity: velocity?.page ?? 0 }));
+    track(animate(stripX, stripTarget, { ...spring, velocity: velocity?.strip ?? 0 }));
   };
 
   useLayoutEffect(() => {
-    placeMark(index);
-    const { rtl, width } = metrics();
-    pageX.set((rtl ? 1 : -1) * index * width);
-    stripX.set(centerFor(index));
-    // Mount and resize only; later moves go through go().
+    const el = root.current;
+    if (!el) return;
+    const settle = () => {
+      const g = measure();
+      const i = indexRef.current;
+      stripX.set(restFor(g, i));
+      pageX.set(i * pageUnitOf(g));
+      placeMark(i, true);
+    };
+    settle();
+    const ro = new ResizeObserver(settle);
+    ro.observe(el);
+    return () => ro.disconnect();
+    // Settle when the stage size changes. Gestures after that go through go().
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [look, tabs]);
 
+  const begin = (kind: "bar" | "page", e: ReactPointerEvent<HTMLElement>) => {
+    stop();
+    const g = measure();
+    const last = Math.max(0, tabs.length - 1);
+    const unit = pageUnitOf(g);
+    drag.current = {
+      kind,
+      id: e.pointerId,
+      sx: e.clientX,
+      sy: e.clientY,
+      strip0: stripX.get(),
+      page0: pageX.get(),
+      index0: indexRef.current,
+      gap: g.gap || -1,
+      pageUnit: unit || -1,
+      min: kind === "bar" ? g.min : Math.min(0, last * unit),
+      max: kind === "bar" ? g.max : Math.max(0, last * unit),
+      moved: false,
+      lastX: e.clientX,
+      lastT: e.timeStamp,
+      vx: 0,
+      locked: null,
+    };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
   const onBarDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    stop();
-    drag.current = { kind: "bar", id: e.pointerId, sx: e.clientX, x0: stripX.get(), moved: false, lastX: e.clientX, lastT: e.timeStamp, vx: 0, locked: null };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    begin("bar", e);
   };
   const onPageDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement | null;
     if (target?.closest("button, a, input, textarea")) return;
-    stop();
-    drag.current = { kind: "page", id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: pageX.get(), moved: false, lastX: e.clientX, lastT: e.timeStamp, vx: 0, locked: null };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    begin("page", e);
+  };
+  const follow = (g: NonNullable<typeof drag.current>, value: number) => {
+    const f = g.index0 + (value - (g.kind === "bar" ? g.strip0 : g.page0)) / (g.kind === "bar" ? g.gap : g.pageUnit);
+    if (g.kind === "bar") {
+      stripX.set(value);
+      pageX.set(g.page0 + (f - g.index0) * g.pageUnit);
+    } else {
+      pageX.set(value);
+      stripX.set(g.strip0 + (f - g.index0) * g.gap);
+    }
+    const shown = clamp(Math.round(f), 0, tabs.length - 1);
+    if (Math.abs(f - g.index0) > 0.45 && shown !== indexRef.current) {
+      indexRef.current = shown;
+      setIndex(shown);
+      placeMark(shown, false);
+    }
   };
   const onMove = (e: ReactPointerEvent<HTMLElement>) => {
     const g = drag.current;
@@ -145,70 +237,47 @@ export function SwipeTabBar({ tabs = TABS, bounce = 32, className }: SwipeTabBar
     g.vx = (e.clientX - g.lastX) / dt;
     g.lastX = e.clientX;
     g.lastT = e.timeStamp;
-    if (g.kind === "bar") {
-      const dx = e.clientX - g.sx;
-      if (g.locked === null && Math.abs(dx) > 6) g.locked = true;
-      if (!g.locked) return;
-      if (Math.abs(dx) > 8) g.moved = true;
-      const { min, max } = metrics();
-      stripX.set(reduced ? g.x0 : rubber(g.x0 + dx, min, max));
-      return;
-    }
     const dx = e.clientX - g.sx;
-    const dy = e.clientY - g.sy;
-    if (g.locked === null && Math.hypot(dx, dy) > 8) g.locked = Math.abs(dx) > Math.abs(dy);
+    if (g.kind === "page") {
+      const dy = e.clientY - g.sy;
+      if (g.locked === null && Math.hypot(dx, dy) > 8) g.locked = Math.abs(dx) > Math.abs(dy);
+      if (!g.locked) return;
+    } else if (g.locked === null && Math.abs(dx) > 6) {
+      g.locked = true;
+    }
     if (!g.locked) return;
-    if (Math.abs(dx) > 8) g.moved = true;
-    const { rtl, width } = metrics();
-    const sign = rtl ? 1 : -1;
-    const min = sign < 0 ? sign * (tabs.length - 1) * width : 0;
-    const max = sign < 0 ? 0 : sign * (tabs.length - 1) * width;
-    pageX.set(reduced ? g.x0 : rubber(g.x0 + dx, Math.min(min, max), Math.max(min, max)));
+    const travel = e.clientX - g.sx;
+    if (Math.abs(travel) > 8) g.moved = true;
+    const next = (g.kind === "bar" ? g.strip0 : g.page0) + travel;
+    follow(g, reduced ? (g.kind === "bar" ? g.strip0 : g.page0) : rubber(next, g.min, g.max));
   };
   const finish = (e: ReactPointerEvent<HTMLElement>) => {
     const g = drag.current;
     drag.current = null;
     if (!g || g.id !== e.pointerId) return;
-    if (g.kind === "bar") {
-      const { min, max } = metrics();
-      const travel = Math.abs(e.clientX - g.sx);
-      if (travel > 36) {
-        suppress.current = true;
-        const view = bar.current;
-        const mid = view ? view.getBoundingClientRect().left + view.clientWidth / 2 : 0;
-        let nearest = index;
-        let best = Infinity;
-        tabRefs.current.forEach((tab, i) => {
-          if (!tab) return;
-          const rect = tab.getBoundingClientRect();
-          const dist = Math.abs(rect.left + rect.width / 2 - mid);
-          if (dist < best) {
-            best = dist;
-            nearest = i;
-          }
-        });
-        go(nearest);
-        return;
-      }
-      if (g.moved) suppress.current = true;
-      const rest = Math.min(max, Math.max(min, stripX.get()));
-      track(animate(stripX, reduced ? g.x0 : rest, spring));
+    const travel = Math.abs(e.clientX - g.sx);
+    const base = g.kind === "bar" ? stripX.get() : pageX.get();
+    const origin = g.kind === "bar" ? g.strip0 : g.page0;
+    const step = g.kind === "bar" ? g.gap : g.pageUnit;
+    const projected = g.index0 + (base + g.vx * 160 - origin) / (step || 1);
+    const flick = Math.abs(g.vx) > 0.45;
+    if (g.kind === "page" && (!g.moved || !g.locked)) {
+      go(g.index0);
       return;
     }
-    if (!g.moved || !g.locked) {
-      track(animate(pageX, ((metrics().rtl ? 1 : -1) * index * metrics().width), spring));
+    if (g.kind === "bar" && !g.moved && !flick) {
+      if (g.locked) go(g.index0);
       return;
     }
-    const { rtl, width } = metrics();
-    const sign = rtl ? 1 : -1;
-    const unit = sign * width || 1;
-    const projected = pageX.get() + g.vx * 160;
-    const nearest = Math.max(0, Math.min(tabs.length - 1, Math.round(projected / unit)));
-    go(nearest);
+    suppress.current = true;
+    const nearest = travel > 28 || flick ? clamp(Math.round(projected), 0, tabs.length - 1) : g.index0;
+    const pageV = g.kind === "page" ? g.vx * 1000 : g.vx * 1000 * (g.pageUnit / (g.gap || 1));
+    const stripV = g.kind === "bar" ? g.vx * 1000 : g.vx * 1000 * (g.gap / (g.pageUnit || 1));
+    go(nearest, { strip: stripV, page: pageV });
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const rtl = metrics().rtl;
+    const rtl = measure().rtl;
     const keyDir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (e.key === "Home") {
       e.preventDefault();
@@ -225,90 +294,111 @@ export function SwipeTabBar({ tabs = TABS, bounce = 32, className }: SwipeTabBar
     if (!keyDir) return;
     e.preventDefault();
     const next = index + (rtl ? -keyDir : keyDir);
-    const i = Math.max(0, Math.min(tabs.length - 1, next));
+    const i = clamp(next, 0, tabs.length - 1);
     go(i);
     tabRefs.current[i]?.focus();
   };
 
+  const barView = (
+    <div
+      ref={bar}
+      role="tablist"
+      aria-label="Sections"
+      onKeyDown={onKeyDown}
+      onPointerDown={onBarDown}
+      onPointerMove={onMove}
+      onPointerUp={finish}
+      onPointerCancel={finish}
+      className={cn(
+        "relative cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing",
+        look === "underline" && "border-b",
+        look === "pill" && "mx-3 my-2 rounded-full bg-muted p-1",
+        look === "icons" && "border-t",
+      )}
+    >
+      <motion.div ref={strip} style={{ x: stripX }} className="relative flex w-max">
+        <motion.span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute",
+            look === "underline" && "bottom-0 h-0.5 rounded-full bg-primary",
+            look === "pill" && "top-0.5 bottom-0.5 rounded-full bg-card shadow-card ring-1 ring-foreground/15",
+            look === "icons" && "inset-y-1 rounded-2xl bg-accent",
+          )}
+          style={{ x: markX, width: markW }}
+        />
+        {tabs.map((tab, i) => {
+          const selected = i === index;
+          const Icon = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              ref={(el) => { tabRefs.current[i] = el; }}
+              id={`${uid}-tab-${tab.id}`}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              aria-controls={`${uid}-panel-${tab.id}`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => {
+                if (suppress.current) {
+                  suppress.current = false;
+                  return;
+                }
+                go(i);
+              }}
+              className={cn(
+                "relative z-10 shrink-0 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                look === "icons"
+                  ? "flex h-14 w-[4.75rem] flex-col items-center justify-center gap-0.5 text-[10px]"
+                  : "h-11 px-3.5 text-sm",
+                selected ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
+              {look === "icons" && Icon ? <Icon className="size-4" /> : null}
+              {tab.label}
+            </button>
+          );
+        })}
+      </motion.div>
+    </div>
+  );
+
+  const pages = (
+    <div
+      ref={page}
+      className="overflow-hidden touch-none [container-type:inline-size]"
+      onPointerDown={onPageDown}
+      onPointerMove={onMove}
+      onPointerUp={finish}
+      onPointerCancel={finish}
+    >
+      <motion.div style={{ x: pageX }} className="flex">
+        {tabs.map((tab, i) => (
+          <div
+            key={tab.id}
+            id={`${uid}-panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`${uid}-tab-${tab.id}`}
+            aria-hidden={i !== index}
+            className="w-[100cqi] shrink-0 px-3.5 py-3"
+          >
+            <ul className="space-y-1.5">
+              {tab.lines.map((line) => (
+                <li key={line} className="rounded-xl bg-muted/70 px-3 py-2 text-xs text-foreground">{line}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+
   return (
     <div ref={root} className={cn("w-full max-w-sm overflow-hidden rounded-2xl border bg-card shadow-card", className)}>
-      <div
-        ref={bar}
-        role="tablist"
-        aria-label="Sections"
-        onKeyDown={onKeyDown}
-        onPointerDown={onBarDown}
-        onPointerMove={onMove}
-        onPointerUp={finish}
-        onPointerCancel={finish}
-        className="relative cursor-grab touch-none overflow-hidden border-b active:cursor-grabbing"
-      >
-        <motion.div ref={strip} style={{ x: stripX }} className="relative flex w-max">
-          {tabs.map((tab, i) => {
-            const selected = i === index;
-            return (
-              <button
-                key={tab.id}
-                ref={(el) => { tabRefs.current[i] = el; }}
-                id={`swipe-tab-${tab.id}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`swipe-panel-${tab.id}`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => {
-                  if (suppress.current) {
-                    suppress.current = false;
-                    return;
-                  }
-                  go(i);
-                }}
-                className={cn(
-                  "h-11 shrink-0 px-3.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                  selected ? "text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-          <motion.span
-            aria-hidden
-            className="absolute bottom-0 h-0.5 rounded-full bg-primary"
-            initial={false}
-            animate={{ x: mark.x + 8, width: Math.max(12, mark.w - 16) }}
-            transition={spring}
-          />
-        </motion.div>
-      </div>
-      <p className="px-3.5 pt-2 text-[11px] text-muted-foreground">Drag the bar, or swipe the page.</p>
-      <div
-        ref={page}
-        className="overflow-hidden touch-none [container-type:inline-size]"
-        onPointerDown={onPageDown}
-        onPointerMove={onMove}
-        onPointerUp={finish}
-        onPointerCancel={finish}
-      >
-        <motion.div style={{ x: pageX }} className="flex">
-          {tabs.map((tab, i) => (
-            <div
-              key={tab.id}
-              id={`swipe-panel-${tab.id}`}
-              role="tabpanel"
-              aria-labelledby={`swipe-tab-${tab.id}`}
-              aria-hidden={i !== index}
-              className="w-[100cqi] shrink-0 px-3.5 py-3"
-            >
-              <ul className="space-y-1.5">
-                {tab.lines.map((line) => (
-                  <li key={line} className="rounded-xl bg-muted/70 px-3 py-2 text-xs text-foreground">{line}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </motion.div>
-      </div>
+      {look === "icons" ? pages : barView}
+      <p className="px-3.5 py-2 text-[11px] text-muted-foreground">Drag the bar left or right, or swipe the page.</p>
+      {look === "icons" ? barView : pages}
       <p role="status" aria-live="polite" className="sr-only">{status}</p>
     </div>
   );
