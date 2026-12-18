@@ -40,18 +40,91 @@ const DEMOS = Object.values(demoModules)
 const CATEGORIES = [...new Set(DEMOS.map((m) => m.meta.category))].sort((a, b) => categoryRank(a) - categoryRank(b));
 
 // A crowded category is not one A–Z list. Related blocks share a row group;
-// the first pattern that matches the title or slug wins.
+// the first pattern that matches the title or slug wins, so specific rules come first.
 const WITHIN: Partial<Record<Category, { label: string; match: RegExp }[]>> = {
+  "Inputs & controls": [
+    { label: "Text entry", match: /autocomplete|chat input|copy field|expanding search|floating label|format bar|one-time code|password reveal|tag input|upload dropzone/i },
+    { label: "Pickers", match: /country wheel|date range|date reel|file wheel|magnet select|option wheel|picker|palette|status picker|seat map|sleep/i },
+    { label: "Sliders & dials", match: /slider|gauge|humidity|range|tape|time scrubber|segment timer|slosh/i },
+    { label: "Toggles", match: /liquid toggle|check key|vpn|like|escape/i },
+    { label: "Actions", match: /confirm send|hold to delete|pay button|slide to confirm|sweep button|signature/i },
+    { label: "Play", match: /coin|dice|emoji reactions|ink bloom|asset swap|path panel|peek rating|rolling counter|sound/i },
+  ],
+  "Lists & gestures": [
+    { label: "Tasks", match: /checklist|todo|roster|priority queue/i },
+    { label: "Swipe & drag", match: /crumple|drag ball|dust delete|edge back|liquid arrange|slingshot|swipe deck|pull to refresh/i },
+  ],
+  "Feedback & status": [
+    { label: "Loaders", match: /loader|loading state|load cards|thinking|generate/i },
+    { label: "Progress & meters", match: /progress|context meter|password strength|uptime|live vote/i },
+    { label: "Notifications", match: /island|toast|feedback bar|form error|confirm|glide tip|activity stack/i },
+    { label: "Celebration", match: /confetti|milestone badge|streak counter/i },
+  ],
+  "Navigation & layout": [
+    { label: "Sidebars & panels", match: /sidebar|resizable|resize frame|split view|icon bar|toolbar|dock/i },
+    { label: "Tabs & menus", match: /tabs|tab bar|command|dropdown|accordion|faq|tree view|radial/i },
+    { label: "Flow & actions", match: /carousel|orbit cards|progress tracker|stepper|share pill|liquid create/i },
+  ],
+  "Data & charts": [
+    { label: "Charts", match: /composed chart|market chart|price chart|stacked bars|race bars|pillars|radar|heart rate|expenses|odds/i },
+    { label: "Flows", match: /blast radius|hub diagram|income flow|money flow|route covered|roadmap/i },
+    { label: "Globes & time", match: /globe|line sphere|world clock/i },
+    { label: "Tables", match: /data grid|sparkline table|comparison matrix/i },
+  ],
+  "Media & players": [
+    { label: "Players", match: /cover player|goo record|listen|music island|step player|vinyl player|piano/i },
+    { label: "Images & stories", match: /album shelf|aspect|image compare|image gen|image shimmer|image trail|stories/i },
+    { label: "Voice & editing", match: /huddle|voice chat|voice note|scrubber|wave trim|wake slider/i },
+  ],
+  "Text & effects": [
+    { label: "Reveals", match: /ascii wake|code reveal|falling text|flap board|foggy word|heat word|shimmer text|text blur|text fade|text rise/i },
+    { label: "Physics", match: /dot swarm|gravity tags|magnetic|metaballs|particles|smudge/i },
+    { label: "Cursor & ambient", match: /eye tracker|selection actions|glass bubble|page ripple/i },
+  ],
+  "Cards & surfaces": [
+    { label: "Cards", match: /avatar group|billing card|card fan|card stack|card swap|dot cards|profile card|tilt/i },
+    { label: "Surfaces", match: /access request|action node|connect sources|image accordion|spec inspector|progressive blur|skeleton morph|private balance|price flow|grip note/i },
+    { label: "Paper & depth", match: /edge light|folder|folding bill|genie|light|page peel|standing calendar|ticket/i },
+  ],
+  "iOS & Liquid Glass": [
+    { label: "Glass", match: /glass/i },
+    { label: "Sheets & menus", match: /action sheet|alert dialog|bottom sheet|context menu|notification stack|page stack|swipe actions/i },
+    { label: "Controls", match: /control center|ios picker|ios stepper|volume hud|large title/i },
+    { label: "Motion", match: /app jiggle|fluid hover|rubber list|spring detent/i },
+  ],
+  "Steppers & morphing": [
+    { label: "Morph", match: /morph/i },
+    { label: "Steppers", match: /stepper|invoice steps|timeline/i },
+  ],
   "App components": [
+    { label: "Tasks", match: /task table|todo list|triage inbox|work timer/i },
     { label: "Tables", match: /table|worklist|count sheet|line items/i },
     { label: "Money", match: /cheque|invoice|payment|aging|document total/i },
     { label: "Schedule", match: /date|calendar|agenda|week planner/i },
     { label: "Messages", match: /chat|voice|notification|announcement/i },
     { label: "People", match: /assignee|entity|customer categor|online strip|workload|avatar/i },
-    { label: "Navigation", match: /sidebar|tab shell|command menu|segmented/i },
-    { label: "Controls", match: /theme picker|number input|form dialog/i },
-    { label: "Metrics", match: /heatmap|chart|pipeline|leaderboard|stat card|warehouse|stock level|status badge/i },
     { label: "Boards", match: /kanban|reorder|sales flow|workflow|checklist|swipe/i },
+    { label: "Metrics", match: /heatmap|chart|pipeline|leaderboard|stat card|warehouse|stock level|status badge/i },
+    { label: "Navigation", match: /sidebar|tab shell|command menu|segmented/i },
+    { label: "Controls", match: /theme picker|number input|form dialog|shortcut recorder/i },
+  ],
+  "Whiteboard & diagrams": [
+    { label: "Sketching", match: /drawing pad|vector pen|bezier editor|image annotator/i },
+    { label: "Diagrams", match: /flowchart|diagram nodes|mind map|org chart|node editor|whiteboard/i },
+  ],
+  "App screens": [
+    { label: "Dashboards", match: /analytics|sales dashboard|warehouse ops|support desk/i },
+    { label: "Settings", match: /settings|profile/i },
+    { label: "Auth", match: /sign in|sign up|reset password|verify code/i },
+    { label: "Onboarding", match: /onboarding|welcome tour|paywall/i },
+    { label: "System", match: /command search|empty states|error pages|notifications centre/i },
+  ],
+  "AI interfaces": [
+    { label: "Chat", match: /agent ask|agent avatar|agent screen|chat panel|prompt bar|streaming text|tool chips|selection actions|code block/i },
+    { label: "Agents & tasks", match: /automation sentence|task plan|task rows|thinking trace|loading state/i },
+    { label: "Cards", match: /approval card|expired approval|context cards|insight cards|recommendation card|credential setup/i },
+    { label: "Tables & data", match: /diff table|filter table|records table|finetune inspector/i },
+    { label: "Navigation", match: /sidebar nav|command search|flowchart canvas|model switcher/i },
   ],
 };
 
@@ -142,8 +215,14 @@ export function App() {
   );
 }
 
+function earlierBlock(slug: string) {
+  const index = DEMOS.findIndex((m) => m.meta.slug === slug);
+  return index > 0 ? DEMOS[index - 1].meta : null;
+}
+
 function PageTools({ slug }: { slug: string }) {
   const [showTop, setShowTop] = useState(false);
+  const earlier = earlierBlock(slug);
   useEffect(() => {
     const update = () => {
       const next = window.scrollY > 480;
@@ -164,7 +243,8 @@ function PageTools({ slug }: { slug: string }) {
       {showBack && (
         <button
           type="button"
-          onClick={() => (window.history.length > 1 ? window.history.back() : (location.hash = "#/"))}
+          aria-label={earlier ? `Back to ${earlier.title}` : "Back to all blocks"}
+          onClick={() => { location.hash = earlier ? `#/${earlier.slug}` : "#/"; }}
           className="flex h-10 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-medium shadow-raised hover:bg-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <ArrowLeft className="size-4 rtl:rotate-180" />
@@ -205,14 +285,14 @@ function Header({ slug, dark, rtl, colorTheme, onToggleTheme, onToggleRtl, onTog
   const isBlocks = !isSounds && !isNotes;
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
-        <a href="#/" aria-label="Motion Blocks home" className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40">
-          <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-card ring-1 ring-foreground/10 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 md:h-16 md:gap-3">
+        <a href="#/" aria-label="Motion Blocks home" className="group flex min-w-0 items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 md:gap-2.5">
+          <span className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-card ring-1 ring-foreground/10 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none">
             <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary-foreground/20 to-transparent" />
             <svg viewBox="0 0 16 16" className="relative size-4" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.5" /><rect x="9" y="2" width="5" height="5" rx="2.5" /><rect x="2" y="9" width="5" height="5" rx="2.5" /><rect x="9" y="9" width="5" height="5" rx="1.5" /></svg>
           </span>
-          <span className="hidden min-w-0 flex-col min-[420px]:flex">
-            <span className="truncate text-[15px] font-semibold leading-5 tracking-tight">Motion Blocks</span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-sm font-semibold leading-5 tracking-tight md:text-[15px]">Motion Blocks</span>
             <span className="hidden text-[11px] leading-4 text-muted-foreground sm:block">{DEMOS.length} blocks</span>
           </span>
         </a>
@@ -223,7 +303,7 @@ function Header({ slug, dark, rtl, colorTheme, onToggleTheme, onToggleRtl, onTog
           <HeaderNavLink href="#/notes" active={isNotes} icon={<NotebookPen className="size-4" />} badge={noteCount}>My notes</HeaderNavLink>
         </nav>
 
-        <div className="ms-auto flex items-center">
+        <div className="ms-auto flex shrink-0 items-center">
           <div className="flex items-center gap-0.5 rounded-full border bg-card/70 p-1 shadow-card">
             <HeaderIconButton
               label={soundOn ? "Mute sounds" : "Turn sounds on"}
@@ -233,8 +313,6 @@ function Header({ slug, dark, rtl, colorTheme, onToggleTheme, onToggleRtl, onTog
             >
               {soundOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
             </HeaderIconButton>
-            <HeaderNavLink href="#/sounds" active={isSounds} icon={<AudioLines className="size-4" />} compact label="Sounds" className="md:hidden" />
-            <HeaderNavLink href="#/notes" active={isNotes} icon={<NotebookPen className="size-4" />} badge={noteCount} compact label="My notes" className="md:hidden" />
             <span aria-hidden className="mx-0.5 h-5 w-px bg-border" />
             <HeaderIconButton
               label={`${COLOR_THEME_LABEL[colorTheme]} theme. Switch to ${COLOR_THEME_LABEL[colorTheme === "minimalist" ? "neutral" : "minimalist"]}`}
@@ -253,6 +331,11 @@ function Header({ slug, dark, rtl, colorTheme, onToggleTheme, onToggleRtl, onTog
           </div>
         </div>
       </div>
+      <nav aria-label="Sections" className="mx-auto flex max-w-7xl gap-1 px-3 pb-2 md:hidden">
+        <HeaderNavLink href="#/" active={isBlocks} icon={<LayoutGrid className="size-4" />}>Blocks</HeaderNavLink>
+        <HeaderNavLink href="#/sounds" active={isSounds} icon={<AudioLines className="size-4" />}>Sounds</HeaderNavLink>
+        <HeaderNavLink href="#/notes" active={isNotes} icon={<NotebookPen className="size-4" />} badge={noteCount}>My notes</HeaderNavLink>
+      </nav>
     </header>
   );
 }
@@ -430,13 +513,13 @@ function PhoneCategoryBar({ cat, onChange }: { cat: string | null; onChange: (ne
     onChange(neighborCategory(cat, rtl ? -keyDir as -1 | 1 : keyDir as -1 | 1));
   };
   return (
-    <div className="sticky top-16 z-30 -mx-4 -mt-8 border-b bg-background/85 backdrop-blur-xl md:hidden">
+    <div className="sticky top-[calc(6rem+1px)] z-30 -mx-4 mb-6 border-b bg-background/85 backdrop-blur-xl md:hidden">
       <div
         ref={scroller}
         role="tablist"
         aria-label="Category"
         onKeyDown={onKeyDown}
-        className="flex touch-pan-x gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex touch-pan-x gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-32px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-32px),transparent)] [&::-webkit-scrollbar]:hidden"
       >
         {CATEGORY_TABS.map((name) => {
           const selected = cat === name;
@@ -536,12 +619,12 @@ function Home() {
     };
   }, [narrow]);
   return (
-    <main ref={mainRef} className="mx-auto max-w-7xl px-4 py-8">
-      <PhoneCategoryBar cat={cat} onChange={setCat} />
-      <section className="mb-8 mt-6 max-w-2xl md:mt-0">
+    <main ref={mainRef} className="mx-auto max-w-7xl px-4 py-6 md:py-8">
+      <section className="mb-6 max-w-2xl md:mb-8">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Interfaces that feel alive.</h1>
         <p className="mt-2 text-muted-foreground">Copy-paste React components with motion. One file each, Tailwind v4 tokens, keyboard and screen-reader friendly, reduced-motion aware, and they work right-to-left.</p>
       </section>
+      <PhoneCategoryBar cat={cat} onChange={setCat} />
       <div className="mb-6 flex flex-col gap-3">
         <div className="flex items-center gap-3">
           <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border bg-card px-3 shadow-card sm:max-w-xs">
@@ -590,14 +673,19 @@ function Home() {
             const headingId = `category-${category.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
             return (
               <section key={category} aria-labelledby={headingId}>
-                <div className="mb-3 flex items-baseline justify-between gap-3 border-b pb-2">
-                  <h2 id={headingId} className="text-sm font-semibold tracking-tight">{category}</h2>
+                <div className="sticky top-[calc(6rem+1px+3.3125rem)] z-20 -mx-4 mb-4 flex items-baseline justify-between gap-3 border-b bg-background/90 px-4 py-2.5 backdrop-blur-md md:top-16">
+                  <h2 id={headingId} className="text-base font-semibold tracking-tight md:text-lg">{category}</h2>
                   <span className="text-xs text-muted-foreground tabular-nums">{items.length}</span>
                 </div>
                 <div className="flex flex-col gap-8">
                   {chunksFor(category, items).map((chunk) => (
                     <div key={chunk.label ?? category}>
-                      {chunk.label && <h3 className="mb-3 text-xs font-medium tracking-tight text-muted-foreground">{chunk.label}</h3>}
+                      {chunk.label && (
+                        <h3 className="mb-3 flex items-center gap-2 text-sm font-medium tracking-tight text-foreground">
+                          {chunk.label}
+                          <span className="text-xs font-normal text-muted-foreground tabular-nums">{chunk.items.length}</span>
+                        </h3>
+                      )}
                       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {chunk.items.map((m) => <Card key={m.meta.slug} mod={m} />)}
                       </div>
@@ -672,7 +760,7 @@ function Detail({ mod }: { mod: DemoModule }) {
   const prev = DEMOS[(index - 1 + DEMOS.length) % DEMOS.length].meta;
   const next = DEMOS[(index + 1) % DEMOS.length].meta;
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6">
+    <main className="mx-auto max-w-7xl px-4 pt-6 pb-24">
       <a href="#/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4 rtl:rotate-180" /> All blocks</a>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-2xl">
@@ -729,7 +817,7 @@ function Detail({ mod }: { mod: DemoModule }) {
         </aside>
       </div>
       <NotePanel slug={meta.slug} />
-      <nav className="mt-6 flex justify-between text-sm">
+      <nav className="relative z-50 mt-6 flex justify-between gap-4 text-sm">
         <a href={`#/${prev.slug}`} className="text-muted-foreground hover:text-foreground">← {prev.title}</a>
         <a href={`#/${next.slug}`} className="text-muted-foreground hover:text-foreground">{next.title} →</a>
       </nav>
