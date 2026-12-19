@@ -6,6 +6,7 @@
     <title>Motion Blocks</title>
     <script>
       document.documentElement.classList.toggle("dark", localStorage.getItem("mb-theme") === "dark");
+      document.documentElement.dataset.theme = localStorage.getItem("mb-color-theme") === "neutral" ? "neutral" : "minimalist";
       document.documentElement.dir = localStorage.getItem("mb-dir") || "ltr";
     </script>
   </head>

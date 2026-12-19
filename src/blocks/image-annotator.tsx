@@ -20,10 +20,19 @@ import { playSound, type SoundName } from "@/lib/sound";
 export type Vec = { x: number; y: number };
 
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
-const uid = () => Math.random().toString(36).slice(2, 9);
 const prefersReduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** Frosted floating surface used by every toolbar. */
-const GLASS = "rounded-2xl border bg-popover/80 shadow-raised backdrop-blur-md";
+
+function useSfx(sound: boolean) {
+  return useCallback(
+    (name: SoundName, value?: number) => {
+      if (sound) playSound(name, value);
+    },
+    [sound],
+  );
+}
+
+
+const uid = () => Math.random().toString(36).slice(2, 9);
 
 function saveFile(name: string, data: BlobPart | Blob, type: string) {
   const blob = data instanceof Blob ? data : new Blob([data], { type });
@@ -37,19 +46,16 @@ function saveFile(name: string, data: BlobPart | Blob, type: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function useSfx(sound: boolean) {
-  return useCallback(
-    (name: SoundName, value?: number) => {
-      if (sound) playSound(name, value);
-    },
-    [sound],
-  );
-}
 
 /** True when the key event comes from a field where typing (or Space/Enter on a button) must win. */
 function fromField(e: { target: EventTarget | null }) {
   return e.target instanceof HTMLElement && !!e.target.closest("input,textarea,select,button,[contenteditable=true]");
 }
+
+
+/** Frosted floating surface used by every toolbar. */
+const GLASS = "rounded-2xl border bg-popover/80 shadow-raised backdrop-blur-md";
+
 
 function TBtn({
   label, active, disabled, onClick, children, className,
@@ -319,6 +325,7 @@ function resolveVars(svg: string, el: Element) {
   const cs = getComputedStyle(el);
   return svg.replace(/var\((--[\w-]+)\)/g, (_, name: string) => cs.getPropertyValue(name).trim() || "currentColor");
 }
+
 
 /** Rasterises an SVG string (colours already resolved) to a PNG blob. */
 function svgToPng(svg: string, w: number, h: number, scale = 2): Promise<Blob> {

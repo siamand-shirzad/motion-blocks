@@ -174,7 +174,7 @@ export type DiagramNodesProps = {
   className?: string;
 };
 
-type Link = { from: PortRef; dir: "out" | "in"; pointer: Vec; detached: boolean; hover: (PortRef & { ok: boolean; why: string | null }) | null };
+type Link = { from: PortRef; dir: "out" | "in"; pointer: Vec; detached: boolean; moved?: boolean; hover: (PortRef & { ok: boolean; why: string | null }) | null };
 type Sel = { kind: "node" | "wire"; id: string } | null;
 type Palette = { at: Vec; screen: Vec; link: { from: PortRef; dir: "out" | "in" } | null };
 
@@ -204,7 +204,14 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
   const [palette, setPalette] = useState<Palette | null>(null);
   const [liveNode, announce] = useAnnouncer();
   const shakeTimer = useRef(0);
-  useEffect(() => () => window.clearTimeout(shakeTimer.current), []);
+  const shakeRaf = useRef(0);
+  useEffect(
+    () => () => {
+      window.clearTimeout(shakeTimer.current);
+      window.cancelAnimationFrame(shakeRaf.current);
+    },
+    [],
+  );
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
   const first = useRef(true);
@@ -225,7 +232,11 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
   }, [pz, pz.size.w, bounds]);
 
   const reject = (node: string, port: string | undefined, why: string) => {
-    setShake((s) => ({ id: node, n: (s?.n ?? 0) + 1, port }));
+    setFresh(null);
+    // Clear first so a repeat refusal on the same node shakes again.
+    setShake(null);
+    window.cancelAnimationFrame(shakeRaf.current);
+    shakeRaf.current = window.requestAnimationFrame(() => setShake((s) => ({ id: node, n: (s?.n ?? 0) + 1, port })));
     window.clearTimeout(shakeTimer.current);
     shakeTimer.current = window.setTimeout(() => setShake(null), 700);
     announce(why);
@@ -317,7 +328,9 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
         if (d < 22 / z && (!best || d < best.d)) best = { ref: port.ref, d };
       }
       const why = best ? (l.dir === "out" ? refusal(g, l.from, best.ref) : refusal(g, best.ref, l.from)) : null;
-      linkRef.current = { ...l, pointer: p, hover: best ? { ...best.ref, ok: !why, why } : null };
+      const moved = l.moved || Math.hypot(p.x - l.pointer.x, p.y - l.pointer.y) * z > 4;
+      if (!moved) return;
+      linkRef.current = { ...l, pointer: p, moved, hover: best ? { ...best.ref, ok: !why, why } : null };
       setLink(linkRef.current);
       return;
     }
@@ -341,6 +354,11 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
     linkRef.current = null;
     if (l) {
       setLink(null);
+      if (!l.moved) {
+        // A click or tap, not a drag: put back anything that was picked up.
+        hist.cancel();
+        return;
+      }
       if (l.hover) {
         if (l.hover.ok && tryConnect(l.from, l.dir, { node: l.hover.node, port: l.hover.port })) hist.end();
         else {
@@ -546,6 +564,7 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
                   <path d={d} strokeWidth={2.5} style={{ stroke: color }} />
                   {flowSpeed > 0 && (
                     <motion.path
+                      key={running ? `run-${duration.toFixed(2)}` : "still"}
                       d={d}
                       strokeWidth={5.5}
                       strokeDasharray={`0 ${dash}`}
@@ -583,10 +602,10 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
             return (
               <g key={n.id} transform={`translate(${n.x} ${n.y})`}>
                 <motion.g
-                  key={shaking ? `shake-${shake.n}` : "still"}
-                  initial={fresh === n.id && !shaking ? { scale: 0.85, opacity: 0 } : false}
-                  animate={shaking ? { x: [0, -8, 8, -6, 6, -3, 0] } : { x: 0, scale: 1, opacity: 1 }}
-                  transition={shaking ? { duration: 0.42 } : { type: "spring", stiffness: 480, damping: 30 }}
+                  initial={fresh === n.id && !reduced ? { scale: 0.85, opacity: 0 } : false}
+                  animate={shaking && !reduced ? { x: [0, -8, 8, -6, 6, -3, 0], scale: 1, opacity: 1 } : { x: 0, scale: 1, opacity: 1 }}
+                  transition={shaking && !reduced ? { duration: 0.42, ease: "easeInOut" } : { type: "spring", stiffness: 480, damping: 30 }}
+                  data-shake={shaking ? shake.n : undefined}
                   style={{ transformBox: "fill-box", transformOrigin: "center" }}
                 >
                   <g
@@ -645,7 +664,7 @@ export function DiagramNodes({ defaultValue, onChange, flowSpeed = 50, curvature
                             aria-label={`${dir === "in" ? "Input" : "Output"} ${p.label}, type ${type.label}, on ${k.title}${isConnected ? ", connected" : ""}`}
                             aria-pressed={picked || undefined}
                             onKeyDown={(e) => onPortKey(e, ref, dir)}
-                            className="cursor-crosshair outline-none [&:focus-visible>circle:nth-child(2)]:stroke-[3]"
+                            className="cursor-crosshair outline-none [&:focus-visible>circle:nth-of-type(2)]:stroke-[3.5]"
                           >
                             <title>{type.label}</title>
                             <circle r={13} fill="transparent" />
