@@ -10,6 +10,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp, Check, RotateCcw } from "lucide-react";
 
 import { cn } from "@/lib/cn";
+import { playSound } from "@/lib/sound";
 
 export type PriorityTask = {
   id: string;
@@ -40,6 +41,7 @@ export function PriorityQueue({ bounce = 34, className }: PriorityQueueProps) {
     : { type: "spring" as const, stiffness: 360 + bounce * 2.2, damping: Math.round(30 - bounce * 0.14) };
 
   const promote = (id: string) => {
+    playSound("pop");
     setItems((prev) => {
       const target = prev.find((i) => i.id === id);
       if (!target) return prev;
@@ -48,11 +50,13 @@ export function PriorityQueue({ bounce = 34, className }: PriorityQueueProps) {
   };
 
   const complete = (id: string) => {
+    playSound("check");
     setItems((prev) => prev.filter((i) => i.id !== id));
     setDoneCount((n) => n + 1);
   };
 
   const reset = () => {
+    playSound("refresh");
     setItems(SEED);
     setDoneCount(0);
   };
@@ -87,7 +91,7 @@ export function PriorityQueue({ bounce = 34, className }: PriorityQueueProps) {
                     aria-label={`Complete ${item.title}`}
                     onClick={() => complete(item.id)}
                     className={cn(
-                      "flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "relative flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors after:absolute after:-inset-2 after:content-[''] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                       isNow ? "border-primary bg-primary text-primary-foreground hover:opacity-90" : "border-border text-transparent hover:border-foreground hover:text-foreground",
                     )}
                   >
@@ -114,7 +118,7 @@ export function PriorityQueue({ bounce = 34, className }: PriorityQueueProps) {
                       type="button"
                       aria-label={`Promote ${item.title} to top`}
                       onClick={() => promote(item.id)}
-                      className="flex size-7 shrink-0 items-center justify-center rounded-lg border bg-card text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="relative flex size-7 shrink-0 items-center justify-center rounded-lg border bg-card text-muted-foreground after:absolute after:-inset-1.5 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       <ArrowUp className="size-3.5" />
                     </button>
@@ -130,7 +134,7 @@ export function PriorityQueue({ bounce = 34, className }: PriorityQueueProps) {
           <button
             type="button"
             onClick={reset}
-            className="mt-2 inline-flex items-center gap-1 rounded-lg border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg border bg-card px-3 text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             <RotateCcw className="size-3" />
             Reset queue

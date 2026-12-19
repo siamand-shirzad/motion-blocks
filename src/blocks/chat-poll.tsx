@@ -93,7 +93,7 @@ export function ChatPoll({ question = "", options = [], multiple = false, closed
             >
               <motion.span
                 aria-hidden
-                className={cn("absolute inset-y-0 start-0 w-full origin-left rounded-r-none rtl:origin-right", mine ? "bg-primary/20" : win ? "bg-primary/12" : "bg-muted")}
+                className={cn("absolute inset-y-0 start-0 w-full origin-left rounded-e-none rtl:origin-right", mine ? "bg-primary/20" : win ? "bg-primary/12" : "bg-muted")}
                 initial={false}
                 animate={{ scaleX: voted ? pct / 100 : 0 }}
                 transition={{ type: "spring", stiffness: 110, damping: 20 }}

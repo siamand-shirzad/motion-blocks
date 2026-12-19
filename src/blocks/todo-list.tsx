@@ -5,7 +5,7 @@
 // Alt+Down does the same from the keyboard. Each box is a checkbox button.
 // Adds, checks and clears are announced.
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, Reorder, motion, useReducedMotion } from "motion/react";
 import { Check, GripVertical } from "lucide-react";
 
@@ -32,6 +32,7 @@ let seq = 0;
 const nid = () => `td${Date.now().toString(36)}${(seq++).toString(36)}`;
 
 export function TodoList({ defaultItems = SEED, onChange, bounce = 28, className }: TodoListProps) {
+  const inputId = useId();
   const reduced = useReducedMotion();
   const [items, setItems] = useState(defaultItems);
   const [draft, setDraft] = useState("");
@@ -78,9 +79,9 @@ export function TodoList({ defaultItems = SEED, onChange, bounce = 28, className
           add();
         }}
       >
-        <label className="sr-only" htmlFor="todo-draft">New task</label>
+        <label className="sr-only" htmlFor={inputId}>New task</label>
         <input
-          id="todo-draft"
+          id={inputId}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add a task"

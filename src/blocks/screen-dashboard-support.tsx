@@ -7,7 +7,7 @@
 // Accessibility: header / main landmarks, real filter and action buttons,
 // polite status announcements, and reduced-motion aware transitions.
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, Clock, Headphones, Inbox, MessageSquare, Send, ShieldAlert, Users } from "lucide-react";
 
@@ -92,6 +92,7 @@ const AGENTS = [
 ];
 
 export function ScreenDashboardSupport({ initialFilter = "all", className }: ScreenDashboardSupportProps) {
+  const replyId = useId();
   const reduced = useReducedMotion();
   const [tickets, setTickets] = useState<Ticket[]>(SEED);
   const [filter, setFilter] = useState<"all" | "open" | "urgent">(initialFilter);
@@ -266,11 +267,11 @@ export function ScreenDashboardSupport({ initialFilter = "all", className }: Scr
             </div>
 
             <div className="mt-4 rounded-xl border bg-muted/30 p-3">
-              <label htmlFor="support-reply" className="mb-1.5 block text-xs font-medium text-muted-foreground">
+              <label htmlFor={replyId} className="mb-1.5 block text-xs font-medium text-muted-foreground">
                 Reply to {active.customer}
               </label>
               <textarea
-                id="support-reply"
+                id={replyId}
                 rows={3}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}

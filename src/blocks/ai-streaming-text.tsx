@@ -152,7 +152,7 @@ export function AiStreamingText({
               className="inline-block whitespace-pre-wrap"
             >
               {t.text}
-              {isLast && !done && !reduce && <span aria-hidden className="ms-0.5 inline-block h-[1em] w-0.5 translate-y-[0.15em] animate-pulse rounded-full bg-primary" />}
+              {isLast && !done && !reduce && <span aria-hidden className="ms-0.5 inline-block h-[1em] w-0.5 translate-y-[0.15em] motion-safe:animate-pulse rounded-full bg-primary" />}
               {" "}
             </motion.span>
           );
