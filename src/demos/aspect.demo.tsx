@@ -4,7 +4,7 @@ import { Aspect } from "@/blocks/aspect";
 export const meta: BlockMeta = {
   slug: "aspect",
   title: "Aspect",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Select",
   description: "Pick a crop ratio: the frame springs into each new shape over a centred photo and shows a rule-of-thirds grid while it moves.",
   controls: [

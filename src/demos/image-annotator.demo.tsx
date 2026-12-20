@@ -4,7 +4,7 @@ import { ImageAnnotator, annotation, type Annotation } from "@/blocks/image-anno
 export const meta: BlockMeta = {
   slug: "image-annotator",
   title: "Image annotator",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

@@ -4,7 +4,7 @@ import { MoneyFlow } from "@/blocks/money-flow";
 export const meta: BlockMeta = {
   slug: "money-flow",
   title: "Money flow",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A Sankey of a month's money, from income sources through one account into spending and saving. Hover a ribbon or node to trace it.",
   controls: [

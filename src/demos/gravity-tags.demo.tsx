@@ -4,7 +4,7 @@ import { GravityTags } from "@/blocks/gravity-tags";
 export const meta: BlockMeta = {
   slug: "gravity-tags",
   title: "Gravity tags",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "Topic tags that tumble into a box, pile on the floor and scatter when the pointer sweeps through. A lively way to show skills or interests.",
   controls: [

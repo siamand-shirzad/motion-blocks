@@ -4,7 +4,7 @@ import { SwipeActions } from "@/blocks/swipe-actions";
 export const meta: BlockMeta = {
   slug: "swipe-actions",
   title: "Swipe actions",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Swipe",
   description: "iOS Mail rows: swipe to reveal actions that grow with your finger, flick to open, or keep pulling until Trash fills the row and let go to delete. Rubber-bands past the edge.",
   controls: [

@@ -6,7 +6,7 @@ import { StatusPicker } from "@/blocks/status-picker";
 export const meta: BlockMeta = {
   slug: "status-picker",
   title: "Status picker",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "An issue-status badge: pick a new status and the progress ring fills to the new stage while the label rolls and the pill resizes. Keys 1–6 pick while open.",
   controls: [

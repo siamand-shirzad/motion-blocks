@@ -4,7 +4,7 @@ import { ResizablePanels } from "@/blocks/resizable-panels";
 export const meta: BlockMeta = {
   slug: "resizable-panels",
   title: "Resizable panels",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Drag",
   description: "Editor-style panes split by drag handles. Panes resist below their minimum and spring back or fold shut on release; double-click a handle to reset.",
   controls: [

@@ -6,7 +6,7 @@ import { DripSlider } from "@/blocks/drip-slider";
 export const meta: BlockMeta = {
   slug: "drip-slider",
   title: "Drip slider",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A gooey slider: hold the thumb and a drop carrying the value oozes out below the track, sways after you, and is drawn back up when you let go.",
   controls: [

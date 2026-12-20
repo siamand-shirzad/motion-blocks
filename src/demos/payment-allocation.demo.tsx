@@ -4,7 +4,7 @@ import { PaymentAllocation } from "@/blocks/payment-allocation";
 export const meta: BlockMeta = {
   slug: "payment-allocation",
   title: "Payment allocation",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "A receipt dialog that spreads one payment across open invoices oldest first. Override any row by hand; leftover becomes on-account credit and over-allocation shakes.",
   controls: [

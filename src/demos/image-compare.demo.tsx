@@ -4,7 +4,7 @@ import { ImageCompare } from "@/blocks/image-compare";
 export const meta: BlockMeta = {
   slug: "image-compare",
   title: "Image compare",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Drag",
   description: "A before/after slider for edits, redesigns or retouching. Drag the handle or press anywhere and the divider springs to your finger.",
   controls: [

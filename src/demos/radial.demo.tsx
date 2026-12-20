@@ -7,7 +7,7 @@ import { Radial } from "@/blocks/radial";
 export const meta: BlockMeta = {
   slug: "radial",
   title: "Radial",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A round action button that fans its actions out along an arc, one after another, with labels on hover or focus.",
   controls: [

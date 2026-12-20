@@ -7,7 +7,7 @@ import { OneTimeCode, type OneTimeCodeStatus } from "@/blocks/one-time-code";
 export const meta: BlockMeta = {
   slug: "one-time-code",
   title: "One-time code",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Type",
   description: "A verification-code field drawn as boxes over one real input, so paste and SMS autofill just work. Digits pop in; a wrong code shakes, a right one ripples green.",
   controls: [

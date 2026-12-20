@@ -4,7 +4,7 @@ import { TodoTower } from "@/blocks/todo-tower";
 export const meta: BlockMeta = {
   slug: "todo-tower",
   title: "Todo tower",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Press",
   description: "Tasks stacked like bricks: new ones drop onto the tower with a bounce, and pressing a brick ticks it off and lets the bricks above settle into the gap.",
   controls: [

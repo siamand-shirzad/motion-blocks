@@ -6,7 +6,7 @@ import { TagInput } from "@/blocks/tag-input";
 export const meta: BlockMeta = {
   slug: "tag-input",
   title: "Tag input",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Type",
   description: "Type and press Enter or comma to turn words into chips that pop into place. Backspace twice removes the last; a duplicate makes the existing chip shake.",
   controls: [

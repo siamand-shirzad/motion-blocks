@@ -4,7 +4,7 @@ import { ScrollRuler } from "@/blocks/scroll-ruler";
 export const meta: BlockMeta = {
   slug: "scroll-ruler",
   title: "Scroll ruler",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Scroll",
   description: "A horizontal tape-measure dial you scroll, drag or nudge with arrow keys. Ticks snap under the center needle with pitched audio feedback.",
   controls: [

@@ -4,7 +4,7 @@ import { ScreenDashboardAnalytics } from "@/blocks/screen-dashboard-analytics";
 export const meta: BlockMeta = {
   slug: "screen-dashboard-analytics",
   title: "Analytics dashboard",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Hover",
   layout: "screen",
   description: "Sidebar, rolling-number KPI cards, an area chart with range tabs and a hover crosshair, top pages and traffic sources. Rail on tablet, tab bar on phone.",

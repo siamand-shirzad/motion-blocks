@@ -4,7 +4,7 @@ import { Signature } from "@/blocks/signature";
 export const meta: BlockMeta = {
   slug: "signature",
   title: "Signature",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A signature pad with pen-like ink that thins when you move fast. Undo, clear, replay the signature stroke by stroke, or type your name instead.",
   controls: [

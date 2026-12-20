@@ -4,7 +4,7 @@ import { ScreenSignin } from "@/blocks/screen-signin";
 export const meta: BlockMeta = {
   slug: "screen-signin",
   title: "Sign in",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Type",
   layout: "screen",
   description: "Split sign-in screen with email and password, show/hide, inline validation that shakes the card, and a magic-link mode that morphs the form.",

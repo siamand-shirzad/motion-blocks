@@ -4,7 +4,7 @@ import { BlocksLoader } from "@/blocks/blocks-loader";
 export const meta: BlockMeta = {
   slug: "blocks-loader",
   title: "Blocks loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "An endless sliding-tile puzzle: blocks spring into the gap one after another and march round the grid. Fun for builds, imports and set-up steps.",
   controls: [

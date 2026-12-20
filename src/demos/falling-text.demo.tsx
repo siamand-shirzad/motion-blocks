@@ -4,7 +4,7 @@ import { FallingText } from "@/blocks/falling-text";
 export const meta: BlockMeta = {
   slug: "falling-text",
   title: "Falling text",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "Brush across a sentence and its letters tumble to the floor, bounce, and climb back into place. A playful touch for empty states and 404 pages.",
   controls: [

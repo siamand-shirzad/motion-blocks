@@ -6,7 +6,7 @@ import { WakeSlider } from "@/blocks/wake-slider";
 export const meta: BlockMeta = {
   slug: "wake-slider",
   title: "Wake slider",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Drag",
   description: "A scrubber whose thumb leaves a fading wake that grows with speed and stretches the thumb along its path. Good for timelines and seek bars.",
   controls: [

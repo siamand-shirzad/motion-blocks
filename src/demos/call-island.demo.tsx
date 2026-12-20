@@ -7,7 +7,7 @@ import { CallIsland } from "@/blocks/call-island";
 export const meta: BlockMeta = {
   slug: "call-island",
   title: "Call island",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "An incoming call in a pill: press it to open Decline and Accept, take the call for a running timer with mute and speaker, then end it.",
   controls: [

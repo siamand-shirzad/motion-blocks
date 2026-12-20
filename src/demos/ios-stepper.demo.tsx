@@ -6,7 +6,7 @@ import { IosStepper } from "@/blocks/ios-stepper";
 export const meta: BlockMeta = {
   slug: "ios-stepper",
   title: "iOS stepper",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The iOS 26 − | + capsule in Liquid Glass. A liquid highlight flows to the half you press, stretching as it goes; the number rolls, holding repeats faster, and the limits give a rubber bonk.",
   controls: [

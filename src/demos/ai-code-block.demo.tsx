@@ -4,7 +4,7 @@ import { AiCodeBlock } from "@/blocks/ai-code-block";
 export const meta: BlockMeta = {
   slug: "ai-code-block",
   title: "AI code block",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "A line-numbered listing with a Code / Diff toggle, lightweight theme-token syntax colouring and a copy button that turns into a tick.",
   controls: [

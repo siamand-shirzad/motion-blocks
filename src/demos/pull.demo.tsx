@@ -6,7 +6,7 @@ import { Pull } from "@/blocks/pull";
 export const meta: BlockMeta = {
   slug: "pull",
   title: "Pull to refresh",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Drag",
   description: "A stretchy card that refreshes its list when you pull it down from the top. Works with touch and with a mouse drag; dots light up as you near the line.",
   controls: [

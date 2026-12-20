@@ -6,7 +6,7 @@ import { NotificationBell, sampleNotices, type Notice } from "@/blocks/notificat
 export const meta: BlockMeta = {
   slug: "notification-bell",
   title: "Notification bell",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A header bell with an unread badge and a popover inbox. New arrivals ring the bell; items mark read on press and can be dismissed.",
   controls: [

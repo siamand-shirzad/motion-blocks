@@ -4,7 +4,7 @@ import { FormErrorField } from "@/blocks/form-error";
 export const meta: BlockMeta = {
   slug: "form-error",
   title: "Form error",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Type",
   description: "A field that shakes and slides an explanation open when a submit fails, then re-checks as you type and swaps the warning for a tick once it's fixed.",
   controls: [

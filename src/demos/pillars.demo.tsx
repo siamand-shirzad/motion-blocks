@@ -4,7 +4,7 @@ import { Pillars } from "@/blocks/pillars";
 export const meta: BlockMeta = {
   slug: "pillars",
   title: "Pillars",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A bar chart of small 3D columns. Hover or tab to a pillar and it rises with its value while the rest step back.",
   controls: [

@@ -4,7 +4,7 @@ import { HubDiagram } from "@/blocks/hub-diagram";
 export const meta: BlockMeta = {
   slug: "hub-diagram",
   title: "Hub diagram",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "Your product at the centre with its integrations around it, data packets travelling the spokes. Hover an integration to light its connection and see what flows.",
   controls: [

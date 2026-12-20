@@ -4,7 +4,7 @@ import { AiCredentialSetup } from "@/blocks/ai-credential-setup";
 export const meta: BlockMeta = {
   slug: "ai-credential-setup",
   title: "AI credential setup",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Type",
   description: "Paste a bot token and signing secret into masked fields with reveal toggles and live format checks, then Connect runs the verify steps. Try svc-demo-0123456789abcdefghijklmn and 0123456789abcdef0123456789abcdef.",
   controls: [

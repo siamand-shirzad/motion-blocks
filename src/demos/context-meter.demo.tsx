@@ -4,7 +4,7 @@ import { ContextMeter } from "@/blocks/context-meter";
 export const meta: BlockMeta = {
   slug: "context-meter",
   title: "Context meter",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Hover",
   description: "A tiny ring showing how full an AI chat's context window is. Hover it for a breakdown of what is using the tokens.",
   controls: [

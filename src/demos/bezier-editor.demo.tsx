@@ -4,7 +4,7 @@ import { BezierEditor } from "@/blocks/bezier-editor";
 export const meta: BlockMeta = {
   slug: "bezier-editor",
   title: "Bezier editor",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

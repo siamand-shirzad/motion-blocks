@@ -4,7 +4,7 @@ import { Tape } from "@/blocks/tape";
 export const meta: BlockMeta = {
   slug: "tape",
   title: "Tape measure",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A pocket tape measure: pull the hook to extend the blade and read the length, let go and it snaps home unless the lock is on.",
   controls: [

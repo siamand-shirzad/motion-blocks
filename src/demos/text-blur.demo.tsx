@@ -4,7 +4,7 @@ import { TextBlur } from "@/blocks/text-blur";
 export const meta: BlockMeta = {
   slug: "text-blur",
   title: "Text blur",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Press",
   description: "A status line that pulls focus: press it and the text dissolves into blur while the next step resolves sharp, letter by letter.",
   controls: [

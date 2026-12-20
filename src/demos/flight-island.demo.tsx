@@ -4,7 +4,7 @@ import { FlightIsland } from "@/blocks/flight-island";
 export const meta: BlockMeta = {
   slug: "flight-island",
   title: "Flight island",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A live activity for a flight. The compact pill shows time left; press it to open a boarding-pass card where the plane glides along its route.",
   controls: [

@@ -4,7 +4,7 @@ import { Genie } from "@/blocks/genie";
 export const meta: BlockMeta = {
   slug: "genie",
   title: "Genie",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "A window that pours itself into its dock icon when you press minimize, and flows back out when you press the icon. Built from staggered slices, no canvas.",
   controls: [

@@ -4,7 +4,7 @@ import { PayButton } from "@/blocks/pay-button";
 export const meta: BlockMeta = {
   slug: "pay-button",
   title: "Pay button",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A checkout button that draws into a spinner while the charge processes, then blooms into a ticked “Paid” or shakes on a decline.",
   controls: [

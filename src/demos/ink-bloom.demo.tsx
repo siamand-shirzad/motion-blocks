@@ -6,7 +6,7 @@ import { InkBloom } from "@/blocks/ink-bloom";
 export const meta: BlockMeta = {
   slug: "ink-bloom",
   title: "Ink bloom",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A toggle button that floods with ink from the point you press, droplets merging as it spreads. Press again and the ink drains away.",
   controls: [

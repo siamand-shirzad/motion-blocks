@@ -6,7 +6,7 @@ import { NumberInput } from "@/blocks/number-input";
 export const meta: BlockMeta = {
   slug: "number-input",
   title: "Number input",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "A money or quantity field that groups thousands as you type and keeps the caret in place. Invalid input shakes with a reason; steppers and arrow keys nudge the value.",
   controls: [

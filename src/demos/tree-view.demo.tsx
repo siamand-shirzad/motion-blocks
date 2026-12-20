@@ -6,7 +6,7 @@ import { TreeView } from "@/blocks/tree-view";
 export const meta: BlockMeta = {
   slug: "tree-view",
   title: "Tree view",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A file tree whose folders spring open under faint indent guides while a highlight glides to the selected file. Fully keyboard-driven.",
   controls: [

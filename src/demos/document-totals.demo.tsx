@@ -4,7 +4,7 @@ import { DocumentTotals } from "@/blocks/document-totals";
 export const meta: BlockMeta = {
   slug: "document-totals",
   title: "Document totals",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "The totals box of an invoice: edit the discount, tax, shipping and received amounts and watch every figure and the amount due roll to its new value.",
   controls: [

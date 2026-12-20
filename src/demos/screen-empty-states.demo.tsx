@@ -4,7 +4,7 @@ import { ScreenEmptyStates } from "@/blocks/screen-empty-states";
 export const meta: BlockMeta = {
   slug: "screen-empty-states",
   title: "Empty states",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "Six illustrated empty states (inbox, projects, search, notifications, team, files) in an arrow-key tablist, each with a primary and secondary action.",

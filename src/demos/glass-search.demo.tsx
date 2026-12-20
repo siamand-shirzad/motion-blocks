@@ -6,7 +6,7 @@ import { GlassSearch } from "@/blocks/glass-search";
 export const meta: BlockMeta = {
   slug: "glass-search",
   title: "Glass search",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The iOS 26 search button: tap it and the glass flows open into a field while a close button buds off and splits away. Escape folds it back.",
   controls: [

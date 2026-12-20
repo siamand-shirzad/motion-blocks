@@ -4,7 +4,7 @@ import { PinBoard } from "@/blocks/pin-board";
 export const meta: BlockMeta = {
   slug: "pin-board",
   title: "Pin board",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   description: "A dot-grid sticky-note board where you drop notes, drag them with velocity tilt, edit inline and tie related notes together with curved threads.",
   controls: [

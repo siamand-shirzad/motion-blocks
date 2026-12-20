@@ -4,7 +4,7 @@ import { GripNote } from "@/blocks/grip-note";
 export const meta: BlockMeta = {
   slug: "grip-note",
   title: "Grip note",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Drag",
   description: "Sticky notes you move by their grip. Each one hangs from the pointer and swings with your speed, then sways to rest; grips also nudge notes with the arrow keys.",
   controls: [

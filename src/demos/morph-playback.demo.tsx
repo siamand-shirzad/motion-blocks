@@ -4,7 +4,7 @@ import { MorphPlayback } from "@/blocks/morph-playback";
 export const meta: BlockMeta = {
   slug: "morph-playback",
   title: "Morph playback",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A round play button that grows into a now-playing bar. Pause keeps the progress; closing folds the bar back into the button.",
   controls: [

@@ -6,7 +6,7 @@ import { Picker } from "@/blocks/picker";
 export const meta: BlockMeta = {
   slug: "picker",
   title: "Picker",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Select",
   description: "A select whose list opens over the trigger with the chosen row exactly where its text was. Rows ripple in and the highlight slides between them.",
   controls: [

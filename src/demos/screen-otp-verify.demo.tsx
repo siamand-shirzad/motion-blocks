@@ -4,7 +4,7 @@ import { ScreenOtpVerify } from "@/blocks/screen-otp-verify";
 export const meta: BlockMeta = {
   slug: "screen-otp-verify",
   title: "Verify code",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Type",
   layout: "screen",
   description: "One-time-code screen: six boxes that type, paste and backspace as one field, auto-submit, a wave while verifying, success tick or shake, and a resend countdown.",

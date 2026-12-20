@@ -6,7 +6,7 @@ import { NoticeIsland, type IslandNotice } from "@/blocks/notice-island";
 export const meta: BlockMeta = {
   slug: "notice-island",
   title: "Notice island",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "Notifications settle into a pill. Press it to swell the newest one into a card; Dismiss reveals the next, and a count shows how many are waiting.",
   controls: [

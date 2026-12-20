@@ -4,7 +4,7 @@ import { LiveVote } from "@/blocks/live-vote";
 export const meta: BlockMeta = {
   slug: "live-vote",
   title: "Live vote",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A poll whose results arrive live. Press an option to vote; bars spring to their shares and keep shifting as other votes trickle in.",
   controls: [

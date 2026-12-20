@@ -4,7 +4,7 @@ import { Roadmap } from "@/blocks/roadmap";
 export const meta: BlockMeta = {
   slug: "roadmap",
   title: "Roadmap",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "A compact Gantt timeline: drag a bar along the months to reschedule it and it springs onto the nearest month. Bars are sliders, so arrow keys move them too.",
   controls: [

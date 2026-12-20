@@ -6,7 +6,7 @@ import { DayAgenda, type AgendaEvent } from "@/blocks/day-agenda";
 export const meta: BlockMeta = {
   slug: "day-agenda",
   title: "Day agenda",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "A day timeline with a live now-line and overlapping events packed into lanes. Press an event to open its details.",

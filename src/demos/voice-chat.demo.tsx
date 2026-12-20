@@ -4,7 +4,7 @@ import { VoiceChat } from "@/blocks/voice-chat";
 export const meta: BlockMeta = {
   slug: "voice-chat",
   title: "Voice chat",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A voice assistant's call screen: press the orb and it listens, thinks and speaks, swelling with every syllable while the caption follows along.",
   controls: [

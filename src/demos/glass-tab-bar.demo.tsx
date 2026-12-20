@@ -7,7 +7,7 @@ import { GlassTabBar } from "@/blocks/glass-tab-bar";
 export const meta: BlockMeta = {
   slug: "glass-tab-bar",
   title: "Glass tab bar",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The floating iOS 26 tab bar: a glass capsule whose selection flows between tabs like liquid. Tap a tab, or press and scrub across the bar.",
   controls: [

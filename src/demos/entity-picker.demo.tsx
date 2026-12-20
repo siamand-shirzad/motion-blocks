@@ -4,7 +4,7 @@ import { EntityPicker, SAMPLE_PARTIES } from "@/blocks/entity-picker";
 export const meta: BlockMeta = {
   slug: "entity-picker",
   title: "Entity picker",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "A search-as-you-type combobox for picking a customer or supplier, with match highlighting, kind chips and a “Create …” option when nothing matches.",
   controls: [

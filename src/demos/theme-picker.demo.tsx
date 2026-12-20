@@ -4,7 +4,7 @@ import { ThemePicker } from "@/blocks/theme-picker";
 export const meta: BlockMeta = {
   slug: "theme-picker",
   title: "Theme picker",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "Six palette cards that re-skin a live mini app by swapping CSS variables on its root only. Includes a light and dark preview.",

@@ -4,7 +4,7 @@ import { VolumeHud } from "@/blocks/volume-hud";
 export const meta: BlockMeta = {
   slug: "volume-hud",
   title: "Volume HUD",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Drag",
   description: "The iOS volume pill in Liquid Glass. Press the side buttons or drag it; past either end it stretches toward your pull and springs back, then slims away when idle.",
   controls: [

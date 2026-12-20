@@ -6,7 +6,7 @@ import { TabBar } from "@/blocks/tab-bar";
 export const meta: BlockMeta = {
   slug: "tab-bar",
   title: "Tab bar",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A floating bottom tab bar for phones. The active tab's pill slides across and unfolds its label, and the icon hops when pressed.",
   controls: [

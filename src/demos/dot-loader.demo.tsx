@@ -4,7 +4,7 @@ import { DotLoader } from "@/blocks/dot-loader";
 export const meta: BlockMeta = {
   slug: "dot-loader",
   title: "Dot loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "A row of dots that ripple while something loads: a typing-style wave, a soft pulse, or a chase.",
   controls: [

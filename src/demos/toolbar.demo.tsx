@@ -7,7 +7,7 @@ import { Toolbar } from "@/blocks/toolbar";
 export const meta: BlockMeta = {
   slug: "toolbar",
   title: "Toolbar",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Select",
   description: "A design-app tool palette: a raised tile slides under the chosen tool, a tooltip glides between tools, and single-key shortcuts pick tools.",
   controls: [

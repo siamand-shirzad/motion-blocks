@@ -7,7 +7,7 @@ import { ImageShimmer } from "@/blocks/image-shimmer";
 export const meta: BlockMeta = {
   slug: "image-shimmer",
   title: "Image shimmer",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Loading",
   description: "A shimmering placeholder that holds an image's space, then brings the picture into focus from a blur, or wipes it in, when it loads.",
   controls: [

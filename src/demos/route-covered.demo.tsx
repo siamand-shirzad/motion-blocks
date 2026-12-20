@@ -4,7 +4,7 @@ import { RouteCovered } from "@/blocks/route-covered";
 export const meta: BlockMeta = {
   slug: "route-covered",
   title: "Route covered",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "A delivery route on a small map. Drag the van along the road to fill in the distance covered, tick off stops and update the ETA.",
   controls: [

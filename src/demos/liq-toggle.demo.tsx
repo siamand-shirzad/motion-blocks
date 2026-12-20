@@ -7,7 +7,7 @@ import { LiquidToggle } from "@/blocks/liq-toggle";
 export const meta: BlockMeta = {
   slug: "liq-toggle",
   title: "Liquid toggle",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A switch whose knob moves like a bead of liquid: it squashes when pressed and a lazy droplet trails it across, merging back through a gooey neck.",
   controls: [

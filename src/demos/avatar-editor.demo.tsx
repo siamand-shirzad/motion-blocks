@@ -4,7 +4,7 @@ import { AvatarEditor } from "@/blocks/avatar-editor";
 export const meta: BlockMeta = {
   slug: "avatar-editor",
   title: "Avatar editor",
-  category: "App components",
+  category: "app-components",
   interaction: "Drag",
   description: "Frame a photo inside a circular crop. Drag to position, zoom with the slider or wheel, upload your own or drop a file, then apply to export a PNG.",
   controls: [

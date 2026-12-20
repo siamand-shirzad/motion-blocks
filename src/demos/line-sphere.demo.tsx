@@ -4,7 +4,7 @@ import { LineSphere } from "@/blocks/line-sphere";
 export const meta: BlockMeta = {
   slug: "line-sphere",
   title: "Line sphere",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A wireframe globe of latitude and longitude lines that turns slowly and leans toward the pointer, lighting the lines beneath it.",
   controls: [

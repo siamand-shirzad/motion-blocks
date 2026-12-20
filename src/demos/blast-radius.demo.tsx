@@ -4,7 +4,7 @@ import { BlastRadius } from "@/blocks/blast-radius";
 export const meta: BlockMeta = {
   slug: "blast-radius",
   title: "Blast radius",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A service dependency map. Hover or tab to a service to see the outage ripple out, hop by hop, to everything that depends on it.",
   controls: [

@@ -4,7 +4,7 @@ import { ScreenDashboardSales } from "@/blocks/screen-dashboard-sales";
 export const meta: BlockMeta = {
   slug: "screen-dashboard-sales",
   title: "Sales dashboard",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Hover",
   layout: "screen",
   description: "A building-supplies sales overview: counting KPIs, weekly revenue bars, a category donut, top customers, low-stock reorders and a filterable invoice table.",

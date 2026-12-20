@@ -7,7 +7,7 @@ import { SALES_STEPS, SalesFlowStepper } from "@/blocks/sales-flow-stepper";
 export const meta: BlockMeta = {
   slug: "sales-flow-stepper",
   title: "Sales flow stepper",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "The steps of a sale from quote to payment. Press the glowing current step to move the sale on: the check pops in, the track fills and the next step lights up.",
   controls: [

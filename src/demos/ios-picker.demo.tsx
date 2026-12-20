@@ -4,7 +4,7 @@ import { IosPicker } from "@/blocks/ios-picker";
 export const meta: BlockMeta = {
   slug: "ios-picker",
   title: "iOS picker",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Drag",
   description: "The iOS wheel picker as real 3D drums. Drag or flick a column: it coasts, lands exactly on the row your flick was heading for, and rubber-bands past the ends.",
   controls: [

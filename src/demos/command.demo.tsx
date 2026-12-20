@@ -7,7 +7,7 @@ import { Command } from "@/blocks/command";
 export const meta: BlockMeta = {
   slug: "command",
   title: "Command",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Type",
   description: "An inline command palette: rows fold away as you type, the typed letters light up in each match, the highlight slides between rows and Enter runs a command.",
   controls: [

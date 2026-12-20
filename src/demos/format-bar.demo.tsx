@@ -6,7 +6,7 @@ import { FormatBar, formatShortcut, type FormatState } from "@/blocks/format-bar
 export const meta: BlockMeta = {
   slug: "format-bar",
   title: "Format bar",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "Text-editor formatting toggles that press in like keys; a tinted chip swells out when a style is on, and Clear switches them off in a cascade.",
   controls: [

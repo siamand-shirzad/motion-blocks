@@ -6,7 +6,7 @@ import { FormDialog } from "@/blocks/form-dialog";
 export const meta: BlockMeta = {
   slug: "form-dialog",
   title: "Form dialog",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "An add/edit form in a modal dialog. Errors shake the panel and slide in under their fields, saving morphs the button to a check, and closing with edits asks first.",
   controls: [

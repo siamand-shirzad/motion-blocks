@@ -4,7 +4,7 @@ import { ChequeBoard } from "@/blocks/cheque-board";
 export const meta: BlockMeta = {
   slug: "cheque-board",
   title: "Cheque board",
-  category: "App components",
+  category: "app-components",
   interaction: "Drag",
   description: "Cheques on a four-column board. Drag a card between In hand, Deposited, Cleared and Bounced; guard dialogs ask for a reason or confirmation where the move matters.",
   layout: "wide",

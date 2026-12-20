@@ -4,7 +4,7 @@ import { AiExpiredApproval, type ApprovalStatus } from "@/blocks/ai-expired-appr
 export const meta: BlockMeta = {
   slug: "ai-expired-approval",
   title: "AI expired approval",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "An approval request with a draining countdown ring that lapses when unanswered. Switch between Waiting, Expired, Timed out, Failed and Approved.",
   controls: [

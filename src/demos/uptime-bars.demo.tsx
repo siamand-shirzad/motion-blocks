@@ -4,7 +4,7 @@ import { UptimeBars } from "@/blocks/uptime-bars";
 export const meta: BlockMeta = {
   slug: "uptime-bars",
   title: "Uptime bars",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Hover",
   description: "A status-page history with one bar per day. Hover or arrow through the days to see uptime and incidents.",
   controls: [

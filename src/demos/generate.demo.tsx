@@ -4,7 +4,7 @@ import { Generate } from "@/blocks/generate";
 export const meta: BlockMeta = {
   slug: "generate",
   title: "Generate",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "An AI action button: colour races around its edge while the label steps through what it is doing, then it settles on a check with a burst of sparkles.",
   controls: [

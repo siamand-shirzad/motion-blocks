@@ -4,7 +4,7 @@ import { Radar } from "@/blocks/radar";
 export const meta: BlockMeta = {
   slug: "radar",
   title: "Radar",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "An editable radar chart. Drag any handle along its spoke, or focus it and use the arrow keys, to reshape the profile against a reference.",
   controls: [

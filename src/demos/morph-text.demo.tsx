@@ -4,7 +4,7 @@ import { MorphText } from "@/blocks/morph-text";
 export const meta: BlockMeta = {
   slug: "morph-text",
   title: "Morph text",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A word that becomes the next one letter by letter: shared letters glide into place, the rest sink out and rise in. Press it or let it cycle.",
   controls: [

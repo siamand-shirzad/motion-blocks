@@ -4,7 +4,7 @@ import { AiThinkingTrace } from "@/blocks/ai-thinking-trace";
 export const meta: BlockMeta = {
   slug: "ai-thinking-trace",
   title: "AI thinking trace",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "A collapsible agent trace: reasoning, search and code steps with status icons and duration chips. Open steps for detail, or replay the run.",
   controls: [

@@ -4,7 +4,7 @@ import { BillingCard } from "@/blocks/billing-card";
 export const meta: BlockMeta = {
   slug: "billing-card",
   title: "Billing card",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "The payment card on file. Press it to flip it over in 3D to the security code and billing address; a Freeze switch frosts it over.",
   controls: [

@@ -6,7 +6,7 @@ import { WaveLoader } from "@/blocks/wave-loader";
 export const meta: BlockMeta = {
   slug: "wave-loader",
   title: "Wave loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "Bars that rise and fall in a travelling wave, as an audio waveform or an equaliser. Good for voice, audio and transcription states.",
   controls: [

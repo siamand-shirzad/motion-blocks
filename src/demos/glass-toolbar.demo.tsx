@@ -6,7 +6,7 @@ import { GlassToolbar } from "@/blocks/glass-toolbar";
 export const meta: BlockMeta = {
   slug: "glass-toolbar",
   title: "Glass toolbar",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Hover",
   description: "A floating Liquid Glass toolbar where one hover lozenge flows between tools like liquid, with a glass tooltip riding above it.",
   controls: [

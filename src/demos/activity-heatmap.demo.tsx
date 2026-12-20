@@ -6,7 +6,7 @@ import { ActivityHeatmap, type HeatmapDay } from "@/blocks/activity-heatmap";
 export const meta: BlockMeta = {
   slug: "activity-heatmap",
   title: "Activity heatmap",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   layout: "wide",
   description: "A yearly grid of daily activity with month labels, a legend and tooltips. Arrow keys walk the days.",

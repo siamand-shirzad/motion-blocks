@@ -4,7 +4,7 @@ import { SlideConfirm } from "@/blocks/slide-confirm";
 export const meta: BlockMeta = {
   slug: "slide-confirm",
   title: "Slide to confirm",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "Drag the handle to the end to approve a payment or other weighty action; short of the threshold it springs back. Enter or Space confirms from the keyboard.",
   controls: [

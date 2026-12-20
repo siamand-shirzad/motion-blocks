@@ -6,7 +6,7 @@ import { TaskTable, type TaskRow } from "@/blocks/task-table";
 export const meta: BlockMeta = {
   slug: "task-table",
   title: "Task table",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "A work table with in-place status menus, urgency-coloured due dates, priority flags, status filters with counts, search and sortable headers.",

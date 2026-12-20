@@ -4,7 +4,7 @@ import { ExpandTable } from "@/blocks/expand-table";
 export const meta: BlockMeta = {
   slug: "expand-table",
   title: "Expandable invoices",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "An invoice table whose rows open into their lines. Sort by total; the open row eases shut when you pick another.",

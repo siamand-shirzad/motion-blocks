@@ -4,7 +4,7 @@ import { Scrubber } from "@/blocks/scrubber";
 export const meta: BlockMeta = {
   slug: "scrubber",
   title: "Scrubber",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Hover",
   description: "A video card you skim by hovering: the picture scrubs through the clip and a preview frame with its timestamp springs along after the pointer.",
   controls: [

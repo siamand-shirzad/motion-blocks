@@ -4,7 +4,7 @@ import { MarketChart } from "@/blocks/market-chart";
 export const meta: BlockMeta = {
   slug: "market-chart",
   title: "Market chart",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A stock price chart with range tabs. Scrub across it to read the price and change at any point; the line turns green or red with the move.",
   controls: [

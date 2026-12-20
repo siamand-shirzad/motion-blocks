@@ -4,7 +4,7 @@ import { AiTaskRows } from "@/blocks/ai-task-rows";
 export const meta: BlockMeta = {
   slug: "ai-task-rows",
   title: "AI task rows",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "A live agent task list with running, failed, queued and completed rows. Retry a failed row and it updates itself, then the queue moves on.",
   controls: [

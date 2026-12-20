@@ -4,7 +4,7 @@ import { PrivateBalance } from "@/blocks/private-balance";
 export const meta: BlockMeta = {
   slug: "private-balance",
   title: "Private balance",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "A balance card that hides its figures until you press the eye; digits scramble into place, then fold away again when the auto-hide ring runs out.",
   controls: [

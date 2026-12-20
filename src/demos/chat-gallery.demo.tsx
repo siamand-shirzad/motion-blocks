@@ -4,7 +4,7 @@ import { ChatGallery, type GalleryItem } from "@/blocks/chat-gallery";
 export const meta: BlockMeta = {
   slug: "chat-gallery",
   title: "Chat gallery",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A chat media album that opens into a full-screen viewer with a shared-element zoom. Swipe or use arrow keys to page; drag down to dismiss.",
   controls: [

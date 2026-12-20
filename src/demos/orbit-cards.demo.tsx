@@ -4,7 +4,7 @@ import { OrbitCards } from "@/blocks/orbit-cards";
 export const meta: BlockMeta = {
   slug: "orbit-cards",
   title: "Orbit cards",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Drag",
   description: "A ring of cards circling in shallow 3D. Drag or flick to spin it and it settles with a card in front; arrow keys and the buttons step it too.",
   controls: [

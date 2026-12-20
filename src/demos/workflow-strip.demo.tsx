@@ -4,7 +4,7 @@ import { WorkflowStrip } from "@/blocks/workflow-strip";
 export const meta: BlockMeta = {
   slug: "workflow-strip",
   title: "Workflow strip",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "Where a document stands in its workflow: done, partial, current and to-do steps. Press a step to slide open its details; a cancelled document becomes one banner.",
   controls: [

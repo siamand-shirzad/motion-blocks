@@ -7,7 +7,7 @@ import { SegmentedControl } from "@/blocks/segmented-control";
 export const meta: BlockMeta = {
   slug: "segmented-control",
   title: "Segmented control",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "Mutually exclusive options with a raised pill that springs to the selection. Icons and counts are optional; arrows and Home/End work from the keyboard.",
   controls: [

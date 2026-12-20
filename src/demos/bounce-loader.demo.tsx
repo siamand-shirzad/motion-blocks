@@ -4,7 +4,7 @@ import { BounceLoader } from "@/blocks/bounce-loader";
 export const meta: BlockMeta = {
   slug: "bounce-loader",
   title: "Bounce loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "Playful balls that bounce in turn, squashing on landing with shadows that shrink as they rise. Suits friendly empty and waiting states.",
   controls: [

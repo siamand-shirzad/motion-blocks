@@ -4,7 +4,7 @@ import { Toaster, useToast, type ToastInput } from "@/blocks/toasts";
 export const meta: BlockMeta = {
   slug: "toasts",
   title: "Toasts",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "Lightweight notifications that spring in from an edge, drain a progress line and dismiss themselves. Hover a toast to pause it.",
   controls: [

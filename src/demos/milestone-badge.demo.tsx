@@ -4,7 +4,7 @@ import { MilestoneBadge } from "@/blocks/milestone-badge";
 export const meta: BlockMeta = {
   slug: "milestone-badge",
   title: "Milestone badge",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "An achievement medallion that springs into place with radial sparks and a completion check when unlocked. Cycle across tiers to preview each badge.",
   controls: [

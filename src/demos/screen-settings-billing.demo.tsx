@@ -4,7 +4,7 @@ import { ScreenSettingsBilling } from "@/blocks/screen-settings-billing";
 export const meta: BlockMeta = {
   slug: "screen-settings-billing",
   title: "Billing settings",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "Plan cards with a monthly/yearly toggle that rolls the prices, usage meters, a card with an update dialog and an invoice history with download states.",

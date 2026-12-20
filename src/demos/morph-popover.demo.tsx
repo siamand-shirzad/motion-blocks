@@ -4,7 +4,7 @@ import { MorphPopover } from "@/blocks/morph-popover";
 export const meta: BlockMeta = {
   slug: "morph-popover",
   title: "Morph popover",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A Feedback pill that grows into its own popover form, then shrinks into a thank-you chip and back. One surface, anchored at the edge you pick.",
   controls: [

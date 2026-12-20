@@ -7,7 +7,7 @@ import { StepperDots } from "@/blocks/stepper-dots";
 export const meta: BlockMeta = {
   slug: "stepper-dots",
   title: "Stepper dots",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "Pagination dots where the active pill stretches like liquid on its way to the next page. Tap a dot, use the arrow keys, or let it autoplay.",
   controls: [

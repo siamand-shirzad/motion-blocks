@@ -6,7 +6,7 @@ import { BudgetSlider } from "@/blocks/budget-slider";
 export const meta: BlockMeta = {
   slug: "budget-slider",
   title: "Budget slider",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "Set an amount against a limit: the figure counts up on a spring, the fill turns from green to amber to red past two thresholds, and a status line explains each zone.",
   controls: [

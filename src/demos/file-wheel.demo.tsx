@@ -4,7 +4,7 @@ import { FileWheel } from "@/blocks/file-wheel";
 export const meta: BlockMeta = {
   slug: "file-wheel",
   title: "File wheel",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A drum picker for files: drag, flick or scroll the wheel and it rolls to rest with one file in the lens, whose details slide in beside it. Arrow keys step it too.",
   controls: [

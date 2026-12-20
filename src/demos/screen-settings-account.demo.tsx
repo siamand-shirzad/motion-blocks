@@ -4,7 +4,7 @@ import { ScreenSettingsAccount } from "@/blocks/screen-settings-account";
 export const meta: BlockMeta = {
   slug: "screen-settings-account",
   title: "Account settings",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "Settings menu with profile form, password change with strength meter, session list and a danger zone whose delete dialog needs a typed phrase.",

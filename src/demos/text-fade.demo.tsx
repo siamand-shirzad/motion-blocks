@@ -4,7 +4,7 @@ import { TextFade, type TextFadeOrder } from "@/blocks/text-fade";
 export const meta: BlockMeta = {
   slug: "text-fade",
   title: "Text fade",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Press",
   description: "A card of rotating lines; press it and the text fades out and in letter by letter, from the start, centre, end or scattered.",
   controls: [

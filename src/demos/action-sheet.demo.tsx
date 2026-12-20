@@ -4,7 +4,7 @@ import { ActionSheet } from "@/blocks/action-sheet";
 export const meta: BlockMeta = {
   slug: "action-sheet",
   title: "Action sheet",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The iOS sheet of choices in Liquid Glass. Rows highlight and the glass squeezes under your finger; slide across rows before lifting, or flick the sheet down to cancel.",
   controls: [

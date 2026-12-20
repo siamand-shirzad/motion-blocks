@@ -4,7 +4,7 @@ import { ScreenResetPassword } from "@/blocks/screen-reset-password";
 export const meta: BlockMeta = {
   slug: "screen-reset-password",
   title: "Reset password",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Type",
   layout: "screen",
   description: "Request, email-sent and new-password states in one card. Steps slide past each other with a progress rail and an illustration that reacts to each stage.",

@@ -4,7 +4,7 @@ import { DatePicker } from "@/blocks/date-picker";
 export const meta: BlockMeta = {
   slug: "date-picker",
   title: "Date picker",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A date field that opens a month calendar. Months slide in, the selection glides between days, presets sit under the grid, and the whole grid works from the keyboard.",
   controls: [

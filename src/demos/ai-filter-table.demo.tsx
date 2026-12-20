@@ -4,7 +4,7 @@ import { AiFilterTable } from "@/blocks/ai-filter-table";
 export const meta: BlockMeta = {
   slug: "ai-filter-table",
   title: "AI filter table",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "Status chips with live counts filter a list of agent runs. Rows leave and the rest glide into place on a spring.",
   controls: [

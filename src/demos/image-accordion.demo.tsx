@@ -4,7 +4,7 @@ import { ImageAccordion } from "@/blocks/image-accordion";
 export const meta: BlockMeta = {
   slug: "image-accordion",
   title: "Image accordion",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "A row of picture strips; the one under the pointer widens with a spring, its scene settles into view and a caption slides up.",
   controls: [

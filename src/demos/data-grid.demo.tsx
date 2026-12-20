@@ -9,7 +9,7 @@ export type { ColumnDef, DataGridProps, GridState, SavedView } from "@/blocks/da
 export const meta: BlockMeta = {
   slug: "data-grid",
   title: "Data grid",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Press",
   layout: "wide",
   description:

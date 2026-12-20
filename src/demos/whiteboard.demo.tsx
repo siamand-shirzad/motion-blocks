@@ -4,7 +4,7 @@ import { Whiteboard, createConnector, createShape, type Doc, type Route } from "
 export const meta: BlockMeta = {
   slug: "whiteboard",
   title: "Whiteboard",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

@@ -4,7 +4,7 @@ import { MorphShape } from "@/blocks/morph-shape";
 export const meta: BlockMeta = {
   slug: "morph-shape",
   title: "Morph shape",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Hover",
   description: "An SVG shape that melts between a circle, squircle, star, heart, blob and hexagon. Hover or focus a chip to preview it, press to keep it.",
   controls: [

@@ -4,7 +4,7 @@ import { UploadDropzone } from "@/blocks/upload-dropzone";
 export const meta: BlockMeta = {
   slug: "upload-dropzone",
   title: "Upload dropzone",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A file dropzone that reaches for your files as you drag them over, then lists each upload with its own progress bar. Oversized files shake and are refused.",
   controls: [

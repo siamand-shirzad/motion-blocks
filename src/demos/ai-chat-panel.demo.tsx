@@ -4,7 +4,7 @@ import { AiChatPanel } from "@/blocks/ai-chat-panel";
 export const meta: BlockMeta = {
   slug: "ai-chat-panel",
   title: "AI chat panel",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Type",
   description: "A tabbed assistant panel with message bubbles, expandable reasoning on replies, a typing indicator and a composer. Type a message and press Enter.",
   controls: [

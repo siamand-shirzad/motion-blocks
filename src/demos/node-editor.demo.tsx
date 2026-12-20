@@ -4,7 +4,7 @@ import { NodeEditor } from "@/blocks/node-editor";
 export const meta: BlockMeta = {
   slug: "node-editor",
   title: "Node editor",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

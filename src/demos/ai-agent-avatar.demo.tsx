@@ -4,7 +4,7 @@ import { AiAgentAvatar } from "@/blocks/ai-agent-avatar";
 export const meta: BlockMeta = {
   slug: "ai-agent-avatar",
   title: "AI agent avatar",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "A glass marble generated from the agent's name. Idle, Working and Waiting animate differently; Shuffle picks a new name and a new marble.",
   controls: [

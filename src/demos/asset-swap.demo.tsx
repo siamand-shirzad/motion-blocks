@@ -4,7 +4,7 @@ import { AssetSwap } from "@/blocks/asset-swap";
 export const meta: BlockMeta = {
   slug: "asset-swap",
   title: "Asset swap",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A pay / get converter. Press the round button and it spins while the two rows trade places; Convert runs a pending-then-done sequence.",
   controls: [

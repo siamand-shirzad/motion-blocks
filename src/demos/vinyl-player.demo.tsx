@@ -4,7 +4,7 @@ import { VinylPlayer } from "@/blocks/vinyl-player";
 export const meta: BlockMeta = {
   slug: "vinyl-player",
   title: "Vinyl player",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A record sleeve that slides its disc out and drops the tonearm when you press play; the platter spins up and winds down like the real thing.",
   controls: [

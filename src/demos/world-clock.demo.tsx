@@ -4,7 +4,7 @@ import { WorldClock } from "@/blocks/world-clock";
 export const meta: BlockMeta = {
   slug: "world-clock",
   title: "World clock",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "A time-zone planner: drag across the cities to slide time and every clock, day/night strip and day label follows. Press the chip to snap back to now.",
   controls: [

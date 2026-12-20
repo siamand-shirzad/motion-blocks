@@ -7,7 +7,7 @@ import { AnnouncementDialog, type Highlight } from "@/blocks/announcement-dialog
 export const meta: BlockMeta = {
   slug: "announcement-dialog",
   title: "Announcement dialog",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A release-notes dialog with a version badge, staggered highlights and a Reload button that animates through updating and ready. Optionally mandatory.",
   controls: [

@@ -4,7 +4,7 @@ import { LoadingState } from "@/blocks/loading-state";
 export const meta: BlockMeta = {
   slug: "loading-state",
   title: "Loading state",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "A button that carries an async action from start to finish: spinner while it works, then a check or a shake, then back to rest.",
   controls: [

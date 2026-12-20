@@ -4,7 +4,7 @@ import { OrdersGlobe } from "@/blocks/orders-globe";
 export const meta: BlockMeta = {
   slug: "orders-globe",
   title: "Orders globe",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "A dotted world that turns on its own while live orders arc in from customers' cities to your warehouse. Drag or flick to spin it.",
   controls: [

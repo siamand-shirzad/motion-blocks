@@ -6,7 +6,7 @@ import { GlassSheet } from "@/blocks/glass-sheet";
 export const meta: BlockMeta = {
   slug: "glass-sheet",
   title: "Glass sheet",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Drag",
   description: "An iOS 26 bottom sheet of Liquid Glass with three detents. Drag or flick the header; it rubber-bands at the ends and flows out to the edges at full height.",
   controls: [

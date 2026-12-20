@@ -5,7 +5,9 @@ Copy-paste React components with motion. Each block is one file built with React
 ```bash
 npm install
 npm run dev      # gallery on http://127.0.0.1:5190
+npm run check:blocks  # validate block metadata and catalog
 npm run build    # type check + production build of the gallery
+npm run test:e2e # Playwright checks for mobile, desktop and URL state
 ```
 
 To use a block, copy `src/blocks/<slug>.tsx` into your app. You also need the `cn()` helper from `src/lib/cn.ts` and the CSS variables from `src/index.css` (or your own values for them). See [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions every block follows.

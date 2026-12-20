@@ -7,7 +7,7 @@ import { GlassButton } from "@/blocks/glass-button";
 export const meta: BlockMeta = {
   slug: "glass-button",
   title: "Glass button",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "An iOS 26 Liquid Glass button that squeezes, glows under the finger and leans toward the pointer while held. Drag away to cancel, like UIKit.",
   controls: [

@@ -4,7 +4,7 @@ import { AreaChartCard } from "@/blocks/area-chart-card";
 export const meta: BlockMeta = {
   slug: "area-chart-card",
   title: "Area chart card",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   layout: "wide",
   description: "A dashboard chart card with a range switch, a rolling total and a two-series area chart. Hover or use the arrow keys to read each day; the legend toggles series.",

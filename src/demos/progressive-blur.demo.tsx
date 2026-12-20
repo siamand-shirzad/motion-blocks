@@ -4,7 +4,7 @@ import { ProgressiveBlur } from "@/blocks/progressive-blur";
 export const meta: BlockMeta = {
   slug: "progressive-blur",
   title: "Progressive blur",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "A media card whose lower edge melts into a graduated blur; hover it and the blur rises on a spring to reveal the description and an action.",
   controls: [

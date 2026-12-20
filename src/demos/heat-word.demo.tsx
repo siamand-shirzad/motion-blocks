@@ -4,7 +4,7 @@ import { HeatWord } from "@/blocks/heat-word";
 export const meta: BlockMeta = {
   slug: "heat-word",
   title: "Heat word",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A word that warms up under the pointer: letters gain weight, glow and shift from amber to red, then slowly cool when you move away.",
   controls: [

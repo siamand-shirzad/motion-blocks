@@ -4,7 +4,7 @@ import { PipelineSummary, type PipelineStage } from "@/blocks/pipeline-summary";
 export const meta: BlockMeta = {
   slug: "pipeline-summary",
   title: "Pipeline summary",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   description: "A sales funnel whose bars narrow with each stage and show conversion between them. Hover a stage for value and time in stage.",
   controls: [

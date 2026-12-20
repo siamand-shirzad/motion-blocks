@@ -4,7 +4,7 @@ import { SwipeDeck } from "@/blocks/swipe-deck";
 export const meta: BlockMeta = {
   slug: "swipe-deck",
   title: "Swipe deck",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Swipe",
   description: "A stack of cards you sort by flicking the top one to keep or pass. Buttons and the arrow keys do the same; the card tilts and stamps its verdict as it goes.",
   controls: [

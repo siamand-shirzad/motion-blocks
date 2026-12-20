@@ -4,7 +4,7 @@ import { AiTaskPlan } from "@/blocks/ai-task-plan";
 export const meta: BlockMeta = {
   slug: "ai-task-plan",
   title: "AI task plan",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "A plan the agent proposes before acting. Approve to run the steps one by one with check ticks and a progress bar, or edit the steps, or reject.",
   controls: [

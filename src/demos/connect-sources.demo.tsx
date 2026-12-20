@@ -4,7 +4,7 @@ import { ConnectSources } from "@/blocks/connect-sources";
 export const meta: BlockMeta = {
   slug: "connect-sources",
   title: "Connect sources",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "Data sources wired to a workspace hub. Press a source to connect it and a wire draws itself across with data pulsing along it; press again to unplug.",
   controls: [

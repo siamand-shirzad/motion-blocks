@@ -4,7 +4,7 @@ import { Sound } from "@/blocks/sound";
 export const meta: BlockMeta = {
   slug: "sound",
   title: "Sound",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A mute switch whose speaker draws its sound waves out one by one when turned on and strikes them through when muted.",
   controls: [

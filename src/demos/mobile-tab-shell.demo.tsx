@@ -4,7 +4,7 @@ import { MobileTabShell } from "@/blocks/mobile-tab-shell";
 export const meta: BlockMeta = {
   slug: "mobile-tab-shell",
   title: "Mobile tab shell",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "A phone app shell with a bottom tab bar: sliding pill, badge, a raised centre action that opens a sheet, directional page transitions and per-tab scroll memory.",

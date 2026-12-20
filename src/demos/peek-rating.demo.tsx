@@ -6,7 +6,7 @@ import { PeekRating } from "@/blocks/peek-rating";
 export const meta: BlockMeta = {
   slug: "peek-rating",
   title: "Peek rating",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Hover",
   description: "A star rating with a little face that peeks over the bar, slides to the star you hover and frowns or grins to match the score.",
   controls: [

@@ -4,7 +4,7 @@ import { TextRise } from "@/blocks/text-rise";
 export const meta: BlockMeta = {
   slug: "text-rise",
   title: "Text rise",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Press",
   description: "A headline card: each press lifts the line out of its mask and springs the next one up from below, letter by letter.",
   controls: [

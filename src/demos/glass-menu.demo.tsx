@@ -7,7 +7,7 @@ import { GlassMenu } from "@/blocks/glass-menu";
 export const meta: BlockMeta = {
   slug: "glass-menu",
   title: "Glass menu",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "A Liquid Glass menu that grows out of its trigger. Tap the round button, or press and hold the message: it lifts, and you can slide onto an item and let go.",
   controls: [

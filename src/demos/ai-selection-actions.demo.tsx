@@ -4,7 +4,7 @@ import { AiSelectionActions } from "@/blocks/ai-selection-actions";
 export const meta: BlockMeta = {
   slug: "ai-selection-actions",
   title: "AI selection actions",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "Select words in the paragraph and a toolbar floats over them. Pick Explain, Improve, Shorten, Tone or Grammar and the selection is rewritten as it streams in.",
   controls: [

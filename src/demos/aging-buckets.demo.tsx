@@ -4,7 +4,7 @@ import { AgingBuckets } from "@/blocks/aging-buckets";
 export const meta: BlockMeta = {
   slug: "aging-buckets",
   title: "Aging buckets",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   description: "Receivables aging as a stacked bar plus rows. Hover or focus either one to highlight the other; click a bucket to see its biggest debtors.",
   controls: [

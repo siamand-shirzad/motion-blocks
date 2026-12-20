@@ -7,7 +7,7 @@ import { ThinkingOrb } from "@/blocks/thinking-orb";
 export const meta: BlockMeta = {
   slug: "thinking-orb",
   title: "Thinking orb",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Hover",
   description: "A glassy, living orb for a voice or AI assistant. Hover to wake it, press to keep it listening.",
   controls: [

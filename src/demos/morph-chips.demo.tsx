@@ -4,7 +4,7 @@ import { MorphChips } from "@/blocks/morph-chips";
 export const meta: BlockMeta = {
   slug: "morph-chips",
   title: "Morph chips",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Type",
   description: "Type a topic and press Enter. The word lifts out of the field and lands in the row as a chip; Backspace takes the last one back.",
   controls: [{ name: "bounce", label: "Bounce", type: "range", min: 0, max: 100, default: 30 }],

@@ -4,7 +4,7 @@ import { Crumple } from "@/blocks/crumple";
 export const meta: BlockMeta = {
   slug: "crumple",
   title: "Crumple",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Drag",
   description: "Sticky notes that crumple into a paper ball as you drag them toward the wastebasket. Drop to discard, let go early to smooth the note flat, and undo to bring it back.",
   controls: [

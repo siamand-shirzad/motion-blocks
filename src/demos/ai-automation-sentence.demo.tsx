@@ -4,7 +4,7 @@ import { AiAutomationSentence } from "@/blocks/ai-automation-sentence";
 export const meta: BlockMeta = {
   slug: "ai-automation-sentence",
   title: "AI automation sentence",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "An automation written as a sentence of editable chips. Each chip opens an option popover and the sentence re-flows with a layout animation.",
   controls: [

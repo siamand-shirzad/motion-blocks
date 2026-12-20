@@ -4,7 +4,7 @@ import { AlbumShelf } from "@/blocks/album-shelf";
 export const meta: BlockMeta = {
   slug: "album-shelf",
   title: "Album shelf",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Hover",
   description: "Records leaning in a row like sleeves in a crate. Hover one and it turns to face you and rises while the rest slide aside; press to pick it.",
   controls: [

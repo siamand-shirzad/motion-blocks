@@ -4,7 +4,7 @@ import { RubberList } from "@/blocks/rubber-list";
 export const meta: BlockMeta = {
   slug: "rubber-list",
   title: "Rubber list",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Scroll",
   description: "A scroll container with iOS physics everywhere: momentum that coasts and bounces, rubber-band overscroll, and springy rows that trail the one you grab like Messages bubbles.",
   controls: [

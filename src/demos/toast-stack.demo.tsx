@@ -6,7 +6,7 @@ import { ToastStack, type StackItem } from "@/blocks/toast-stack";
 export const meta: BlockMeta = {
   slug: "toast-stack",
   title: "Toast stack",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Hover",
   description: "Notifications folded into a deck with the newest in front. Hover or tab in and the cards spring apart into a list you can read and dismiss.",
   controls: [

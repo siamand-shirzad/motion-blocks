@@ -6,7 +6,7 @@ import { MorphToolbar, TOOLBAR_FONTS, type ToolbarState } from "@/blocks/morph-t
 export const meta: BlockMeta = {
   slug: "morph-toolbar",
   title: "Morph toolbar",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A compact text toolbar whose buttons reshape the bar into their own panels (font, colour, alignment, link) and fold back when you're done.",
   controls: [

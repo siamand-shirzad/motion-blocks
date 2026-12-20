@@ -6,7 +6,7 @@ import { Gauge } from "@/blocks/gauge";
 export const meta: BlockMeta = {
   slug: "gauge",
   title: "Gauge",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A dial you drag around to set a value, with a springy arc and optional green-to-red zones. Arrow keys step it too.",
   controls: [

@@ -4,7 +4,7 @@ import { NotificationStack } from "@/blocks/notification-stack";
 export const meta: BlockMeta = {
   slug: "notification-stack",
   title: "Notification stack",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Swipe",
   description: "Lock-screen notifications in Liquid Glass. Tap the stack to fan it out, swipe a card toward the start to clear it, and the rest reflow on springs.",
   controls: [

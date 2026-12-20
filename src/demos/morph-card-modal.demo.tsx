@@ -4,7 +4,7 @@ import { MorphCardModal } from "@/blocks/morph-card-modal";
 export const meta: BlockMeta = {
   slug: "morph-card-modal",
   title: "Morph card modal",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "Travel guide cards that grow into a modal, carrying their artwork and title with them, then shrink back into their slot. Escape closes and focus returns.",
   controls: [

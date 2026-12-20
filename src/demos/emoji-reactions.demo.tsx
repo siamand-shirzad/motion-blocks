@@ -4,7 +4,7 @@ import { EmojiReactions } from "@/blocks/emoji-reactions";
 export const meta: BlockMeta = {
   slug: "emoji-reactions",
   title: "Emoji reactions",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Hover",
   description: "A reaction row for messages. Hover the smiley for a dock-like tray of emoji that magnify under the pointer; pick one to add a counted chip.",
   controls: [

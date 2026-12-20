@@ -4,7 +4,7 @@ import { AiFinetuneInspector } from "@/blocks/ai-finetune-inspector";
 export const meta: BlockMeta = {
   slug: "ai-finetune-inspector",
   title: "AI fine-tune inspector",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Drag",
   description: "Press the button and an agent moves the inspector sliders on its own while the preview card reshapes. Drag any slider to take over.",
   controls: [

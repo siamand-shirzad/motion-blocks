@@ -7,7 +7,7 @@ import { SleepDial, type SleepSchedule } from "@/blocks/sleep";
 export const meta: BlockMeta = {
   slug: "sleep",
   title: "Sleep schedule",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A 24-hour dial with bedtime and wake-up handles. Drag either one, or grab the arc to shift the whole night; the middle shows how long you'll sleep.",
   controls: [

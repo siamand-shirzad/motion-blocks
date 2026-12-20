@@ -6,7 +6,7 @@ import { EscapeButton } from "@/blocks/escape";
 export const meta: BlockMeta = {
   slug: "escape",
   title: "Escape",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Hover",
   description: "A playful button that dodges the mouse, hopping across its area when cornered, until it runs out of patience. Keyboard and touch can always press it.",
   controls: [

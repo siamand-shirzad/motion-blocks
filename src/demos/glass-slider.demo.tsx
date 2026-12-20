@@ -7,7 +7,7 @@ import { GlassSlider } from "@/blocks/glass-slider";
 export const meta: BlockMeta = {
   slug: "glass-slider",
   title: "Glass slider",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Drag",
   description: "The iOS 26 slider: grab the thumb and it turns into a glass droplet that stretches as it moves and rubber-bands at the ends. Stepped sliders land where the flick points.",
   controls: [

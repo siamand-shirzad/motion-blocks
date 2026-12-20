@@ -4,7 +4,7 @@ import { PasswordReveal } from "@/blocks/pass-reveal";
 export const meta: BlockMeta = {
   slug: "pass-reveal",
   title: "Password reveal",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A password field whose eye opens and closes as you toggle it; the text resolves out of a blur, and an optional countdown ring masks it again.",
   controls: [

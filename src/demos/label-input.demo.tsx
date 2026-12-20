@@ -4,7 +4,7 @@ import { FloatingLabelInput } from "@/blocks/label-input";
 export const meta: BlockMeta = {
   slug: "label-input",
   title: "Floating label",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Type",
   description: "A text field whose label rests inside it and springs up onto the edge when you focus or type. Outline notches the border; filled draws its underline out from where you clicked.",
   controls: [

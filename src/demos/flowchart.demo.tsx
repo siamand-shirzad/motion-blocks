@@ -5,7 +5,7 @@ import type { Route } from "@/blocks/whiteboard";
 export const meta: BlockMeta = {
   slug: "flowchart",
   title: "Flowchart",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

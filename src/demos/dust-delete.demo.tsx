@@ -6,7 +6,7 @@ import { DustDelete, DustRestore, type DustItem } from "@/blocks/dust-delete";
 export const meta: BlockMeta = {
   slug: "dust-delete",
   title: "Dust delete",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Press",
   description: "Deleting a row makes it crumble into dust that drifts away before the list closes the gap. A memorable delete for low-stakes items.",
   controls: [

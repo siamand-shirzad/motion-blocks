@@ -6,7 +6,7 @@ import { CountryWheel, COUNTRIES, type Country } from "@/blocks/country-wheel";
 export const meta: BlockMeta = {
   slug: "country-wheel",
   title: "Country wheel",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A drum of countries with dialling codes for a phone field. Flick it into the lens, tap a row, or focus it and type a name to jump.",
   controls: [

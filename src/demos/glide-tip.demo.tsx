@@ -6,7 +6,7 @@ import { GlideTip } from "@/blocks/glide-tip";
 export const meta: BlockMeta = {
   slug: "glide-tip",
   title: "Glide tip",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Hover",
   description: "One tooltip for a whole toolbar: after the first hover it glides between buttons, resizing to each label instead of popping a new one.",
   controls: [

@@ -6,7 +6,7 @@ import { OnlineStrip, type Colleague } from "@/blocks/online-strip";
 export const meta: BlockMeta = {
   slug: "online-strip",
   title: "Online strip",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   description: "Colleagues who are online as overlapping avatars with presence dots. Hover one for a card with role, local time and a message button.",
   controls: [

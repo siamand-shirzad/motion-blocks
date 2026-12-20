@@ -4,7 +4,7 @@ import { PixelLoader } from "@/blocks/pixel-loader";
 export const meta: BlockMeta = {
   slug: "pixel-loader",
   title: "Pixel loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "A tiny grid of pixels lighting up in a spiral, sweep, snake, ripple or scatter. A crisp, techy loader for builds and data jobs.",
   controls: [

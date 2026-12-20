@@ -4,7 +4,7 @@ import { ActionNode } from "@/blocks/action-node";
 export const meta: BlockMeta = {
   slug: "action-node",
   title: "Action node",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "Workflow-builder step cards. Hover a node to lift it and reveal its ports and Test button; hover an edge to add a step in between.",
   controls: [

@@ -4,7 +4,7 @@ import { ChatPoll, type PollOption } from "@/blocks/chat-poll";
 export const meta: BlockMeta = {
   slug: "chat-poll",
   title: "Chat poll",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A poll message for group chats. Vote to reveal animated result bars; tap again to retract. Single or multiple choice, and it can be closed.",
   controls: [

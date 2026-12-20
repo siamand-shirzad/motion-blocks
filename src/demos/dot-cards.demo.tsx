@@ -4,7 +4,7 @@ import { DotCards } from "@/blocks/dot-cards";
 export const meta: BlockMeta = {
   slug: "dot-cards",
   title: "Dot cards",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "Stat cards printed on a fine dot grid. A spotlight follows the pointer, swelling and tinting the dots beneath it as the card lifts.",
   controls: [

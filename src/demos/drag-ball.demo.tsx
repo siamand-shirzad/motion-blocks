@@ -4,7 +4,7 @@ import { DragBall } from "@/blocks/drag-ball";
 export const meta: BlockMeta = {
   slug: "drag-ball",
   title: "Drag ball",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Drag",
   description: "A rubber ball in a box: grab it, throw it and watch it squash and bounce off the walls until it settles. Arrow keys and Space push it from the keyboard.",
   controls: [

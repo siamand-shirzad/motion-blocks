@@ -4,7 +4,7 @@ import { AiAutocomplete } from "@/blocks/ai-autocomplete";
 export const meta: BlockMeta = {
   slug: "ai-autocomplete",
   title: "AI autocomplete",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Type",
   description: "A text field that offers to finish your sentence: pause and a ghost suggestion unfurls word by word; Tab accepts, typing the same letters consumes it, Escape dismisses.",
   controls: [

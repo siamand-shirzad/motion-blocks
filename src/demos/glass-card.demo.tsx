@@ -4,7 +4,7 @@ import { GlassCard } from "@/blocks/glass-card";
 export const meta: BlockMeta = {
   slug: "glass-card",
   title: "Glass card",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Hover",
   description: "A Liquid Glass widget that tilts toward the pointer while a specular sheen and rim highlight follow the light. Springs back to rest on leave.",
   controls: [

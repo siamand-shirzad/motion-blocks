@@ -4,7 +4,7 @@ import { ComparisonMatrix } from "@/blocks/comparison-matrix";
 export const meta: BlockMeta = {
   slug: "comparison-matrix",
   title: "Comparison matrix",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Press",
   layout: "wide",
   description: "Compare plan tiers with a sliding monthly/annual toggle, clickable column spotlight, and a filter that collapses shared rows to show differences only.",

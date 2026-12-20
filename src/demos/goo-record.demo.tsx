@@ -4,7 +4,7 @@ import { GooRecord } from "@/blocks/goo-record";
 export const meta: BlockMeta = {
   slug: "goo-record",
   title: "Goo record",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A liquid record button: the red drop stretches into a timer pill and buds off droplets that melt back in, then draws back into a drop when you stop.",
   controls: [

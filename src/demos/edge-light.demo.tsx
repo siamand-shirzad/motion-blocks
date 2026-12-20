@@ -6,7 +6,7 @@ import { EdgeLight } from "@/blocks/edge-light";
 export const meta: BlockMeta = {
   slug: "edge-light",
   title: "Edge light",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "Cards whose borders catch light from the pointer: a soft glow slides along the nearest edge, so a grid lights up wherever you move.",
   controls: [

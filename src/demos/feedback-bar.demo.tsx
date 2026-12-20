@@ -4,7 +4,7 @@ import { FeedbackBar } from "@/blocks/feedback-bar";
 export const meta: BlockMeta = {
   slug: "feedback-bar",
   title: "Feedback bar",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A “Was this helpful?” strip that grows into a short comment box tuned to your answer, then folds into a thank-you.",
   controls: [

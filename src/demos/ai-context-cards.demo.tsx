@@ -4,7 +4,7 @@ import { AiContextCards } from "@/blocks/ai-context-cards";
 export const meta: BlockMeta = {
   slug: "ai-context-cards",
   title: "AI context cards",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Hover",
   description: "Retrieved knowledge chunks as cards with source initials and relevance bars. Hover to lift one, click to expand the full passage.",
   controls: [

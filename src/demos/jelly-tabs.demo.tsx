@@ -7,7 +7,7 @@ import { JellyTabs } from "@/blocks/jelly-tabs";
 export const meta: BlockMeta = {
   slug: "jelly-tabs",
   title: "Jelly tabs",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "Segmented tabs whose highlight slides over and wobbles like jelly, stretching more the further it travels. Arrow keys move between tabs.",
   controls: [

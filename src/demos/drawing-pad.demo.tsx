@@ -4,7 +4,7 @@ import { DrawingPad, type PadBackground, type PadStroke } from "@/blocks/drawing
 export const meta: BlockMeta = {
   slug: "drawing-pad",
   title: "Drawing pad",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

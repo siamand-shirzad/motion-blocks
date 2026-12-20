@@ -4,7 +4,7 @@ import { ScreenProfile } from "@/blocks/screen-profile";
 export const meta: BlockMeta = {
   slug: "screen-profile",
   title: "Profile",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "A profile page with a cover, a follow button that rolls the count, springing tabs, a contribution heatmap, a filterable activity timeline and starrable projects.",

@@ -6,7 +6,7 @@ import { WeekPlanner, type PlannerTask } from "@/blocks/week-planner";
 export const meta: BlockMeta = {
   slug: "week-planner",
   title: "Week planner",
-  category: "App components",
+  category: "app-components",
   interaction: "Drag",
   layout: "wide",
   description: "A week board with a column per day. Drag a task to another day, or focus it and use the arrow keys. Today is highlighted and each day has a quick-add field.",

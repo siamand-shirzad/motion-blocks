@@ -4,7 +4,7 @@ import { PageRipple } from "@/blocks/page-ripple";
 export const meta: BlockMeta = {
   slug: "page-ripple",
   title: "Page ripple",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Press",
   description: "A launcher grid where every press sends a ring across the page and nudges each tile as the wave passes. Use it to make a tap feel physical.",
   controls: [

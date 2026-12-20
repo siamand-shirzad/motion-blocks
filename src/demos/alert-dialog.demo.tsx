@@ -4,7 +4,7 @@ import { AlertDialog } from "@/blocks/alert-dialog";
 export const meta: BlockMeta = {
   slug: "alert-dialog",
   title: "Alert dialog",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The iOS alert in Liquid Glass: it scales down into place on a quick spring, buttons highlight and squeeze the glass, and you can slide between them before lifting.",
   controls: [

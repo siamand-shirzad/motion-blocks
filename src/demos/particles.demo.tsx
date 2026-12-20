@@ -4,7 +4,7 @@ import { Particles, type ParticlesMode } from "@/blocks/particles";
 export const meta: BlockMeta = {
   slug: "particles",
   title: "Particles",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A drifting constellation of points linked by faint lines; the pointer joins in, pushing points away or gathering them close.",
   controls: [

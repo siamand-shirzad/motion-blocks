@@ -4,7 +4,7 @@ import { ScreenPaywallUpgrade } from "@/blocks/screen-paywall-upgrade";
 export const meta: BlockMeta = {
   slug: "screen-paywall-upgrade",
   title: "Paywall upgrade",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "An upgrade dialog over a blurred app: monthly/yearly toggle with rolling prices, plan cards with a gliding highlight, and a fake checkout with a success state.",

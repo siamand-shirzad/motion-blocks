@@ -4,7 +4,7 @@ import { EyeTracker } from "@/blocks/eye-tracker";
 export const meta: BlockMeta = {
   slug: "eye-tracker",
   title: "Eye tracker",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A mascot whose eyes follow the pointer anywhere on the page, cross when it comes between them, widen up close and blink now and then.",
   controls: [

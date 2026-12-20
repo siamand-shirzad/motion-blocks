@@ -7,7 +7,7 @@ import { LineSidebar, type LineSidebarSection } from "@/blocks/line-sidebar";
 export const meta: BlockMeta = {
   slug: "line-sidebar",
   title: "Line sidebar",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Hover",
   description: "A minimal sidebar hung from a thin rail. A glowing segment glides to the item under the pointer and drifts back to the current page when you leave.",
   controls: [

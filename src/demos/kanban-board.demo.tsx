@@ -4,7 +4,7 @@ import { KanbanBoard } from "@/blocks/kanban-board";
 export const meta: BlockMeta = {
   slug: "kanban-board",
   title: "Kanban board",
-  category: "App components",
+  category: "app-components",
   interaction: "Drag",
   layout: "wide",
   description: "A planning board: drag cards between columns and the others part to make room, or pick one up with Space and move it with the arrow keys. Columns can carry a work-in-progress limit.",

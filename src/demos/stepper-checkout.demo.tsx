@@ -4,7 +4,7 @@ import { StepperCheckout } from "@/blocks/stepper-checkout";
 export const meta: BlockMeta = {
   slug: "stepper-checkout",
   title: "Checkout stepper",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   layout: "wide",
   description: "Cart, shipping, payment, done. The rail fills toward the active stage and each finished stage folds into a summary row you can edit.",

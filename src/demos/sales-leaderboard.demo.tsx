@@ -4,7 +4,7 @@ import { SalesLeaderboard, type Seller } from "@/blocks/sales-leaderboard";
 export const meta: BlockMeta = {
   slug: "sales-leaderboard",
   title: "Sales leaderboard",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   description: "Ranked sellers with animated bars and medals. Switch the period to watch rows re-rank and amounts count; hover a row for team share.",
   controls: [

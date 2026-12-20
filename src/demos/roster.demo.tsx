@@ -4,7 +4,7 @@ import { Roster } from "@/blocks/roster";
 export const meta: BlockMeta = {
   slug: "roster",
   title: "Roster",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Select",
   description: "Pick people for a task: each avatar pops into a stack that slides to make room and folds into a +N chip past a limit.",
   controls: [

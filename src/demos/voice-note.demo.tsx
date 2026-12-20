@@ -4,7 +4,7 @@ import { VoiceNote } from "@/blocks/voice-note";
 export const meta: BlockMeta = {
   slug: "voice-note",
   title: "Voice note",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A chat voice message: press play and the waveform fills as it counts down. Drag the waveform to seek and tap the pill to change speed.",
   controls: [

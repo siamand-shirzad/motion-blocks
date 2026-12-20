@@ -4,7 +4,7 @@ import { ProductProfitTable } from "@/blocks/product-profit-table";
 export const meta: BlockMeta = {
   slug: "product-profit-table",
   title: "Product profit table",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A profit report you sort by pressing column headers, with margin bars checked against a target and sparkline trends that draw in.",
   layout: "wide",

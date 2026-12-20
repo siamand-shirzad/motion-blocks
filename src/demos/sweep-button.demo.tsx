@@ -4,7 +4,7 @@ import { SweepButton } from "@/blocks/sweep-button";
 export const meta: BlockMeta = {
   slug: "sweep-button",
   title: "Sweep button",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Hover",
   description: "An outlined button whose fill sweeps in from the side your pointer enters and out the side it leaves, inverting the label as it passes.",
   controls: [

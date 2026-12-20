@@ -4,7 +4,7 @@ import { AsciiWake, type AsciiWakeCharset } from "@/blocks/ascii-wake";
 export const meta: BlockMeta = {
   slug: "ascii-wake",
   title: "ASCII wake",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A calm, breathing field of ASCII characters that churns into denser glyphs behind the pointer and settles back. A quiet backdrop for developer pages.",
   controls: [

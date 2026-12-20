@@ -4,7 +4,7 @@ import { AiRecommendationCard } from "@/blocks/ai-recommendation-card";
 export const meta: BlockMeta = {
   slug: "ai-recommendation-card",
   title: "AI recommendation card",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "An agent suggestion with an animated confidence meter, expandable reasons, and Accept, Dismiss or Why? actions.",
   controls: [

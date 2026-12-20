@@ -7,7 +7,7 @@ import { MagnetSelect } from "@/blocks/magnet-select";
 export const meta: BlockMeta = {
   slug: "magnet-select",
   title: "Magnet select",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Select",
   description: "A segmented choice whose hover highlight is pulled into each option like a magnet, then springs the selection pill over on press.",
   controls: [

@@ -7,7 +7,7 @@ import { Progress } from "@/blocks/progress";
 export const meta: BlockMeta = {
   slug: "progress",
   title: "Progress",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Hover",
   description: "A slim progress bar that springs to its value. Hover or focus it and the track swells to show the exact percentage and time left.",
   controls: [

@@ -4,7 +4,7 @@ import { FlapBoard } from "@/blocks/flap-board";
 export const meta: BlockMeta = {
   slug: "flap-board",
   title: "Flap board",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Press",
   description: "A split-flap departures board. Press for the next update and every cell clatters through the alphabet to its new character, column by column.",
   controls: [

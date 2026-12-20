@@ -4,7 +4,7 @@ import { Carousel } from "@/blocks/carousel";
 export const meta: BlockMeta = {
   slug: "carousel",
   title: "Carousel",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Swipe",
   description: "Centred slides you swipe or flick through; the track keeps your speed and settles on the nearest slide. Arrow keys, dots and buttons step it too.",
   controls: [

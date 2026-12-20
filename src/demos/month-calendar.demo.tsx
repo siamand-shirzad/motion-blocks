@@ -4,7 +4,7 @@ import { MonthCalendar } from "@/blocks/month-calendar";
 export const meta: BlockMeta = {
   slug: "month-calendar",
   title: "Month calendar",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "A business month view with deliveries, payments and meetings as tinted chips. Press a day to see its agenda; months slide and the grid works from the keyboard.",

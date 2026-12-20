@@ -4,7 +4,7 @@ import { PagePeel } from "@/blocks/page-peel";
 export const meta: BlockMeta = {
   slug: "page-peel",
   title: "Page peel",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Drag",
   description: "A card with a dog-eared corner that peels back like a sticker to reveal a reward underneath. The crease follows your finger; peel far enough and it comes off.",
   controls: [

@@ -4,7 +4,7 @@ import { HeartRate } from "@/blocks/heart-rate";
 export const meta: BlockMeta = {
   slug: "heart-rate",
   title: "Heart rate",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A live ECG trace with a beating BPM readout. Hover the trace to freeze it and read the rate of any single beat.",
   controls: [

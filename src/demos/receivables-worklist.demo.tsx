@@ -4,7 +4,7 @@ import { ReceivablesWorklist } from "@/blocks/receivables-worklist";
 export const meta: BlockMeta = {
   slug: "receivables-worklist",
   title: "Receivables worklist",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A ranked collection worklist with promised-date chips and a follow-up dialog. Swipe a row for quick actions; logging a promise re-ranks the account.",
   controls: [

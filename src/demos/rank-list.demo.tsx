@@ -4,7 +4,7 @@ import { RankList } from "@/blocks/rank-list";
 export const meta: BlockMeta = {
   slug: "rank-list",
   title: "Rank list",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Drag",
   description: "A drag-to-rank podium list where top slots stand out and moved items show their rank delta. Works with pointer drag, row buttons or Alt+Arrow keys.",
   controls: [

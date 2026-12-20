@@ -6,7 +6,7 @@ import { HumidityDial } from "@/blocks/humidity";
 export const meta: BlockMeta = {
   slug: "humidity",
   title: "Humidity dial",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A gauge for a humidifier's target: drag around the arc and a drop in the middle fills to match, with a note on whether the air will feel dry, comfortable or damp.",
   controls: [

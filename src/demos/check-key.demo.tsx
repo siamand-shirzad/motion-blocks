@@ -4,7 +4,7 @@ import { CheckKey } from "@/blocks/check-key";
 export const meta: BlockMeta = {
   slug: "check-key",
   title: "Check key",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A checkbox built like a mechanical keycap: it travels down when pressed, stays sunk and tinted when checked, and draws its own tick.",
   controls: [

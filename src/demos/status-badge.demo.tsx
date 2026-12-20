@@ -4,7 +4,7 @@ import { StatusBadge } from "@/blocks/status-badge";
 export const meta: BlockMeta = {
   slug: "status-badge",
   title: "Status badge",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A document status pill you can press to change. The label cross-fades, the pill resizes on a spring, and live statuses pulse their dot.",
   controls: [

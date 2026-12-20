@@ -6,7 +6,7 @@ import { SkeletonMorphCard } from "@/blocks/skeleton-morph";
 export const meta: BlockMeta = {
   slug: "skeleton-morph",
   title: "Skeleton morph",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "Loading placeholders that reshape into the real content in place, piece by piece, instead of popping. Press Load to see it.",
   controls: [

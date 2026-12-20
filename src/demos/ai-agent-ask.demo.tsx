@@ -4,7 +4,7 @@ import { AiAgentAsk, type AgentTool } from "@/blocks/ai-agent-ask";
 export const meta: BlockMeta = {
   slug: "ai-agent-ask",
   title: "AI agent ask",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "An agent asks to connect one tool before it continues. Connect shows a spinner and then a connected state; Not now folds the card away with Undo.",
   controls: [

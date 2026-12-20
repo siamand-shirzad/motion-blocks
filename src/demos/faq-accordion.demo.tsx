@@ -4,7 +4,7 @@ import { FaqAccordion } from "@/blocks/faq-accordion";
 export const meta: BlockMeta = {
   slug: "faq-accordion",
   title: "FAQ accordion",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A hairline FAQ list. A soft highlight follows the pointer between rows; pressing a question swings its plus into a minus and the answer's words rise in.",
   controls: [

@@ -4,7 +4,7 @@ import { ConfettiButton } from "@/blocks/confetti";
 export const meta: BlockMeta = {
   slug: "confetti",
   title: "Confetti",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A button that fires a burst of tumbling paper confetti in your theme colours. Save it for the moments worth celebrating.",
   controls: [

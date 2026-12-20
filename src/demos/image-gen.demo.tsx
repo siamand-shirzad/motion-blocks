@@ -4,7 +4,7 @@ import { ImageGen } from "@/blocks/image-gen";
 export const meta: BlockMeta = {
   slug: "image-gen",
   title: "Image gen",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "The generate moment of an AI image tool: press Generate and coloured noise in big blocks settles step by step into a picture drawn from the prompt.",
   controls: [

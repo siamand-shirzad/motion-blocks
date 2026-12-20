@@ -4,7 +4,7 @@ import { AiFlowchartCanvas } from "@/blocks/ai-flowchart-canvas";
 export const meta: BlockMeta = {
   slug: "ai-flowchart-canvas",
   title: "AI flowchart canvas",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Drag",
   layout: "wide",
   description: "Trigger, condition and action steps on a dotted canvas. Drag a step and its curved edges follow, drag the background to pan, add steps with the button.",

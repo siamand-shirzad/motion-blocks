@@ -4,7 +4,7 @@ import { WarehouseStockBars } from "@/blocks/warehouse-stock-bars";
 export const meta: BlockMeta = {
   slug: "warehouse-stock-bars",
   title: "Warehouse stock bars",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   description: "Stock split across warehouses as category-segmented bars on one shared scale. Hover a segment for the exact units; toggle categories from the legend.",
   controls: [

@@ -4,7 +4,7 @@ import { ScreenDashboardOps } from "@/blocks/screen-dashboard-ops";
 export const meta: BlockMeta = {
   slug: "screen-dashboard-ops",
   title: "Warehouse ops board",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "A live warehouse board: tap to move deliveries between columns (with undo), a ticking stock-movement feed you can pause, and alerts to acknowledge.",

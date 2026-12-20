@@ -4,7 +4,7 @@ import { Coin } from "@/blocks/coin";
 export const meta: BlockMeta = {
   slug: "coin",
   title: "Coin",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A coin you flick upward to toss. It spins in 3D, rises toward you and lands on heads or tails with a little bounce, keeping a running tally.",
   controls: [

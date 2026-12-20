@@ -8,7 +8,7 @@ import { DataTable, type Order } from "@/blocks/data-table";
 export const meta: BlockMeta = {
   slug: "data-table",
   title: "Data table",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description:

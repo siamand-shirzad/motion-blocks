@@ -4,7 +4,7 @@ import { ContextMenu } from "@/blocks/context-menu";
 export const meta: BlockMeta = {
   slug: "context-menu",
   title: "Context menu",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The iOS long-press menu. Hold a message: it sinks, then lifts on a spring while the chat blurs and a glass menu grows out of it. Slide onto an item and release to choose.",
   controls: [

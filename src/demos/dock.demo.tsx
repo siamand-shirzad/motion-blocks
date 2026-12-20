@@ -6,7 +6,7 @@ import { Dock } from "@/blocks/dock";
 export const meta: BlockMeta = {
   slug: "dock",
   title: "Dock",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Hover",
   description: "A desktop-style app dock whose icons swell in a smooth wave as the pointer sweeps past. Press an icon to launch it with a hop.",
   controls: [

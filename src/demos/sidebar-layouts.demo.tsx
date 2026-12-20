@@ -4,7 +4,7 @@ import { SidebarLayouts, type NavLayout } from "@/blocks/sidebar-layouts";
 export const meta: BlockMeta = {
   slug: "sidebar-layouts",
   title: "Sidebar layouts",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "An app shell with six switchable navigation layouts: classic sidebar, icon rail, rail with panel, top bar, floating and compact. Your place is kept when you switch.",

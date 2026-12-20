@@ -4,7 +4,7 @@ import { LoadCards } from "@/blocks/load-cards";
 export const meta: BlockMeta = {
   slug: "load-cards",
   title: "Load cards",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A reading list with a Load more button that spins, drops in shimmering placeholders and then lets the new cards rise in one by one.",
   controls: [

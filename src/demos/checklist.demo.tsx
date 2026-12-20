@@ -4,7 +4,7 @@ import { Checklist } from "@/blocks/checklist";
 export const meta: BlockMeta = {
   slug: "checklist",
   title: "Checklist",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Press",
   description: "To-do rows whose box swells, tick draws in and label strikes through as you check them, with a progress bar that springs along and a header that says when you're done.",
   controls: [

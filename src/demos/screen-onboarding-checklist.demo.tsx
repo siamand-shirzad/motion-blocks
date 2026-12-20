@@ -4,7 +4,7 @@ import { ScreenOnboardingChecklist } from "@/blocks/screen-onboarding-checklist"
 export const meta: BlockMeta = {
   slug: "screen-onboarding-checklist",
   title: "Onboarding checklist",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "A dashboard that loads from skeletons, with a collapsible Get started checklist, progress ring and SVG confetti when the last task is checked off.",

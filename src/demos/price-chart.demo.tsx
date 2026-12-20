@@ -4,7 +4,7 @@ import { PriceChart } from "@/blocks/price-chart";
 export const meta: BlockMeta = {
   slug: "price-chart",
   title: "Price chart",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "Drag across a price history to measure the gain or loss between two days. Drag a handle to adjust, tap to clear, or use the two sliders.",
   controls: [

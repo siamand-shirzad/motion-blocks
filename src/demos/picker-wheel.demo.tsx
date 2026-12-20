@@ -6,7 +6,7 @@ import { PickerWheel, type PickerWheelValue } from "@/blocks/picker-wheel";
 export const meta: BlockMeta = {
   slug: "picker-wheel",
   title: "Picker wheel",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "An iOS-style time picker: drag and flick each drum, it coasts and springs onto a row. Wheel, tap and arrow keys work too.",
   controls: [

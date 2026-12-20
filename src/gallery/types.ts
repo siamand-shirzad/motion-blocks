@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
-
-export type Category = "Inputs & controls" | "Lists & gestures" | "Feedback & status" | "Navigation & layout" | "Data & charts" | "Media & players" | "Text & effects" | "Cards & surfaces" | "iOS & Liquid Glass" | "Steppers & morphing" | "App components" | "Whiteboard & diagrams" | "App screens" | "AI interfaces";
+import type { CategoryId } from "./categories";
 
 export type Interaction = "Press" | "Drag" | "Hover" | "Type" | "Swipe" | "Select" | "Slide" | "Loading" | "Scroll";
 
@@ -10,13 +9,26 @@ export type Control =
   | { name: string; label: string; type: "boolean"; default: boolean }
   | { name: string; label: string; type: "text"; default: string };
 
+/** How a block should be shown in the gallery's width preview. */
+export type PreviewMeta = {
+  /** "live" renders at the frame width. "fit" scales a block with a known minimum width down to fit. */
+  mode?: "live" | "fit";
+  /** Minimum width the block needs before its layout looks right (px). */
+  minWidth?: number;
+};
+
 export type BlockMeta = {
   slug: string;
   title: string;
-  category: Category;
+  category: CategoryId;
   interaction: Interaction;
   /** One or two sentences: what it is and how it is used. */
   description: string;
+  /** Optional explicit section inside the category. Without it, the catalog's grouping rules apply. */
+  section?: string;
+  /** Extra search terms for ideas that span categories. */
+  tags?: string[];
+  preview?: PreviewMeta;
   controls?: Control[];
   /** "wide": the card spans two grid columns and the detail stage uses the full width (tables, boards).
    *  "full": like wide, and the detail stage is tall (whiteboards).
@@ -27,4 +39,4 @@ export type BlockMeta = {
 
 // Demos take their control values as props; each demo types its own.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DemoModule = { meta: BlockMeta; default: ComponentType<any> };
+export type DemoModule = { default: ComponentType<any> };

@@ -4,7 +4,7 @@ import { AiStreamingText } from "@/blocks/ai-streaming-text";
 export const meta: BlockMeta = {
   slug: "ai-streaming-text",
   title: "AI streaming text",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "An answer that streams in word by word with inline source chips, then reveals copy, retry and rating actions plus follow-up suggestions. Retry replays it.",
   controls: [

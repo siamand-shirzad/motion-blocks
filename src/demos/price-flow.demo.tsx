@@ -4,7 +4,7 @@ import { PriceFlow } from "@/blocks/price-flow";
 export const meta: BlockMeta = {
   slug: "price-flow",
   title: "Price flow",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "A pricing card whose price rolls like an odometer when you switch between monthly and yearly billing or change the number of seats.",
   controls: [

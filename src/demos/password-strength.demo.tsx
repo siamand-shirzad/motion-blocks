@@ -4,7 +4,7 @@ import { PasswordStrength } from "@/blocks/password-strength";
 export const meta: BlockMeta = {
   slug: "password-strength",
   title: "Password strength",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Type",
   description: "A new-password field with a segmented meter that fills and changes colour as you type, a verdict that rolls to the new word, and rules that tick themselves off.",
   controls: [

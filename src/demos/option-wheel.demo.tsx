@@ -4,7 +4,7 @@ import { OptionWheel } from "@/blocks/option-wheel";
 export const meta: BlockMeta = {
   slug: "option-wheel",
   title: "Option wheel",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A horizontal dial of options that turns like a drum. Drag or flick it and it springs one option under the notch; tap, scroll or use the arrow keys too.",
   controls: [

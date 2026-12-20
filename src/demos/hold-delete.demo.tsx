@@ -4,7 +4,7 @@ import { HoldDelete } from "@/blocks/hold-delete";
 export const meta: BlockMeta = {
   slug: "hold-delete",
   title: "Hold to delete",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A destructive button you have to press and hold. A red fill sweeps across as you hold and drains back if you let go early.",
   controls: [

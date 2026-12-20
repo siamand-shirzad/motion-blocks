@@ -7,7 +7,7 @@ import { GlassSegmented } from "@/blocks/glass-segmented";
 export const meta: BlockMeta = {
   slug: "glass-segmented",
   title: "Glass segmented control",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "An iOS 26 segmented picker whose selection lozenge stretches like liquid as it travels. Tap a segment, or grab the lozenge and flick it.",
   controls: [

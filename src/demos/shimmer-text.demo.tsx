@@ -6,7 +6,7 @@ import { ShimmerText } from "@/blocks/shimmer-text";
 export const meta: BlockMeta = {
   slug: "shimmer-text",
   title: "Shimmer text",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Loading",
   description: "Text with a band of light sliding across it: the go-to label for AI generation and background work. It stays real, readable text.",
   controls: [

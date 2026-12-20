@@ -4,7 +4,7 @@ import { Ticket } from "@/blocks/ticket";
 export const meta: BlockMeta = {
   slug: "ticket",
   title: "Ticket",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Drag",
   description: "An event ticket whose perforated stub you pull to tear off and check in. Short pulls spring back; a full pull rips the stub away and stamps the ticket.",
   controls: [

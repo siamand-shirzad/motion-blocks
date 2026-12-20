@@ -4,7 +4,7 @@ import { Dice } from "@/blocks/dice";
 export const meta: BlockMeta = {
   slug: "dice",
   title: "Dice",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A tray of 3D dice. Drag to turn them, fling to roll, and they tumble and settle on random faces with the total announced.",
   controls: [

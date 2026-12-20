@@ -4,7 +4,7 @@ import { LikeButton } from "@/blocks/like";
 export const meta: BlockMeta = {
   slug: "like",
   title: "Like",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A heart toggle that pops, throws a ring of colour and rolls its count up. Unliking deflates it without fuss.",
   controls: [

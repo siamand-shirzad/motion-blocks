@@ -4,7 +4,7 @@ import { ControlCenter } from "@/blocks/control-center";
 export const meta: BlockMeta = {
   slug: "control-center",
   title: "Control Center",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "iOS Control Center in Liquid Glass. Toggles squeeze when pressed, the pills are sliders, and the connectivity and Now Playing modules morph out of their spot into a full panel.",
   controls: [

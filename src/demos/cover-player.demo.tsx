@@ -4,7 +4,7 @@ import { CoverPlayer } from "@/blocks/cover-player";
 export const meta: BlockMeta = {
   slug: "cover-player",
   title: "Cover player",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A now-playing card whose album cover swells forward when you press play and sits back when paused; skipping slides the next cover in from the side you went.",
   controls: [

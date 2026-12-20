@@ -7,7 +7,7 @@ import { DataTableMobile, SAMPLE_INVOICES, type Invoice } from "@/blocks/data-ta
 export const meta: BlockMeta = {
   slug: "data-table-mobile",
   title: "Data table (mobile)",
-  category: "App components",
+  category: "app-components",
   interaction: "Swipe",
   description: "The phone layout of a data table: cards grouped under sticky headers. Swipe a card for its actions, swipe all the way to fire the first one, tap to expand it.",
   controls: [

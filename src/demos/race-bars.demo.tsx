@@ -4,7 +4,7 @@ import { RaceBars } from "@/blocks/race-bars";
 export const meta: BlockMeta = {
   slug: "race-bars",
   title: "Race bars",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Loading",
   description: "Parallel jobs racing to 100%, each in its own uneven bursts, with place badges as they finish. Good for build pipelines and batch imports.",
   controls: [

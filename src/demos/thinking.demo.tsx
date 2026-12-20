@@ -8,7 +8,7 @@ import { Thinking } from "@/blocks/thinking";
 export const meta: BlockMeta = {
   slug: "thinking",
   title: "Thinking",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "The collapsible reasoning row of an AI answer: steps arrive one by one, then it folds into “Thought for 6s”. Press the header to reopen it.",
   controls: [

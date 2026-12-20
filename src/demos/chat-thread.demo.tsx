@@ -4,7 +4,7 @@ import { ChatThread } from "@/blocks/chat-thread";
 export const meta: BlockMeta = {
   slug: "chat-thread",
   title: "Chat thread",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   layout: "wide",
   description: "A one-to-one conversation with grouped bubbles, day labels, read ticks, replies and a typing indicator. Type and press Enter; the other side answers.",

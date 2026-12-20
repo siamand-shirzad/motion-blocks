@@ -6,7 +6,7 @@ import { AssigneePicker, type Person } from "@/blocks/assignee-picker";
 export const meta: BlockMeta = {
   slug: "assignee-picker",
   title: "Assignee picker",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "A multi-select people picker: an avatar stack trigger, search across teams, removable chips and full keyboard control.",
   controls: [

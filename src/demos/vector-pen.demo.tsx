@@ -4,7 +4,7 @@ import { VectorPen, anchor, type PenPath } from "@/blocks/vector-pen";
 export const meta: BlockMeta = {
   slug: "vector-pen",
   title: "Vector pen",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

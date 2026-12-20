@@ -4,7 +4,7 @@ import { LiqArrange } from "@/blocks/liq-arrange";
 export const meta: BlockMeta = {
   slug: "liq-arrange",
   title: "Liquid arrange",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Drag",
   description: "A reorderable list whose dragged row stretches with its speed like a drop of liquid while the others flow aside. Grips also move rows with the arrow keys.",
   controls: [

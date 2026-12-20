@@ -4,7 +4,7 @@ import { Folder } from "@/blocks/folder";
 export const meta: BlockMeta = {
   slug: "folder",
   title: "Folder",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "A folder whose front flap tips open on hover or focus while the papers inside rise and fan out. Press it to pin it open.",
   controls: [

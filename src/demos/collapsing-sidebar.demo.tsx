@@ -4,7 +4,7 @@ import { CollapsingSidebar } from "@/blocks/collapsing-sidebar";
 export const meta: BlockMeta = {
   slug: "collapsing-sidebar",
   title: "Collapsing sidebar",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "An app shell whose sidebar folds down to an icon rail. The width springs, labels blur away, and collapsed icons name themselves in tooltips.",
   controls: [

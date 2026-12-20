@@ -4,7 +4,7 @@ import { SparklineTable } from "@/blocks/sparkline-table";
 export const meta: BlockMeta = {
   slug: "sparkline-table",
   title: "Sparkline table",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Press",
   description: "A compact metrics table with inline 7-day sparklines and sortable Now and delta columns that glide rows into their new order.",
   controls: [

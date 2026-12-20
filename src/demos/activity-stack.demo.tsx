@@ -4,7 +4,7 @@ import { ActivityStack } from "@/blocks/activity-stack";
 export const meta: BlockMeta = {
   slug: "activity-stack",
   title: "Activity stack",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Swipe",
   description: "Notifications that rest as a pile and fan out into a list when tapped. Swipe any one sideways to dismiss it, or use its dismiss button or the Delete key.",
   controls: [

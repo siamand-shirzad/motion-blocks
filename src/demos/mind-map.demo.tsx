@@ -4,7 +4,7 @@ import { MindMap } from "@/blocks/mind-map";
 export const meta: BlockMeta = {
   slug: "mind-map",
   title: "Mind map",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

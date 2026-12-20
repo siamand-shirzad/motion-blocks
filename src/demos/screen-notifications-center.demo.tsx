@@ -4,7 +4,7 @@ import { ScreenNotificationsCenter } from "@/blocks/screen-notifications-center"
 export const meta: BlockMeta = {
   slug: "screen-notifications-center",
   title: "Notifications centre",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Swipe",
   layout: "screen",
   description: "An inbox with All, Unread and Mentions tabs. Swipe a row to archive or mark read, select several for bulk actions, undo from the toast, and see a calm empty state.",

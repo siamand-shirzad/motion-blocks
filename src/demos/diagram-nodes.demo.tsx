@@ -4,7 +4,7 @@ import { DiagramNodes } from "@/blocks/diagram-nodes";
 export const meta: BlockMeta = {
   slug: "diagram-nodes",
   title: "Diagram nodes",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

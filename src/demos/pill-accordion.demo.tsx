@@ -4,7 +4,7 @@ import { PillAccordion } from "@/blocks/pill-accordion";
 export const meta: BlockMeta = {
   slug: "pill-accordion",
   title: "Pill accordion",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "Rounded pills that open into cards: the corners soften, the card lifts, and the answer pours out with a spring while the rest make room.",
   controls: [

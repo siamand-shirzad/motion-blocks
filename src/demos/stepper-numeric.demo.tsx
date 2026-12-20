@@ -6,7 +6,7 @@ import { StepperNumeric } from "@/blocks/stepper-numeric";
 export const meta: BlockMeta = {
   slug: "stepper-numeric",
   title: "Numeric stepper",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Drag",
   description: "Number fields in three shapes: a vertical wheel, a field with a unit, and a compact pill. Drag or flick the number, or hold a button to speed up.",
   controls: [

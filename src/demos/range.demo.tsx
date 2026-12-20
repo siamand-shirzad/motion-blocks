@@ -6,7 +6,7 @@ import { RangeSlider } from "@/blocks/range";
 export const meta: BlockMeta = {
   slug: "range",
   title: "Range",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A two-thumb slider for choosing a span. Press the track to pull the nearer thumb over; a value bubble rides above the thumb while you drag.",
   controls: [

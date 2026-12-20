@@ -6,7 +6,7 @@ import { RollingCounter } from "@/blocks/rolling-counter";
 export const meta: BlockMeta = {
   slug: "rolling-counter",
   title: "Rolling counter",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "An odometer-style quantity input between − and +. Tap, hold to speed up, or drag the number and flick it; tap the number to type.",
   controls: [

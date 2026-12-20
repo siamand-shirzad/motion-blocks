@@ -4,7 +4,7 @@ import { AiLoadingState, type LoadingMode } from "@/blocks/ai-loading-state";
 export const meta: BlockMeta = {
   slug: "ai-loading-state",
   title: "AI loading state",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "A pixel-grid loader with a shimmering label and an elapsed-time counter. Pick Drive, Dots, Orbit or Surfer to change the animation.",
   controls: [

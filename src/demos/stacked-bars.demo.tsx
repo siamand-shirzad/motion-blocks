@@ -4,7 +4,7 @@ import { StackedBars } from "@/blocks/stacked-bars";
 export const meta: BlockMeta = {
   slug: "stacked-bars",
   title: "Stacked bars",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "Monthly bars split by source. Hover a segment or a legend item to light one series across every month, or switch to 100% shares.",
   controls: [

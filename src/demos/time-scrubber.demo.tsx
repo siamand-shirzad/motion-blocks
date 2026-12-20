@@ -4,7 +4,7 @@ import { TimeScrubber } from "@/blocks/time-scrubber";
 export const meta: BlockMeta = {
   slug: "time-scrubber",
   title: "Time scrubber",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Slide",
   description: "A time-of-day picker: slide or flick a ruler under a fixed needle and it glides, then settles on the nearest step.",
   controls: [

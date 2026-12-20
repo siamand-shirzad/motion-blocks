@@ -6,7 +6,7 @@ import { AccessRequest } from "@/blocks/access-request";
 export const meta: BlockMeta = {
   slug: "access-request",
   title: "Access request",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "A locked-file card that walks through requesting access: sending, waiting on the owner, then a padlock that springs open when it is approved.",
   controls: [

@@ -7,7 +7,7 @@ import { NotificationDropdown, type NotificationItem } from "@/blocks/notificati
 export const meta: BlockMeta = {
   slug: "notification-dropdown",
   title: "Notification dropdown",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A header bell with an animated unread badge and a grouped notification panel: mark one or all read, dismiss, filter to unread. Use the button to simulate a new arrival.",
   controls: [

@@ -4,7 +4,7 @@ import { PageStack } from "@/blocks/page-stack";
 export const meta: BlockMeta = {
   slug: "page-stack",
   title: "Page stack",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Swipe",
   description: "iOS push and pop navigation with the parallax slide. Tap a row to push; swipe right to drag the page back, and a flick decides whether it pops or snaps home.",
   controls: [

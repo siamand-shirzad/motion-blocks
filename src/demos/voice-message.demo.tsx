@@ -4,7 +4,7 @@ import { VoiceMessage, type VoiceClip } from "@/blocks/voice-message";
 export const meta: BlockMeta = {
   slug: "voice-message",
   title: "Voice message",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "Record a voice note with a live waveform and send it as a playable bubble with scrubbing and speed control. Playback is simulated, so no audio is needed.",
   controls: [

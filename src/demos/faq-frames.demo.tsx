@@ -4,7 +4,7 @@ import { FaqFrames } from "@/blocks/faq-frames";
 export const meta: BlockMeta = {
   slug: "faq-frames",
   title: "FAQ frames",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "Questions in separate cards. Opening one snaps a viewfinder frame onto it, corner brackets springing in from outside, while the others step back.",
   controls: [

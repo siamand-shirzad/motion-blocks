@@ -4,7 +4,7 @@ import { MorphLoader } from "@/blocks/morph-loader";
 export const meta: BlockMeta = {
   slug: "morph-loader",
   title: "Morph loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "One shape that morphs from square to circle to diamond to leaf, turning with a springy snap. A brand-friendly loader for splash and empty screens.",
   controls: [

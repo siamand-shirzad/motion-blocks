@@ -7,7 +7,7 @@ import { SelectionActions } from "@/blocks/selection-actions";
 export const meta: BlockMeta = {
   slug: "selection-actions",
   title: "Selection actions",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Press",
   description: "Select words and an action bubble springs out of the selection: highlight with a marker sweep, copy, or comment. It follows the selection and folds away when it collapses.",
   controls: [

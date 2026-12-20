@@ -4,7 +4,7 @@ import { Expenses } from "@/blocks/expenses";
 export const meta: BlockMeta = {
   slug: "expenses",
   title: "Expenses",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A spending donut with its category list. Hover a slice or a row and the slice lifts out while the centre rolls to that category's amount.",
   controls: [

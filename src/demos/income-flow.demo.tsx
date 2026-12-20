@@ -4,7 +4,7 @@ import { IncomeFlow } from "@/blocks/income-flow";
 export const meta: BlockMeta = {
   slug: "income-flow",
   title: "Income flow",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "A waterfall from monthly income down to what you keep. Hover or tab through the steps to see each amount, its share and the balance after it.",
   controls: [

@@ -4,7 +4,7 @@ import { TraceLoader } from "@/blocks/trace-loader";
 export const meta: BlockMeta = {
   slug: "trace-loader",
   title: "Trace loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "A comet of light that laps an outline (square, circle or infinity) with a fading tail. A calm spinner for buttons, tiles and empty states.",
   controls: [

@@ -4,7 +4,7 @@ import { ThinkingLoader } from "@/blocks/thinking-loader";
 export const meta: BlockMeta = {
   slug: "thinking-loader",
   title: "Thinking loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "A one-line AI status: a turning spark beside a verb that changes every few seconds, letters rising in one by one, with a running timer.",
   controls: [

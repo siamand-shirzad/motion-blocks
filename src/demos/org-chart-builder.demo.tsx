@@ -4,7 +4,7 @@ import { OrgChartBuilder } from "@/blocks/org-chart-builder";
 export const meta: BlockMeta = {
   slug: "org-chart-builder",
   title: "Org chart builder",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "full",
   description:

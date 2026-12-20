@@ -4,7 +4,7 @@ import { ScreenDashboardSupport } from "@/blocks/screen-dashboard-support";
 export const meta: BlockMeta = {
   slug: "screen-dashboard-support",
   title: "Support desk dashboard",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "A live customer-support workspace with SLA counters, animated queue filters, ticket reader with reply & resolve actions, and on-shift agent load bars.",

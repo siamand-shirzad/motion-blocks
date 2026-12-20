@@ -4,7 +4,7 @@ import { SpecInspector } from "@/blocks/spec-inspector";
 export const meta: BlockMeta = {
   slug: "spec-inspector",
   title: "Spec inspector",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Drag",
   description: "Drag a magnifying lens over a product drawing; it snaps to parts magnetically and the spec sheet beside it swaps to that part's figures.",
   controls: [

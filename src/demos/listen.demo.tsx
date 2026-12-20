@@ -4,7 +4,7 @@ import { Listen } from "@/blocks/listen";
 export const meta: BlockMeta = {
   slug: "listen",
   title: "Listen",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A “Listen to this article” pill that unfolds into a compact player while the text lights up as it is read. Press any word to jump there.",
   controls: [

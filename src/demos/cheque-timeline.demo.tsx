@@ -4,7 +4,7 @@ import { ChequeTimeline } from "@/blocks/cheque-timeline";
 export const meta: BlockMeta = {
   slug: "cheque-timeline",
   title: "Cheque timeline",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "One cheque's status history on a vertical line. Press the next step to add a node, or undo the last one within a short countdown.",
   controls: [

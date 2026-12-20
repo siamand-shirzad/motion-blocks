@@ -4,7 +4,7 @@ import { AiRecordsTable } from "@/blocks/ai-records-table";
 export const meta: BlockMeta = {
   slug: "ai-records-table",
   title: "AI records table",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   layout: "wide",
   description: "A CRM-style grid with tags, relationship-strength dots, sortable columns, tri-state row selection and a sticky header. Click a column to sort.",

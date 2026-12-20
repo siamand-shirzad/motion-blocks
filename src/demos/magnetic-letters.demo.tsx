@@ -4,7 +4,7 @@ import { MagneticLetters } from "@/blocks/magnetic-letters";
 export const meta: BlockMeta = {
   slug: "magnetic-letters",
   title: "Magnetic letters",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A headline whose letters lean toward the pointer like filings near a magnet, each on its own spring. Use it for a playful hero line.",
   controls: [

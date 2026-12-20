@@ -4,7 +4,7 @@ import { MagneticDots, type MagneticDotsMode } from "@/blocks/magnetic-dots";
 export const meta: BlockMeta = {
   slug: "magnetic-dots",
   title: "Magnetic dots",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "An even dot grid that bends toward (or away from) the pointer, the nearest dots swelling and glowing, then springing back into line.",
   controls: [

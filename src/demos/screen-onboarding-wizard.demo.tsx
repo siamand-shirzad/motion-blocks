@@ -4,7 +4,7 @@ import { ScreenOnboardingWizard } from "@/blocks/screen-onboarding-wizard";
 export const meta: BlockMeta = {
   slug: "screen-onboarding-wizard",
   title: "Onboarding wizard",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "Four-step setup (workspace, role, invites, look) with a progress rail, slide transitions that mirror in RTL, and a live preview that updates with every choice.",

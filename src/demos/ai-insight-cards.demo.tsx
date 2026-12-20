@@ -4,7 +4,7 @@ import { AiInsightCards } from "@/blocks/ai-insight-cards";
 export const meta: BlockMeta = {
   slug: "ai-insight-cards",
   title: "AI insight cards",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "Paged agent insights with mini charts that draw themselves in. Swipe the card, use the arrow keys or tap the dots; auto-advance is optional.",
   controls: [

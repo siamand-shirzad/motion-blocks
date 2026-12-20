@@ -4,7 +4,7 @@ import { ScreenWelcomeTour } from "@/blocks/screen-welcome-tour";
 export const meta: BlockMeta = {
   slug: "screen-welcome-tour",
   title: "Welcome tour",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "A product tour: a spotlight cut-out glides between real elements of a mock app while a tooltip follows, and becomes a sheet on a phone.",

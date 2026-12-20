@@ -4,7 +4,7 @@ import { AiChatInput } from "@/blocks/ai-chat-input";
 export const meta: BlockMeta = {
   slug: "ai-chat-input",
   title: "AI chat input",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Type",
   description: "An assistant composer that grows as you type; its button morphs from mic to send to stop, and a simulated reply streams in word by word.",
   controls: [

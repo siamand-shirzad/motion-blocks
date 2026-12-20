@@ -4,7 +4,7 @@ import { AppJiggle } from "@/blocks/app-jiggle";
 export const meta: BlockMeta = {
   slug: "app-jiggle",
   title: "App jiggle",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "An iOS home screen. Hold an icon to enter wiggle mode, then drag icons to rearrange them while the rest spring out of the way; tap the badge to remove one.",
   controls: [

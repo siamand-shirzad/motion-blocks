@@ -6,7 +6,7 @@ import { StepperOnboarding } from "@/blocks/stepper-onboarding";
 export const meta: BlockMeta = {
   slug: "stepper-onboarding",
   title: "Onboarding stepper",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Swipe",
   description: "Swipeable intro slides whose pagination dots stretch and shrink in step with your drag. The Next button morphs into Get started on the last slide.",
   controls: [

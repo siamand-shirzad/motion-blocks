@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 export const meta: BlockMeta = {
   slug: "fluid-hover-highlight",
   title: "Fluid hover highlight",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Hover",
   description: "One shared highlight that flows between items as the pointer or focus moves, stretching like liquid instead of blinking per item. A hook plus a component.",
   controls: [

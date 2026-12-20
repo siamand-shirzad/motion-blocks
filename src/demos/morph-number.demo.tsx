@@ -7,7 +7,7 @@ import { MorphNumber, type MorphNumberFormat } from "@/blocks/morph-number";
 export const meta: BlockMeta = {
   slug: "morph-number",
   title: "Morph number",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A formatted number that changes digit by digit: unchanged digits stay still, changed ones roll in the direction of travel, and new places slide in.",
   controls: [

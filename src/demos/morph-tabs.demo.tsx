@@ -4,7 +4,7 @@ import { MorphTabs } from "@/blocks/morph-tabs";
 export const meta: BlockMeta = {
   slug: "morph-tabs",
   title: "Morph tabs",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A tab highlight that stretches onto the next tab while the panel eases to the height of its new contents.",
   controls: [

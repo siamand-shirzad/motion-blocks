@@ -4,7 +4,7 @@ import { Confirm } from "@/blocks/confirm";
 export const meta: BlockMeta = {
   slug: "confirm",
   title: "Confirm",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A destructive button that asks first: either it stretches into an inline confirm bar that folds back on its own, or you press and hold while a fill sweeps across.",
   controls: [

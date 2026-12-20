@@ -4,7 +4,7 @@ import { InvoicePaper } from "@/blocks/invoice-paper";
 export const meta: BlockMeta = {
   slug: "invoice-paper",
   title: "Invoice paper",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A printable A4 invoice sheet that scales to fit its container, with the amount in words, zoom and a Print button that prints only the sheet.",
   layout: "wide",

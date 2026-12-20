@@ -4,7 +4,7 @@ import { StepPlayer } from "@/blocks/step-player";
 export const meta: BlockMeta = {
   slug: "step-player",
   title: "Step player",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A how-to that plays itself step by step like stories: a segmented bar fills as each step slides in. Pause, skip or press a segment to jump.",
   controls: [

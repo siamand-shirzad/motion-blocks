@@ -7,7 +7,7 @@ import { Slosh } from "@/blocks/slosh";
 export const meta: BlockMeta = {
   slug: "slosh",
   title: "Slosh",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Slide",
   description: "A glass you fill by sliding up and down it. The surface tips with the speed of the change and sloshes before it settles; good for intake trackers and levels.",
   controls: [

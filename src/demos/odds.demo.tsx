@@ -4,7 +4,7 @@ import { Odds } from "@/blocks/odds";
 export const meta: BlockMeta = {
   slug: "odds",
   title: "Odds",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Press",
   description: "A match card whose three prices drift live, sliding and flashing as they move. Press a price to pick it and a summary springs open.",
   controls: [

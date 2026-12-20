@@ -4,7 +4,7 @@ import { Slingshot } from "@/blocks/slingshot";
 export const meta: BlockMeta = {
   slug: "slingshot",
   title: "Slingshot",
-  category: "Lists & gestures",
+  category: "lists-gestures",
   interaction: "Drag",
   description: "Pull the stone back in the band, aim along the predicted arc and let go to pop the balloons. A small physics toy for empty states and playful onboarding.",
   controls: [

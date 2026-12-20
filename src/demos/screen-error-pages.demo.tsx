@@ -4,7 +4,7 @@ import { ScreenErrorPages } from "@/blocks/screen-error-pages";
 export const meta: BlockMeta = {
   slug: "screen-error-pages",
   title: "Error pages",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Hover",
   layout: "screen",
   description: "404, 500, offline and no-access pages with characters whose eyes follow the pointer and a parallax scene. Each state has its own working action.",

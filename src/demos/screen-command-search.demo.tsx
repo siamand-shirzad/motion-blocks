@@ -4,7 +4,7 @@ import { ScreenCommandSearch } from "@/blocks/screen-command-search";
 export const meta: BlockMeta = {
   slug: "screen-command-search",
   title: "Command search",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Type",
   layout: "screen",
   description: "A full-screen command palette: type to filter actions, projects, docs and people, scope with chips, navigate with the keyboard and preview in a side pane or phone sheet.",

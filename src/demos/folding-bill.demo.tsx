@@ -4,7 +4,7 @@ import { FoldingBill } from "@/blocks/folding-bill";
 export const meta: BlockMeta = {
   slug: "folding-bill",
   title: "Folding bill",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Drag",
   description: "A restaurant bill folded in three. Drag it down to unfold the panels in 3D and drag up to fold it away again; the button does the same from the keyboard.",
   controls: [

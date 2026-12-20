@@ -6,7 +6,7 @@ import { DateReel } from "@/blocks/date-reel";
 export const meta: BlockMeta = {
   slug: "date-reel",
   title: "Date reel",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Swipe",
   description: "A strip of days you swipe like film: it coasts, then springs one day into the lens. The month rolls as you cross it and a Today chip brings you back.",
   controls: [

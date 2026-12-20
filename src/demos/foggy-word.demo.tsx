@@ -4,7 +4,7 @@ import { FoggyWord } from "@/blocks/foggy-word";
 export const meta: BlockMeta = {
   slug: "foggy-word",
   title: "Foggy word",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A word hidden in drifting fog that clears under the pointer like a wiped window, then mists over again. Focus it to clear the whole word.",
   controls: [

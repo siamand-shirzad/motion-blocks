@@ -6,7 +6,7 @@ import { Palette, type Swatch } from "@/blocks/palette";
 export const meta: BlockMeta = {
   slug: "palette",
   title: "Palette",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "Colour swatches for tagging: the ring springs to the pressed swatch and the preview floods with the colour from where you pressed.",
   controls: [

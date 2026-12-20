@@ -4,7 +4,7 @@ import { MorphIconSet } from "@/blocks/morph-icon";
 export const meta: BlockMeta = {
   slug: "morph-icon",
   title: "Morph icon",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "Toggle icons that morph their own SVG geometry: menu to close, play to pause, plus to check, heart to filled, chevron to close. Each one is a pressed-state button.",
   controls: [

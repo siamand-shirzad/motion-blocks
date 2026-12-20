@@ -4,7 +4,7 @@ import { ImageTrail } from "@/blocks/image-trail";
 export const meta: BlockMeta = {
   slug: "image-trail",
   title: "Image trail",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Hover",
   description: "A board that drops a trail of photographs behind the pointer, each popping in with a twist and sinking away. Good for portfolio and travel heroes.",
   controls: [

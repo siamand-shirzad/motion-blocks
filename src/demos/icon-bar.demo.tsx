@@ -7,7 +7,7 @@ import { IconBar } from "@/blocks/icon-bar";
 export const meta: BlockMeta = {
   slug: "icon-bar",
   title: "Icon bar",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Select",
   description: "A tab bar of icons where the chosen tab stretches into a pill with its label; the pill slides between tabs and badges pop.",
   controls: [

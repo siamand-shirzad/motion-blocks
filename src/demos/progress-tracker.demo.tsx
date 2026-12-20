@@ -6,7 +6,7 @@ import { ProgressTracker } from "@/blocks/progress-tracker";
 export const meta: BlockMeta = {
   slug: "progress-tracker",
   title: "Progress tracker",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "Steps joined by a rail that fills on a spring as you advance. Use it for order status, checkouts and onboarding.",
   controls: [

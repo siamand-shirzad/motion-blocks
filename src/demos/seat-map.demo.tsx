@@ -4,7 +4,7 @@ import { SeatMap } from "@/blocks/seat-map";
 export const meta: BlockMeta = {
   slug: "seat-map",
   title: "Seat map",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A small cinema seating chart. Press free seats to pick them; they pop and fill, the total springs, and going over the limit gives a gentle shake.",
   controls: [

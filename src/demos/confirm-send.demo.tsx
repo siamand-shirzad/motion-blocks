@@ -4,7 +4,7 @@ import { ConfirmSend } from "@/blocks/confirm-send";
 export const meta: BlockMeta = {
   slug: "confirm-send",
   title: "Confirm send",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A send button that asks for a second tap before it fires, then launches its paper plane and lands on “Sent”. Good for emails to many people.",
   controls: [

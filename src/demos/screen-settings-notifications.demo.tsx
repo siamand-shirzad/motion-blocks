@@ -4,7 +4,7 @@ import { ScreenSettingsNotifications, type Frequency } from "@/blocks/screen-set
 export const meta: BlockMeta = {
   slug: "screen-settings-notifications",
   title: "Notification settings",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "A channels by events switch matrix with column toggles, a digest schedule picker that explains itself, quiet hours and autosave status.",

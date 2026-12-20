@@ -4,7 +4,7 @@ import { Huddle } from "@/blocks/huddle";
 export const meta: BlockMeta = {
   slug: "huddle",
   title: "Huddle",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A live audio room in a pill: see who's talking, press Join and it opens into the room with speaking rings and mic, camera, share and leave controls.",
   controls: [

@@ -4,7 +4,7 @@ import { ComposedChart } from "@/blocks/composed-chart";
 export const meta: BlockMeta = {
   slug: "composed-chart",
   title: "Composed chart",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Hover",
   description: "Bars, a line and a target band on one chart. Hover or arrow through the months to read every series at once.",
   controls: [

@@ -4,7 +4,7 @@ import { ScreenSettingsTeam } from "@/blocks/screen-settings-team";
 export const meta: BlockMeta = {
   slug: "screen-settings-team",
   title: "Team settings",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Press",
   layout: "screen",
   description: "Members list with role menus and removal with undo, a seat meter, pending invitations and an invite dialog with an email chip input.",

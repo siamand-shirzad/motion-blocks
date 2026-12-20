@@ -4,7 +4,7 @@ import { Tilt } from "@/blocks/tilt";
 export const meta: BlockMeta = {
   slug: "tilt",
   title: "Tilt",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "A membership card that leans toward the pointer in 3D, with a glare that follows the cursor and layers that separate in depth.",
   controls: [

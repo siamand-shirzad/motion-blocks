@@ -4,7 +4,7 @@ import { CardFan } from "@/blocks/card-fan";
 export const meta: BlockMeta = {
   slug: "card-fan",
   title: "Card fan",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "A pile of cards that opens into a hand when pressed; press a card to raise and choose it. Escape or Gather folds the hand back up.",
   controls: [

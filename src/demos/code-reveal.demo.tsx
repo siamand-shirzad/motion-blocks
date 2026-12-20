@@ -4,7 +4,7 @@ import { CodeReveal, type CodeRevealCharset } from "@/blocks/code-reveal";
 export const meta: BlockMeta = {
   slug: "code-reveal",
   title: "Code reveal",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A code card that stays scrambled until hovered or focused, then decodes line by line with each character flickering into place.",
   controls: [

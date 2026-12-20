@@ -4,7 +4,7 @@ import { MorphButton } from "@/blocks/morph-button";
 export const meta: BlockMeta = {
   slug: "morph-button",
   title: "Morph button",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A button that stretches into an inline email form, shrinks its submit into a spinner, then settles into a success pill and folds back.",
   controls: [

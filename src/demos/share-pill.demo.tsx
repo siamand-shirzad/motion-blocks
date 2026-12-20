@@ -4,7 +4,7 @@ import { SharePill } from "@/blocks/share-pill";
 export const meta: BlockMeta = {
   slug: "share-pill",
   title: "Share pill",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Hover",
   description: "A compact Share pill that opens sideways on hover, staggering in its share targets. Copy link swaps to a tick when it lands on the clipboard.",
   controls: [

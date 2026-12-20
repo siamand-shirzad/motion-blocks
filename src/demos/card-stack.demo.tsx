@@ -4,7 +4,7 @@ import { CardStack } from "@/blocks/card-stack";
 export const meta: BlockMeta = {
   slug: "card-stack",
   title: "Card stack",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "A wallet of cards in a tidy pile that fans upward on hover or focus; press a card to bring it to the front. On touch, the first tap spreads the pile.",
   controls: [

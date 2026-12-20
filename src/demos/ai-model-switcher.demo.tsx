@@ -4,7 +4,7 @@ import { AIModelSwitcher } from "@/blocks/ai-model-switcher";
 export const meta: BlockMeta = {
   slug: "ai-model-switcher",
   title: "AI model switcher",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Select",
   description: "Switch between fast, reasoning, and coding models from a compact navigation trigger with context limits, speed meters, and a reasoning-effort pill.",
   controls: [{ name: "defaultOpen", label: "Start open", type: "boolean", default: true }],

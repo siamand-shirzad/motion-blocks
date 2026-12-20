@@ -4,7 +4,7 @@ import { GlassBubble } from "@/blocks/glass-bubble";
 export const meta: BlockMeta = {
   slug: "glass-bubble",
   title: "Glass bubble",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Drag",
   description: "A wobbly drop of liquid glass you drag over content to magnify it. It stretches when you move fast and jiggles back to round.",
   controls: [

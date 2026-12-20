@@ -4,7 +4,7 @@ import { Stepper } from "@/blocks/stepper";
 export const meta: BlockMeta = {
   slug: "stepper",
   title: "Stepper",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A multi-step progress header with Back and Continue: connectors fill on a spring, finished steps draw a tick, and the content slides the way you're going.",
   controls: [

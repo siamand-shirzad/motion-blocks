@@ -4,7 +4,7 @@ import { SegmentTimer } from "@/blocks/segment-timer";
 export const meta: BlockMeta = {
   slug: "segment-timer",
   title: "Segment timer",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A countdown dial: drag around the ring to set the time and watch segments light up, then press start and they go out one by one.",
   controls: [

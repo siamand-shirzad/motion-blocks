@@ -4,7 +4,7 @@ import { Smudge } from "@/blocks/smudge";
 export const meta: BlockMeta = {
   slug: "smudge",
   title: "Smudge",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A wet-paint poster that smears under the pointer like a fingertip through gouache, then slowly heals. Good for playful campaign headers.",
   controls: [

@@ -4,7 +4,7 @@ import { TaskChecklist, type ChecklistItem } from "@/blocks/task-checklist";
 export const meta: BlockMeta = {
   slug: "task-checklist",
   title: "Task checklist",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "A nested checklist with a progress ring. Parents reflect their sub-items, Enter adds, and the grip handle drags to reorder.",
   controls: [

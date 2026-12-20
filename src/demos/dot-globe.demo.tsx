@@ -4,7 +4,7 @@ import { DotGlobe } from "@/blocks/dot-globe";
 export const meta: BlockMeta = {
   slug: "dot-globe",
   title: "Dot globe",
-  category: "Data & charts",
+  category: "data-charts",
   interaction: "Drag",
   description: "A sphere of evenly spaced dots that idles on its own. Drag to spin it, flick it to coast, or use the arrow keys.",
   controls: [

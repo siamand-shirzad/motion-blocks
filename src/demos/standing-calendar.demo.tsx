@@ -4,7 +4,7 @@ import { StandingCalendar } from "@/blocks/standing-calendar";
 export const meta: BlockMeta = {
   slug: "standing-calendar",
   title: "Standing calendar",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Press",
   description: "A tent-style desk calendar: press next and the sheet flips up over the binding rings to reveal tomorrow; press back and yesterday swings down on top.",
   controls: [

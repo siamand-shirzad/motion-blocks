@@ -4,7 +4,7 @@ import { ResizeFrame } from "@/blocks/resize-frame";
 export const meta: BlockMeta = {
   slug: "resize-frame",
   title: "Resize frame",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Drag",
   description: "A responsive preview you resize by its edges or corner. A live badge reads the viewport size, the page reflows at breakpoints, and the width can snap to a device.",
   controls: [

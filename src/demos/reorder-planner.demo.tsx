@@ -4,7 +4,7 @@ import { ReorderPlanner } from "@/blocks/reorder-planner";
 export const meta: BlockMeta = {
   slug: "reorder-planner",
   title: "Reorder planner",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "Suggested purchases grouped by supplier. Step each quantity a pack at a time, untick lines, and create the order per supplier.",
   layout: "wide",

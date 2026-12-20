@@ -4,7 +4,7 @@ import { StepperVertical, type StepperVerticalStep } from "@/blocks/stepper-vert
 export const meta: BlockMeta = {
   slug: "stepper-vertical",
   title: "Vertical stepper",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Press",
   description: "A column of setup steps joined by a rail. The active step opens its body, finished steps fold into a summary you can reopen, and the rail fills as you go.",
   controls: [

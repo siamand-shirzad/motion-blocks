@@ -7,7 +7,7 @@ import { GlassSwitch } from "@/blocks/glass-switch";
 export const meta: BlockMeta = {
   slug: "glass-switch",
   title: "Glass switch",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Press",
   description: "The iOS 26 toggle: press and the thumb swells into a glass droplet you can drag, which stretches with speed and lands where its momentum points.",
   controls: [

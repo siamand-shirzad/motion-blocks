@@ -4,7 +4,7 @@ import { Metaballs } from "@/blocks/metaballs";
 export const meta: BlockMeta = {
   slug: "metaballs",
   title: "Metaballs",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "Soft blobs of colour that drift and melt into each other; a blob rides the pointer so you can pull them apart and merge them again.",
   controls: [

@@ -4,7 +4,7 @@ import { ScreenSignup } from "@/blocks/screen-signup";
 export const meta: BlockMeta = {
   slug: "screen-signup",
   title: "Sign up",
-  category: "App screens",
+  category: "app-screens",
   interaction: "Type",
   layout: "screen",
   description: "Account creation with a live password strength meter and rule checklist, plan picker with a sliding highlight, terms checkbox and inline validation.",

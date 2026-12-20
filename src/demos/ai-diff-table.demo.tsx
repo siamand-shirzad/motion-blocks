@@ -4,7 +4,7 @@ import { AiDiffTable } from "@/blocks/ai-diff-table";
 export const meta: BlockMeta = {
   slug: "ai-diff-table",
   title: "AI diff table",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   layout: "wide",
   description: "AI-proposed edits sweep through a table: changed cells show old to new with highlights. Accept or reject per row, or Accept all.",

@@ -4,7 +4,7 @@ import { Light, type LightTint } from "@/blocks/light";
 export const meta: BlockMeta = {
   slug: "light",
   title: "Light",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "Feature cards lit by one soft lamp that follows the pointer, washing across neighbouring cards and catching their borders at once.",
   controls: [

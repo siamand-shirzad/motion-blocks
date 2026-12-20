@@ -6,7 +6,7 @@ import { ExpandingSearch } from "@/blocks/seek";
 export const meta: BlockMeta = {
   slug: "seek",
   title: "Expanding search",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A round search icon that opens into a field on a spring and leans gently toward the cursor. It stays open while it holds text; Escape folds it away.",
   controls: [

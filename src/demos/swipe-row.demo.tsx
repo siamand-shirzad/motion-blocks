@@ -8,7 +8,7 @@ import { SwipeRow } from "@/blocks/swipe-row";
 export const meta: BlockMeta = {
   slug: "swipe-row",
   title: "Swipe row",
-  category: "App components",
+  category: "app-components",
   interaction: "Swipe",
   description: "A list row that slides to reveal actions on either side. A long swipe fires the first action; arrow keys open the row from the keyboard.",
   controls: [

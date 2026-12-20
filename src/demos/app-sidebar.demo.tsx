@@ -4,7 +4,7 @@ import { AppSidebar } from "@/blocks/app-sidebar";
 export const meta: BlockMeta = {
   slug: "app-sidebar",
   title: "App sidebar",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   layout: "wide",
   description: "An admin app's navigation: grouped links with badges, collapsible sections, a gliding active pill and a user menu. It folds into an icon rail with tooltips (⌘B) and becomes a drawer in narrow containers.",

@@ -7,7 +7,7 @@ import { LiqCreate } from "@/blocks/liq-create";
 export const meta: BlockMeta = {
   slug: "liq-create",
   title: "Liquid create",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A Create pill that pours itself into a menu: the surface stretches like liquid, drops run ahead and fuse back. Items can be links or actions.",
   controls: [

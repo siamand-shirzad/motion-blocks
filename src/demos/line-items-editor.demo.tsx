@@ -4,7 +4,7 @@ import { LineItemsEditor } from "@/blocks/line-items-editor";
 export const meta: BlockMeta = {
   slug: "line-items-editor",
   title: "Line items editor",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "Invoice lines with a searchable product picker and stock hints, drag-to-reorder rows and live totals. Turns into cards in a narrow container.",
   layout: "wide",

@@ -4,7 +4,7 @@ import { GlassLens } from "@/blocks/glass-lens";
 export const meta: BlockMeta = {
   slug: "glass-lens",
   title: "Glass lens",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Drag",
   description: "A draggable droplet of Liquid Glass that magnifies what it floats over. It wobbles as it moves, coasts when flicked and bounces softly off the edges.",
   controls: [

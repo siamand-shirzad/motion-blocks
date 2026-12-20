@@ -4,7 +4,7 @@ import { StepperTimeline } from "@/blocks/stepper-timeline";
 export const meta: BlockMeta = {
   slug: "stepper-timeline",
   title: "Timeline stepper",
-  category: "Steppers & morphing",
+  category: "steppers-morphing",
   interaction: "Scroll",
   description: "A delivery timeline in its own scroll box. As you scroll, the rail fills to a reading line and each step lights up when the fill reaches it.",
   controls: [

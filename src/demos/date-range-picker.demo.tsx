@@ -6,7 +6,7 @@ import { DateRangePicker, type DateRange } from "@/blocks/date-range-picker";
 export const meta: BlockMeta = {
   slug: "date-range-picker",
   title: "Date range picker",
-  category: "App components",
+  category: "app-components",
   interaction: "Press",
   description: "Pick a start and end day across one or two months, or use a quick range. The band previews under the pointer, and nothing changes until you apply.",
   controls: [

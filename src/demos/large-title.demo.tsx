@@ -4,7 +4,7 @@ import { LargeTitle } from "@/blocks/large-title";
 export const meta: BlockMeta = {
   slug: "large-title",
   title: "Large title",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Scroll",
   description: "An iOS navigation bar whose large title collapses into the small centred one as you scroll. Pull past the top and the list rubber-bands while the title swells; flicks coast and bounce.",
   controls: [

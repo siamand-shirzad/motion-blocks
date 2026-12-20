@@ -4,7 +4,7 @@ import { SplitView } from "@/blocks/split-view";
 export const meta: BlockMeta = {
   slug: "split-view",
   title: "Split view",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Drag",
   description: "Two apps side by side with a grabber between them. Drop it to spring to a third or a half, or drag to an edge to close one app.",
   controls: [

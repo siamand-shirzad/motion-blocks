@@ -4,7 +4,7 @@ import { BlueprintLoader } from "@/blocks/blueprint-loader";
 export const meta: BlockMeta = {
   slug: "blueprint-loader",
   title: "Blueprint loader",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Loading",
   description: "A technical drawing that inks itself on graph paper, dimensions and all, then starts over. For plans, renders and anything being built.",
   controls: [

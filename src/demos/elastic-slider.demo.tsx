@@ -6,7 +6,7 @@ import { ElasticSlider } from "@/blocks/elastic-slider";
 export const meta: BlockMeta = {
   slug: "elastic-slider",
   title: "Elastic slider",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A rubbery volume slider: drag past either end and the track stretches after you, then snaps back with a wobble when you let go.",
   controls: [

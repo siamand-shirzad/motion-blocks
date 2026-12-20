@@ -6,7 +6,7 @@ import { DateRange, type DateRangeValue } from "@/blocks/date-range";
 export const meta: BlockMeta = {
   slug: "date-range",
   title: "Date range",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A one-month calendar for picking a range: the end pills glide to each new day and the days between wash in as a band. Hover previews the range before the second press.",
   controls: [

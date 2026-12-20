@@ -4,7 +4,7 @@ import { AiToolChips } from "@/blocks/ai-tool-chips";
 export const meta: BlockMeta = {
   slug: "ai-tool-chips",
   title: "AI tool chips",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Hover",
   description: "Code edits, searches and commands as compact chips. Hover or focus one for a detail popover; running chips shimmer.",
   controls: [

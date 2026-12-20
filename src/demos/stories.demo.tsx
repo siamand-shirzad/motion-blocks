@@ -4,7 +4,7 @@ import { Stories } from "@/blocks/stories";
 export const meta: BlockMeta = {
   slug: "stories",
   title: "Stories",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Hover",
   description: "A row of story rings; hover or focus one and it grows in place into a playing preview with segment bars. Watched stories turn their ring grey. Tap to preview on touch.",
   controls: [

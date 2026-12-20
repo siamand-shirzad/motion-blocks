@@ -4,7 +4,7 @@ import { AiSidebarNav } from "@/blocks/ai-sidebar-nav";
 export const meta: BlockMeta = {
   slug: "ai-sidebar-nav",
   title: "AI sidebar nav",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Hover",
   description: "A collapsible sidebar with a highlight that glides between rows, nested groups and an icon-only rail with tooltips. Fully keyboard operable.",
   controls: [

@@ -4,7 +4,7 @@ import { WorkloadView, type WorkloadMember } from "@/blocks/workload-view";
 export const meta: BlockMeta = {
   slug: "workload-view",
   title: "Workload view",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   layout: "wide",
   description: "Team workload bars split by project against each person's capacity. Overloaded people get a hatched stretch and a hand-off hint; hover a row for the breakdown.",

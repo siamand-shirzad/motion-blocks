@@ -4,7 +4,7 @@ import { CardSwap } from "@/blocks/card-swap";
 export const meta: BlockMeta = {
   slug: "card-swap",
   title: "Card swap",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Drag",
   description: "A stack of testimonial cards: drag the front one away and release to tuck it behind the others. Arrow keys and the buttons cycle the stack too.",
   controls: [

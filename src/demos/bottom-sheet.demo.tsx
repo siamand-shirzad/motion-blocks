@@ -4,7 +4,7 @@ import { BottomSheet } from "@/blocks/bottom-sheet";
 export const meta: BlockMeta = {
   slug: "bottom-sheet",
   title: "Bottom sheet",
-  category: "iOS & Liquid Glass",
+  category: "ios-liquid-glass",
   interaction: "Drag",
   description: "A Liquid Glass sheet with detents. Drag or flick the header; it projects your flick to the nearest detent, rubber-bands past the top and dismisses on a hard flick down.",
   controls: [

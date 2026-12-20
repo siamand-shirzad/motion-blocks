@@ -4,7 +4,7 @@ import { Piano } from "@/blocks/piano";
 export const meta: BlockMeta = {
   slug: "piano",
   title: "Piano",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Press",
   description: "A playable two-octave keyboard with a built-in Web Audio synth. Press or glide across the keys, or focus it and play from your computer keys.",
   controls: [

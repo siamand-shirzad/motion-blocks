@@ -7,7 +7,7 @@ import { CommandMenu } from "@/blocks/command-menu";
 export const meta: BlockMeta = {
   slug: "command-menu",
   title: "Command menu",
-  category: "App components",
+  category: "app-components",
   interaction: "Type",
   description: "A ⌘K palette with fuzzy search across pages, actions, customers and documents. The highlight glides between results; Escape or the backdrop closes it.",
   controls: [

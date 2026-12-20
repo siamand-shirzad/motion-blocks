@@ -4,7 +4,7 @@ import { AiCommandSearch } from "@/blocks/ai-command-search";
 export const meta: BlockMeta = {
   slug: "ai-command-search",
   title: "AI command search",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Type",
   description: "A command search popover. Type to filter grouped results with highlighted matches, move with the arrow keys and press Enter to run one.",
   controls: [

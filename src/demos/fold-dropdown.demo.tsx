@@ -4,7 +4,7 @@ import { FoldDropdown } from "@/blocks/fold-dropdown";
 export const meta: BlockMeta = {
   slug: "fold-dropdown",
   title: "Fold dropdown",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Press",
   description: "A dropdown that unfolds like a paper map: panels hinge open one by one, catching shade as they turn, and fold back up in reverse.",
   controls: [

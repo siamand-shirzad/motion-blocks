@@ -4,7 +4,7 @@ import { TimelineLanes } from "@/blocks/timeline-lanes";
 export const meta: BlockMeta = {
   slug: "timeline-lanes",
   title: "Timeline lanes",
-  category: "Whiteboard & diagrams",
+  category: "whiteboard-diagrams",
   interaction: "Drag",
   layout: "wide",
   description: "An interactive lane scheduler with draggable task bars, resizable edges, milestone diamonds and live dependency arrows. Supports undo/redo and keyboard nudging.",

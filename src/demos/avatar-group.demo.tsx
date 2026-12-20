@@ -4,7 +4,7 @@ import { AvatarGroup } from "@/blocks/avatar-group";
 export const meta: BlockMeta = {
   slug: "avatar-group",
   title: "Avatar group",
-  category: "Cards & surfaces",
+  category: "cards-surfaces",
   interaction: "Hover",
   description: "An overlapping stack of people that fans out on hover; the face under the pointer lifts and names itself, and the +N chip lists the rest.",
   controls: [

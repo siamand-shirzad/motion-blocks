@@ -4,7 +4,7 @@ import { Vpn } from "@/blocks/vpn";
 export const meta: BlockMeta = {
   slug: "vpn",
   title: "VPN",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A VPN's one big button: rings ripple out while it connects, then it turns green with a shield and a session clock. Tap the server row to switch location.",
   controls: [

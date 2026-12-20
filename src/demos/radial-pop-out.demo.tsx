@@ -7,7 +7,7 @@ import { RadialPopOut } from "@/blocks/radial-pop-out";
 export const meta: BlockMeta = {
   slug: "radial-pop-out",
   title: "Radial pop-out",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Hover",
   description: "Hover an avatar and its quick actions spiral out into a ring around it; the one under the pointer swells and its neighbours lean away. Focus or tap opens it too.",
   controls: [

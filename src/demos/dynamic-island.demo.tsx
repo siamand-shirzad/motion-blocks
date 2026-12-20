@@ -4,7 +4,7 @@ import { DynamicIsland, type IslandActivity } from "@/blocks/dynamic-island";
 export const meta: BlockMeta = {
   slug: "dynamic-island",
   title: "Dynamic island",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "A pill at the top of the screen that hosts a live activity. Press it to swell into a card with details and controls; press again to tuck it away.",
   controls: [

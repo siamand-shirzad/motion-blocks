@@ -4,7 +4,7 @@ import { WaveTrim } from "@/blocks/wave-trim";
 export const meta: BlockMeta = {
   slug: "wave-trim",
   title: "Wave trim",
-  category: "Media & players",
+  category: "media-players",
   interaction: "Drag",
   description: "Trim an audio clip by dragging the handles of a selection over its waveform, or slide the whole selection; press play to preview the cut.",
   controls: [

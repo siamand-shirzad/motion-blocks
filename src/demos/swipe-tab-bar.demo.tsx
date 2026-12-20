@@ -4,7 +4,7 @@ import { SwipeTabBar } from "@/blocks/swipe-tab-bar";
 export const meta: BlockMeta = {
   slug: "swipe-tab-bar",
   title: "Swipe tab bar",
-  category: "Navigation & layout",
+  category: "navigation-layout",
   interaction: "Swipe",
   description: "Drag the tab bar and the page slides with your hand. A flick keeps going. Style switches the same gesture between an underline, a sliding pill, and an icon dock.",
   controls: [

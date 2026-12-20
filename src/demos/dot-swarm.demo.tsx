@@ -4,7 +4,7 @@ import { DotSwarm } from "@/blocks/dot-swarm";
 export const meta: BlockMeta = {
   slug: "dot-swarm",
   title: "Dot swarm",
-  category: "Text & effects",
+  category: "text-effects",
   interaction: "Hover",
   description: "A scatter of coloured dots that swarm the pointer, each circling on its own orbit, and drift back home when it leaves.",
   controls: [

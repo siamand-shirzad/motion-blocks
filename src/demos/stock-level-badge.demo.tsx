@@ -6,7 +6,7 @@ import { StockLevelBadge } from "@/blocks/stock-level-badge";
 export const meta: BlockMeta = {
   slug: "stock-level-badge",
   title: "Stock level badge",
-  category: "App components",
+  category: "app-components",
   interaction: "Hover",
   description: "A status pill with a mini bar comparing on-hand stock to its reorder level. Hover or focus for days of cover and a suggested order.",
   controls: [

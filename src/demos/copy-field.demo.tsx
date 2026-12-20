@@ -4,7 +4,7 @@ import { CopyField } from "@/blocks/copy-field";
 export const meta: BlockMeta = {
   slug: "copy-field",
   title: "Copy field",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Press",
   description: "A read-only value with a copy button: the icon springs into a tick, a highlight sweeps the text and a small label floats up. Secrets can stay masked until hovered.",
   controls: [

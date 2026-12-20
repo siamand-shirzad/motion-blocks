@@ -4,7 +4,7 @@ import { StreakCounter } from "@/blocks/streak-counter";
 export const meta: BlockMeta = {
   slug: "streak-counter",
   title: "Streak counter",
-  category: "Feedback & status",
+  category: "feedback-status",
   interaction: "Press",
   description: "Log today's check-in to roll the streak count upward, light up the final day of the week, and fire a celebratory ring around the flame.",
   controls: [

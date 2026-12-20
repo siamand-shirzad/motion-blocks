@@ -4,7 +4,7 @@ import { PathPanel } from "@/blocks/path-panel";
 export const meta: BlockMeta = {
   slug: "path-panel",
   title: "Path panel",
-  category: "Inputs & controls",
+  category: "inputs-controls",
   interaction: "Drag",
   description: "A timing-curve editor: drag two handles to bend a cubic-bezier, watch a dot replay it, and read off the CSS value. Presets glide into place.",
   controls: [

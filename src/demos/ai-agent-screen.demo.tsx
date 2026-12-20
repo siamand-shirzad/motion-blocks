@@ -4,7 +4,7 @@ import { AiAgentScreen } from "@/blocks/ai-agent-screen";
 export const meta: BlockMeta = {
   slug: "ai-agent-screen",
   title: "AI agent screen",
-  category: "AI interfaces",
+  category: "ai-interfaces",
   interaction: "Press",
   description: "Watch an agent drive a mock browser: the cursor clicks through an invoice flow. Switch between Open, Teach and Record, and scrub the timeline.",
   controls: [
